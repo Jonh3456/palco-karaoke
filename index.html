@@ -3,7 +3,7 @@
 *{box-sizing:border-box}body{margin:0;background:#0d0d16;color:#f7f6ff;font:15px system-ui,sans-serif;--mut:#aaa7bf;--line:#2d2c3d;--v:#a891ff;color-scheme:dark}main,header{max-width:1340px;margin:auto;padding:0 4%}header,.row,nav,.between{display:flex;align-items:center;gap:12px}header,.between{justify-content:space-between}header{height:88px}#brand{font-size:26px;letter-spacing:-1.3px;font-weight:850;gap:9px}#brand svg{width:37px;height:37px;background:linear-gradient(135deg,#a254ff,#6430e8);border-radius:12px;padding:5px}svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}button,input,select,textarea,.btn{font:inherit;color:inherit;background:#212130;border:1px solid #38374a;border-radius:12px;padding:11px 14px;max-width:100%}button,.btn{font-size:14px;font-weight:630;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:.2s}button:hover,.btn:hover{background:#393450}button:active{transform:scale(.96)}.primary{background:#7950f7;border-color:#895aff;color:white}.primary:hover{background:#9266ff}.bare{background:none;border:0;padding:8px}main{display:grid;grid-template-columns:minmax(0,2.35fr) minmax(295px,1fr);gap:20px;padding-bottom:35px}section,aside,dialog{background:#171722;border:1px solid var(--line);border-radius:21px;overflow:hidden}#screen{position:relative;isolation:isolate;height:clamp(350px,47vh,530px);background:radial-gradient(ellipse at 85% 90%,#ad206a77,transparent 53%),radial-gradient(ellipse at 27% 80%,#6425ecaa,transparent 62%),linear-gradient(125deg,#20143e,#110e21 60%,#341530);padding:21px 24px;display:flex;flex-direction:column;justify-content:space-between}canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1}.tag,small{font-size:11px;letter-spacing:1.6px;text-transform:uppercase;font-weight:750;color:#c4b6ff}.tag{background:#18122dcc;border:1px solid #ffffff22;padding:8px 12px;border-radius:22px;color:white;letter-spacing:1px}.tag:before{content:'';display:inline-block;background:#54e6c6;border-radius:50%;width:7px;height:7px;margin-right:8px}#words{min-height:0;text-align:center;text-shadow:0 3px 22px #170936;overflow:auto}h1{font-size:clamp(30px,3.5vw,56px);letter-spacing:-.045em;line-height:1.14;margin:10px 0 13px;overflow-wrap:anywhere}#next{color:#d2c2f1;font-size:clamp(16px,1.55vw,25px);font-weight:500}#name{font-weight:680;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;max-width:55%;flex:1}#mini{font-size:13px;color:#eee;font-weight:700;white-space:nowrap}#transport{padding:16px 24px}input[type=range]{padding:0;min-width:0;flex:1;accent-color:#a68aff;cursor:pointer}#controls{display:grid;grid-template-columns:1fr auto 1fr;margin-top:12px;align-items:center}#play{border-radius:50%;width:55px;height:55px;box-shadow:0 0 25px #773eff40}#play svg{fill:white;width:23px;height:23px}#vol{width:65px;flex:none}#controls>button{justify-self:end}.mut,p{color:var(--mut);font-size:13px;line-height:1.55}#progress{font-variant-numeric:tabular-nums}h2,h3,p{margin:0}h2{font-size:19px;letter-spacing:-.5px}aside,#voice{padding:21px}aside{grid-column:2;grid-row:1/3;display:flex;flex-direction:column;min-width:0}#queue{margin:18px 0 12px;max-height:470px;overflow:auto}.track{display:flex;align-items:center;padding:10px;gap:10px;border-radius:13px;border:1px solid transparent;margin-bottom:5px}.track.active{background:#28213f;border-color:#53417e}.track>button:first-child{flex:1;min-width:0;text-align:left;justify-content:start;padding:0;gap:12px}b,span{min-width:0}.track b,.track p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}.track p{font-weight:400;font-size:12px;margin-top:4px}.cover{flex:none;display:grid;place-items:center;background:linear-gradient(140deg,#bc7dff,#5834ca 60%,#372573);width:45px;height:45px;border-radius:10px}.cover svg{width:25px;height:25px}#add2{border-style:dashed;background:none;color:#c4adff}#add2:hover{background:#242237}#crowd{margin-top:auto;padding-top:30px}hr{border:0;border-top:1px solid var(--line);margin:19px 0}#emotes{display:flex;gap:7px;margin:15px 0 0}#emotes button{font-size:22px;flex:1;padding:9px 0}#count,#total{color:#c9baff;background:#31294b;padding:4px 10px;border-radius:12px;font-size:12px}#stats{display:grid;grid-template-columns:1fr 2fr 1fr;gap:20px;align-items:center;margin-top:19px}#stats strong{display:block;font-size:26px;letter-spacing:-1px}#stats>div:last-child{text-align:right}#score{color:#ae92ff}#meter{height:8px;border-radius:8px;background:linear-gradient(90deg,#f09099,#ffe686 21%,#54dec3 25% 75%,#ffe686 79%,#f09099);position:relative;margin:10px 0}#pin{position:absolute;height:18px;width:4px;background:white;top:-5px;border-radius:4px;box-shadow:0 0 6px black}#voice h2 svg{color:var(--v);margin-right:7px}dialog{width:min(500px,94vw);padding:24px;max-height:92dvh;overflow:auto;color:white}dialog::backdrop{background:#06040bd9;backdrop-filter:blur(6px)}label{display:block;margin:15px 0 6px;font-size:13px;color:#cecbe0}dialog input,dialog textarea,dialog select{width:100%;margin-top:6px}dialog p{margin:10px 0}dialog .primary{margin-top:16px;width:100%}a{color:#c7b2ff}#toast{position:fixed;bottom:25px;left:50%;transform:translateX(-50%);background:#efeaff;color:#211531;padding:13px 19px;border-radius:14px;z-index:15;width:max-content;max-width:95%}.float{position:absolute;bottom:12%;animation:rise 2.4s forwards;font-size:38px;pointer-events:none}@keyframes rise{to{transform:translate(-20px,-270px) rotate(18deg);opacity:0}}[hidden]{display:none!important}#stage:fullscreen #screen,.big #screen{height:calc(100dvh - 125px)}.big{position:fixed;inset:0;z-index:9}.big h1,:fullscreen h1{font-size:6vw}#qr svg{width:225px;height:auto;stroke:none;display:block;margin:auto}#join{margin:auto;max-width:460px;text-align:center;padding:32px 20px}#join #emotes{display:grid;grid-template-columns:1fr 1fr}#join button{font-size:48px;padding:28px}
 @media(max-width:880px){main{grid-template-columns:100%;gap:14px}aside{grid-area:auto}header{height:73px}#screen{height:350px}#voice{grid-row:2}}
 @media(max-width:560px){header,main{padding-left:12px;padding-right:12px}header button{font-size:0;gap:0;padding:11px}nav{gap:7px}#brand{font-size:23px}#screen{padding:14px;height:330px}#transport,#voice,aside{padding:15px}#vol{display:none}#controls .row{gap:5px}#stats{gap:10px}#stats strong{font-size:21px}#stats p{font-size:11px}#mic{font-size:12px;padding:10px}h2{font-size:17px}.tag{font-size:9px}#screen .row{gap:5px}}
-#prep{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:14px 18px}#avatar{width:38px;height:38px;border-radius:50%;object-fit:cover}#prep .row,.tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}#prep button,.tools button{padding:9px 12px;font-size:13px}#key{background:#39305b;color:#e1d3ff}#sync{margin-top:10px;overflow-wrap:anywhere}#plot{position:static;display:block;width:100%;height:76px;background:#100f1d;border-radius:10px;margin:10px 0 6px}#options button,#keys button{display:block;width:100%;margin-top:9px}#join #stars button{font-size:16px;padding:11px;color:#ffd169}#stars{display:flex;gap:5px;justify-content:center}#stars button{flex:1}#options{margin-top:15px}#leaders h3{margin-top:18px}#auto{width:auto}#again{margin:0 auto}aside{grid-row:2/4}#queue{max-height:510px}#rank{margin-top:10px}.track>button:first-child>span:last-child{flex:1}.track .cover{width:39px;height:39px}.track{gap:4px;padding:8px}#brand:after{content:'2.8';font-size:10px;letter-spacing:0;color:#bca0ff;border:1px solid #4c3d69;padding:2px 5px;border-radius:6px}.track .msg{color:#cdbbff}.track .ok{color:#63e9d1}
+#prep{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:14px 18px}#avatar{width:38px;height:38px;border-radius:50%;object-fit:cover}#prep .row,.tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}#prep button,.tools button{padding:9px 12px;font-size:13px}#key{background:#39305b;color:#e1d3ff}#sync{margin-top:10px;overflow-wrap:anywhere}#plot{position:static;display:block;width:100%;height:76px;background:#100f1d;border-radius:10px;margin:10px 0 6px}#options button,#keys button{display:block;width:100%;margin-top:9px}#join #stars button{font-size:16px;padding:11px;color:#ffd169}#stars{display:flex;gap:5px;justify-content:center}#stars button{flex:1}#options{margin-top:15px}#leaders h3{margin-top:18px}#auto{width:auto}#again{margin:0 auto}aside{grid-row:2/4}#queue{max-height:510px}#rank{margin-top:10px}.track>button:first-child>span:last-child{flex:1}.track .cover{width:39px;height:39px}.track{gap:4px;padding:8px}#brand:after{content:'3.0';font-size:10px;letter-spacing:0;color:#bca0ff;border:1px solid #4c3d69;padding:2px 5px;border-radius:6px}.track .msg{color:#cdbbff}.track .ok{color:#63e9d1}
 @media(max-width:880px){aside{grid-area:auto}#voice{grid-row:3}#prep{padding:10px}#prep .row{gap:6px}#prep button{padding:8px 9px;font-size:12px}#screen{height:315px}}@media(max-width:400px){#brand:after{display:none}#prep button{padding:8px}#stats{gap:6px}}
 #stage:fullscreen,.big{display:flex;flex-direction:column}#stage:fullscreen #screen,.big #screen{height:auto;flex:1;min-height:0}#stage:fullscreen #transport,.big #transport{flex:none}#stage:fullscreen .tools,.big .tools,#stage:fullscreen #sync,.big #sync{display:none}@media(max-height:500px){#stage:fullscreen #transport,.big #transport{padding:4px 12px}#stage:fullscreen h1,.big h1{font-size:5vw}#stage:fullscreen #screen,.big #screen{padding:6px 14px}}#join #keys button{font-size:20px;padding:18px}#line .kara{background-clip:text;-webkit-background-clip:text;color:transparent;-webkit-text-fill-color:transparent;box-decoration-break:clone;-webkit-box-decoration-break:clone}#line{text-shadow:none;filter:drop-shadow(0 3px 9px #150a39)}#adjustLines{padding:12px;background:#221c36;border-radius:12px;margin-bottom:12px}#pickLine{width:100%;margin:8px 0}#adjustLines button{padding:9px;margin:3px 2px}#calibrate{background:#483579;color:white}#markInfo{color:#d2c1ff}#takeMark{background:#ffdb42;color:#211736;border-color:#ffdb42}@media(forced-colors:active){#line .kara{-webkit-text-fill-color:CanvasText;color:CanvasText}}#toneBar{display:flex;align-items:center;background:#100b23e6;border:1px solid #ffffff35;border-radius:15px;padding:3px;margin-left:auto;flex:none;box-shadow:0 3px 14px #09031744}
 #toneBar button{touch-action:manipulation;height:44px;padding:0;border:0;font:700 25px system-ui;width:44px;background:#7142dd;border-radius:11px;color:white}
@@ -124,7 +124,25 @@
  #latestCircle{width:26px;height:26px;font-size:10px}
  #latestName,#headcount{font-size:10px}
 }
-</style>
+#allowRequests{margin-top:13px;width:100%;color:#dfccff}#allowRequests.openRequests{color:#79e9ce;background:#123535}
+#allowInfo{margin-top:6px;font-size:12px}
+.requestTag{color:#7ff1d7;background:#133838;border-radius:8px;padding:5px 8px;font-size:12px;line-height:1.25;overflow-wrap:anywhere;white-space:normal}
+.track .requestTag{display:block;width:fit-content;margin-top:5px;text-align:left}
+#liveSong{padding:14px 8px;background:linear-gradient(130deg,#3c2260,#221c40);border-radius:14px;margin:0 0 15px}
+#guestSong{display:block;overflow-wrap:anywhere;margin-top:6px}
+#join #emotes{display:flex;gap:5px;margin:8px 0 17px}
+#join #emotes button{font-size:24px;padding:10px 0;min-width:0}
+#join #stars button{padding:12px 3px}#join #stars .voted{background:#704520;outline:1px solid #ffcd56}
+#join #requestPane{text-align:left;margin-top:20px;border-top:1px solid #38344a;padding-top:17px}
+#join #requestPane button{font-size:13px;padding:10px 11px;flex:none;color:#eadaff;background:#43346b}
+#join #requestPane button:disabled{opacity:.55;background:#242434}
+#coming,#choices{max-height:34dvh;overflow:auto}#upNext{margin-bottom:20px}
+#songFilter{margin-top:10px;width:100%;font-size:16px}
+.askLine{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid #333146}
+.askLine b{overflow-wrap:anywhere;font-size:14px;flex:1}
+.askLine .requestTag{max-width:45%}
+#answer{color:#85ebce;margin:8px 0;overflow-wrap:anywhere}
+#myPoints{display:block;color:#81f2d3;margin-top:8px;font-weight:700}#join #emotes button{flex:1}</style>
 <header><div class=row id=brand><svg viewBox="0 0 28 28" style="stroke-width:3"><path d="M3 12v4m5-9v14m6-18v22m6-16v10m5-7v4"/></svg>Palco</div><nav><button id=invite data-i=qr aria-label="Convidar plateia">Convidar plateia</button><button id=add class=primary data-i=plus aria-label="Adicionar música">Adicionar música</button></nav></header>
 <main><section id=prep><div class=row><img hidden id=avatar alt=""><button id=who>Escolher cantor</button><button id=prepare>Ajustes</button></div><div class=row><button id=round>Duelo</button><button id=previewShow>Testar festa</button><button id=ranking>Ranking</button><button id=remote>Controle remoto</button></div></section><section id=stage><div id=arena><div id=screen><canvas></canvas><div class=between><span id=status class=tag>Pronto para cantar</span><div id=toneBar role=group aria-label="Tom do playback"><button id=lower aria-label="Descer meio tom" title="Descer meio tom">−</button><button id=key title="Voltar ao tom original" aria-live=polite>Tom 0</button><button id=raise aria-label="Subir meio tom" title="Subir meio tom">+</button></div><button class=bare data-i=expand id=full aria-label="Tela cheia"></button></div>
 <div id=shine aria-hidden=true></div><button id=audience hidden aria-label="Ver nomes da plateia"><span class=bubble id=latestCircle></span><b id=latestName></b><small id=headcount></small></button><button id=joinCard hidden aria-label="Ampliar QR da plateia" title="Ampliar QR da plateia"><span id=qrSmall></span><span><b>Entre na plateia</b><small id=networkText></small></span></button><div id=show hidden><div id=card><div id=badge></div><div id=headline></div>
@@ -139,9 +157,9 @@
 <div id=mix><button id=fxMute title="Silenciar ou reativar as reações" aria-pressed=false>🔊 Reações</button><input type=range id=fx min=0 max=22 value=12 step=1 aria-label="Volume das reações em relação à música"><b id=fxValue>12%</b></div><button class=bare data-i=timer id=timer>3 s</button></div></div></section>
 <section id=voice><div class=between><h2 data-i=mic>Afinação</h2><div class=row><button class=bare data-i=settings id=settings aria-label="Configurar voz"></button><button id=mic>Ativar microfone</button></div></div>
 <div id=stats><div><p>Nota cantada</p><strong id=note>—</strong></div><div><div id=meter><i id=pin hidden></i></div><p style="text-align:center" id=range></p></div><div><p>Pontuação</p><strong id=score>—</strong></div></div><p id=info style="margin-top:12px"></p><canvas id=plot width=800 height=108></canvas><p><span style="color:#55e2cc">● Sua voz</span>　<span style="color:#b699ff">● Guia</span>　·　Últimos 6 s e próximos 2 s</p></section>
-<aside><div class=between><h2>Fila de músicas</h2><span id=count></span></div><div id=queue></div><button id=library style="margin-bottom:10px;background:#383056">Biblioteca</button><button id=add2 data-i=plus>Adicionar música</button><button id=retry class=bare>Buscar letras pendentes</button><p id=storage style="margin-top:14px">Abrindo biblioteca…</p>
+<aside><div class=between><h2>Fila de músicas</h2><span id=count></span></div><button id=allowRequests>Liberar pedidos</button><p id=allowInfo>Compartilhe os títulos com áudio. Quem pedir será o cantor da faixa.</p><div id=queue></div><button id=library style="margin-bottom:10px;background:#383056">Biblioteca</button><button id=vault class=primary>☁ Minha nuvem</button><p id=vaultStatus style="margin:8px 0 16px;overflow-wrap:anywhere">Entre para salvar seus playbacks</p><button id=add2 data-i=plus>Adicionar música</button><button id=retry class=bare>Buscar letras pendentes</button><p id=storage style="margin-top:14px">Abrindo biblioteca…</p>
 <div id=crowd><hr><div class=between><h2>Reações da plateia</h2><span id=total>0</span></div><div id=emotes></div><button id=testStar style="margin-top:12px;width:100%;color:#ffe180">★ Testar estrela</button><p>100 reações = 10% • 1.000 = 100%. Cada 10% completos valem +1 ponto. Só contam reações da plateia durante o canto.</p><p id=hint style="margin-top:12px">Teste uma reação ou convide a plateia pelo QR Code.</p></div></aside></main>
-<section hidden id=join><form id=entry><span class=bubble id=myBadge>?</span><h2>Entre na plateia</h2><label for=alias>Como quer aparecer no palco?</label><input id=alias placeholder="Seu nome ou apelido" maxlength=20 autocomplete=nickname required><p>Seu nome e suas iniciais ficarão visíveis na sala.</p><button type=submit id=enterParty class=primary>Entrar na sala</button><p id=feedback role=status></p></form><div hidden id=participate><h2 id=welcome></h2><button id=rename>Editar nome</button><p>Toque para enviar uma reação ao palco.</p></div></section>
+<section hidden id=join><form id=entry><span class=bubble id=myBadge>?</span><h2>Entre na plateia</h2><label for=alias>Como quer aparecer no palco?</label><input id=alias placeholder="Seu nome ou apelido" maxlength=20 autocomplete=nickname required><p>Seu nome aparecerá nos pedidos. Peça para cantar e receber os pontos neste navegador. A sala pode ver seu nome e sua pontuação.</p><button type=submit id=enterParty class=primary>Entrar na sala</button><p id=feedback role=status></p></form><div hidden id=participate><h2 id=welcome></h2><button id=rename>Editar nome</button><p>Toque para enviar uma reação ao palco.</p></div></section>
 <dialog id=modal><div class=between><h2 id=heading></h2><button class=bare data-i=close onclick="this.closest('dialog').close()" aria-label="Fechar"></button></div><div id=body></div></dialog><div id=toast hidden></div>
 <script>
 /*
@@ -1746,14 +1764,17 @@ $('undoMark').onclick=()=>{if(undoStack.length){current.anchors=undoStack.pop();
 $('resetMark').onclick=()=>{if(confirm('Voltar aos tempos originais desta letra?')){clearSync(current);updateSync()}}
 
 function queue(){
+ for(let s of requests.keys())if(!tracks.includes(s)||tracks.indexOf(s)<tracks.indexOf(current))requests.delete(s)
+ refreshBoard()
  $('count').textContent=tracks.length;$('queue').replaceChildren()
  tracks.forEach((s,i)=>{let el=document.createElement('div');el.className='track'+(s===current?' active':'')
  el.innerHTML='<button class=bare><span class=cover style="filter:hue-rotate('+i*64+'deg)">'+icon(s.url?'music':'mic')+'</span><span><b></b><p></p></span></button><button class=bare aria-label="Remover">'+icon('close')+'</button>'
  el.querySelector('b').textContent=s.title;el.querySelector('p').textContent=(s.link&&!s.file?'Letra sem áudio':s.kind)+' · '+fmt(s.duration)
- let st=document.createElement('p');st.className=s.raw&&!s.review?'ok':'msg';st.textContent=(s.person?s.person+' · ':'')+statusOf(s);el.querySelector('b').parentNode.append(st)
+ let st=document.createElement('p');st.className=s.raw&&!s.review?'ok':'msg';st.textContent=(!requests.has(s)&&s.person?s.person+' · ':'')+statusOf(s);el.querySelector('b').parentNode.append(st)
+ if(requests.has(s)){let badge=document.createElement('span');badge.className='requestTag';badge.textContent='Pedido de '+requests.get(s).name+' #'+requests.get(s).id.slice(-4);el.querySelector('b').parentNode.append(badge)}
  el.firstChild.onclick=()=>{select(s);if(innerWidth<881)$('stage').scrollIntoView({behavior:'smooth'})};el.lastChild.onclick=()=>{if(tracks.length===1){if(s.demo)return say('Adicione uma faixa primeiro.');tracks.push({title:'Teste de palco',demo:true,kind:'Sem áudio',duration:24,raw:'Solte a sua voz'})}tracks.splice(i,1);if(s.url){URL.revokeObjectURL(s.url);delete s.url}if(current===s)select(tracks[i]||tracks[0]);else queue();saveAll()};$('queue').append(el)});}
-function reset(){dismiss();freshCrowd();frameSession++;lastValue=null;voices.clear();votes.clear();skipped=false;$('rating').textContent='';lastBin=-1;live=0;samples.clear();$('score').textContent='—';finished=false}
-function select(s){a.pause();rendered=null;tracking=false;undoStack=[];$('adjustLines').hidden=true;if(current!==s)duel=null;$('again').hidden=true;delay=s.seconds??3;$('timer').innerHTML=icon('timer')+delay+' s';state='idle';current=s;offset=s.offset||0;[low,high]=s.band||[48,72];pos=0;reset();a.removeAttribute('src');if(s.url)a.src=s.url;a.load();try{a.volume=+$('vol').value}catch{}
+function reset(){refreshBoard();dismiss();freshCrowd();frameSession++;lastValue=null;voices.clear();votes.clear();skipped=false;$('rating').textContent='';lastBin=-1;live=0;samples.clear();$('score').textContent='—';finished=false}
+function select(s){if(current&&current!==s)requests.delete(current);a.pause();rendered=null;tracking=false;undoStack=[];$('adjustLines').hidden=true;if(current!==s)duel=null;$('again').hidden=true;delay=s.seconds??3;$('timer').innerHTML=icon('timer')+delay+' s';state='idle';current=s;offset=s.offset||0;[low,high]=s.band||[48,72];pos=0;reset();a.removeAttribute('src');if(s.url)a.src=s.url;a.load();try{a.volume=+$('vol').value}catch{}
  $('name').textContent=s.title;$('seek').max=s.duration;$('end').textContent=fmt(s.duration);s.lines=parse(s);queue();draw();voice();panel();graph()}
 function draw(){
  $('seek').value=pos;$('time').textContent=fmt(pos)
@@ -1762,8 +1783,8 @@ function draw(){
  if(finished){line=samples.size?$('score').textContent+' pontos':'Fim da faixa';next='Toque em reproduzir para repetir'}
  if(n>=0&&state!=='count'&&!finished&&line)paint(n,pos);else{rendered=null;$('line').textContent=line||'♪'}$('next').textContent=next;$('status').textContent=finished?'Concluído':({idle:'Pronto para cantar',count:'Prepare-se',playing:'Cantando',paused:'Pausado'})[state]
  $('play').innerHTML=icon(['playing','count'].includes(state)?'pause':'play')}
-function pause(){if(showMode)dismiss();if(state==='playing')pos=clockNow();a.pause();state='paused';draw()}
-async function go(){start=performance.now()-pos*1000;state='playing';draw();if(current.url){let s=current;try{await a.play()}catch(e){if(s===current&&state==='playing'){pause();say('Toque novamente para iniciar ou use MP3/WAV.')}}}}
+function pause(){refreshBoard();if(showMode)dismiss();if(state==='playing')pos=clockNow();a.pause();state='paused';draw()}
+async function go(){refreshBoard();start=performance.now()-pos*1000;state='playing';draw();if(current.url){let s=current;try{await a.play()}catch(e){if(s===current&&state==='playing'){pause();say('Toque novamente para iniciar ou use MP3/WAV.')}}}}
 $('play').onclick=()=>{warm();if(showMode){$('showAction').click();return}if(state==='playing'||state==='count')return pause()
  if(finished&&duel?.first){$('again').click();return}if(finished){pos=0;reset();if(current.url)a.currentTime=0}
  if(input||current.file&&current.key){try{tune(current.key||0)}catch{return say('Não foi possível ajustar o áudio neste navegador.')}}
@@ -2033,7 +2054,193 @@ function searchBox(){
 }
 const archive=new Map(),written=new Map(),attached=new Map()
 let revision=0
-function indexSongs(){
+// Biblioteca privada. A sessão da plateia continua independente.
+let musicClient=null,owner=null,readyCloud=false,sending=false,cloudError='',remoteRows=[],cloudMsg='Entre para salvar seus playbacks',sessionNo=0
+const fromCloud=new Set(),work=new Set(),links=new Map(),failures=new Map()
+const TABLE='palco_faixas_v1',BUCKET='palco-biblioteca-v1'
+function noteCloud(t){
+ cloudMsg=t;$('vaultStatus').textContent=t
+ if($('cloudLog'))$('cloudLog').textContent=t
+}
+function reason(e){
+ const t=String(e?.message||e||'')
+ if(/invalid login/i.test(t))return 'Confira o e-mail e a senha.'
+ if(/schema cache|does not exist|bucket not found|row-level security|permission denied/i.test(t))return 'Confira o SQL da versão 2.9 e as permissões no Supabase.'
+ if(/size|too large|413/i.test(t))return 'O arquivo excede o limite de envio do projeto.'
+ if(/fetch|network/i.test(t))return 'Conexão interrompida. Tente novamente.'
+ if(e?.code==='23505')return 'A música já existe na nuvem. Atualize a lista.'
+ return t.slice(0,150)||'Erro de conexão.'
+}
+function bindKey(uid){return 'palco-29-item-'+uid}
+function binding(uid){
+ if(links.has(uid))return links.get(uid)
+ try{return JSON.parse(localStorage.getItem(bindKey(uid))||'null')}catch{return null}
+}
+function bind(uid,val){
+ links.set(uid,val)
+ try{localStorage.setItem(bindKey(uid),JSON.stringify(val))}catch{}
+}
+function fileTag(f){return f?[f.name,f.size,f.lastModified,f.type].join('|'):''}
+function assertSession(id){if(!owner||id!==sessionNo)throw Error('Sessão encerrada.')}
+function fields(s){
+ let out={}
+ for(let k of ['title','raw','duration','key','lag','scale','anchors','credit','guide','guideName','offset','band','seconds','kind','review','fixed','id','link'])if(s[k]!==undefined)out[k]=s[k]
+ if(s.file){out.fileName=s.file.name;out.mime=s.file.type;out.modified=s.file.lastModified}
+ return JSON.parse(JSON.stringify(out))
+}
+function tellStatus(){
+ noteCloud(sending?'Enviando… '+work.size+' na fila':failures.size?failures.size+' pendente(s) • '+[...failures.values()][0]:owner?'Nuvem conectada • '+remoteRows.length+' faixa(s)':'Entre para salvar seus playbacks')
+}
+async function pushSong(s,id){
+ assertSession(id)
+ const client=musicClient,store=client.storage.from(BUCKET),dono=owner.id,uid=s.uid,prior=binding(uid)
+ if(prior&&prior.owner!==dono)throw Error('A faixa pertence a outra conta neste navegador.')
+ const existing=remoteRows.find(r=>r.faixa===uid)
+ if(existing&&existing.versao!==prior?.version)throw Error('Outra versão na nuvem. Atualize a lista e confira a faixa.')
+ const data=fields(s),file=s.file,tag=fileTag(file),edited=s.edited,version=prior?.version||0
+ let path=prior?.path||null
+ if(file&&(!path||prior?.file!==tag)){
+ const ext=(file.name.match(/\.([a-zA-Z0-9]{1,8})$/)?.[1]||'bin').toLowerCase()
+ path=dono+'/'+uid+'/'+token()+'.'+ext
+ const {error}=await store.upload(path,file,{upsert:false,contentType:file.type||'application/octet-stream'})
+ if(error)throw error
+ }
+ assertSession(id)
+ const row={dono,faixa:uid,versao:version+1,titulo:data.title,caminho:path,dados:data,atualizado:new Date().toISOString()}
+ const table=client.from(TABLE)
+ const op=version?table.update(row).eq('dono',dono).eq('faixa',uid).eq('versao',version):table.insert(row)
+ const ack=await op.select('faixa,titulo,versao,caminho,atualizado').maybeSingle()
+ if(ack.error)throw ack.error
+ if(!ack.data)throw Error('Outra versão ou remoção na nuvem. Atualize a lista antes de continuar.')
+ assertSession(id)
+ bind(uid,{owner:dono,version:row.versao,path,file:tag,edited})
+ remoteRows=[ack.data,...remoteRows.filter(r=>r.faixa!==uid)]
+ if(prior?.path&&prior.path!==path)await store.remove([prior.path]).catch(()=>{})
+}
+async function pump(){
+ if(sending||!readyCloud||!owner||guest)return
+ sending=true
+ const id=sessionNo
+ try{while(work.size&&sessionNo===id){
+ let uid=work.values().next().value;work.delete(uid)
+ const s=archive.get(uid);if(!s)continue
+ noteCloud('Enviando • '+s.title+' • '+work.size+' na fila')
+ try{await pushSong(s,id);failures.delete(uid)}catch(e){failures.set(uid,s.title+' • '+reason(e))}
+ }}finally{sending=false;tellStatus();showCloudRows()}
+}
+function scheduleCloud(s,force=false){
+ if(!owner||guest||s.demo||!s.uid)return
+ const link=binding(s.uid)
+ if(link&&link.owner!==owner.id)return
+ if(!force&&(!link||link.edited===s.edited))return
+ if(!link)bind(s.uid,{owner:owner.id,version:0,edited:-1})
+ work.add(s.uid)
+}
+async function loadVault(client,user){
+ if(!user||guest)return
+ if(owner?.id!==user.id){sessionNo++;work.clear();failures.clear()}
+ owner=user;readyCloud=false;noteCloud('Abrindo a biblioteca…')
+ const sid=sessionNo,rows=[]
+ try{
+ for(let from=0;;from+=100){
+ const res=await client.from(TABLE).select('faixa,titulo,versao,caminho,atualizado').eq('dono',user.id).order('faixa').range(from,from+99)
+ if(res.error)throw res.error
+ assertSession(sid);rows.push(...res.data);if(res.data.length<100)break
+ }
+ remoteRows=rows;readyCloud=true
+ for(let s of archive.values())scheduleCloud(s)
+ tellStatus();showCloudRows();pump()
+ }catch(e){noteCloud(reason(e))}
+}
+function cloudInit(url,k){
+ if(guest||musicClient)return
+ musicClient=window.supabase.createClient(url,k,{auth:{storageKey:'palco-auth-v29',persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}})
+ musicClient.auth.getSession().then(({data})=>{if(data.session)loadVault(musicClient,data.session.user)}).catch(()=>noteCloud('Entre novamente na nuvem.'))
+}
+async function getSong(row){
+ const sid=sessionNo,dono=owner.id,client=musicClient
+ const res=await client.from(TABLE).select('*').eq('dono',dono).eq('faixa',row.faixa).single()
+ if(res.error)throw res.error
+ assertSession(sid)
+ let data=res.data,m=data.dados
+ if(!m||typeof m.title!=='string'||typeof m.raw!=='string'||!Number.isFinite(m.duration)||m.duration<=0)throw Error('Faixa inválida')
+ const uid=row.faixa,prior=archive.get(uid)
+ if(prior&&tracks.includes(prior))throw Error('Retire a versão local da fila antes de atualizar.')
+ if(prior&&!confirm('Substituir a cópia local de '+prior.title+' pela versão da nuvem?'))return
+ let item={...fields(m),uid,edited:Date.now(),msg:''}
+ if(data.caminho){
+ noteCloud('Baixando • '+data.titulo)
+ const download=await client.storage.from(BUCKET).download(data.caminho)
+ if(download.error)throw download.error
+ item.file=new File([download.data],m.fileName||'playback.mp3',{type:m.mime||download.data.type,lastModified:m.modified||Date.now()})
+ }
+ assertSession(sid)
+ if(tracks.includes(prior)||work.has(uid)||sending)throw Error('A biblioteca mudou. Tente novamente.')
+ archive.set(uid,item)
+ // Mantém o carimbo local ao materializar uma cópia da nuvem.
+ fromCloud.add(uid);bind(uid,{owner:dono,version:data.versao,path:data.caminho,file:fileTag(item.file),edited:item.edited})
+ failures.delete(uid);saveAll();noteCloud('Disponível em Biblioteca • '+item.title);showCloudRows()
+}
+function showCloudRows(){
+ const root=$('onlineSongs');if(!root||!owner)return
+ root.replaceChildren()
+ for(let r of remoteRows){
+ let row=document.createElement('div'),s=archive.get(r.faixa),link=binding(r.faixa)
+ row.innerHTML='<hr><b></b><p></p><button></button> <button class=bare>Excluir da nuvem</button>'
+ row.querySelector('b').textContent=r.titulo
+ let same=s&&link?.version===r.versao&&link.edited===s.edited
+ row.querySelector('p').textContent=(r.caminho?'Áudio e ajustes':'Somente ajustes')+' • '+(same?'Neste aparelho':s?'Versões diferentes':'Na nuvem')
+ let [get,del]=row.querySelectorAll('button')
+ get.textContent=same?'Ver biblioteca':s?'Usar versão da nuvem':'Baixar para a biblioteca'
+ get.onclick=async()=>{if(same){$('modal').close();$('library').click();return}
+ get.disabled=true;try{await getSong(r)}catch(e){noteCloud(reason(e))}finally{get.disabled=false}}
+ del.onclick=async()=>{
+ if(sending||!readyCloud||!confirm('Excluir “'+r.titulo+'” da nuvem? As cópias locais serão mantidas.'))return
+ del.disabled=true
+ try{let res=await musicClient.from(TABLE).delete().eq('dono',owner.id).eq('faixa',r.faixa).eq('versao',r.versao).select('faixa').single()
+ if(res.error)throw res.error
+ bind(r.faixa,null);failures.delete(r.faixa);work.delete(r.faixa)
+ if(r.caminho){const rm=await musicClient.storage.from(BUCKET).remove([r.caminho]);if(rm.error)alert('Registro excluído. Confira o arquivo no Storage.')}
+ await loadVault(musicClient,owner)
+ }catch(e){noteCloud(reason(e))}finally{del.disabled=false}}
+ root.append(row)
+ }
+ if(!remoteRows.length)root.textContent='Ainda não há faixas na nuvem.'
+}
+function vaultUI(){
+ if(guest)return
+ if(!musicClient)return box('Nuvem privada','<p>Abra o app publicado em HTTPS. Confira a URL e a chave publicável do projeto no palco-config.json e execute Palco-Nuvem.sql no Supabase. Se acabou de abrir o app, aguarde a conexão.</p>')
+ if(!owner){
+ box('Entrar na nuvem','<form id=access><label>E-mail do responsável<input type=email autocomplete=username id=cloudEmail required></label><label>Senha<input type=password autocomplete=current-password id=cloudPass required></label><p>Após entrar, novas músicas e edições vinculadas vão para o seu Supabase. As anteriores só serão enviadas se você escolher. Use um aparelho pessoal. As cópias locais continuam acessíveis depois de sair.</p><button class=primary id=cloudEnter>Entrar</button><p id=cloudLog role=status></p></form>')
+ $('access').onsubmit=async e=>{
+ e.preventDefault();let btn=$('cloudEnter');btn.disabled=true
+ try{
+ let res=await musicClient.auth.signInWithPassword({email:$('cloudEmail').value.trim(),password:$('cloudPass').value})
+ if(res.error)throw res.error
+ await loadVault(musicClient,res.data.user);if(btn.isConnected)vaultUI()
+ }catch(e){noteCloud(reason(e))}finally{btn.disabled=false}}
+ return}
+ box('Minha nuvem','<p id=identity></p><p id=cloudLog role=status></p><div class=tools><button id=reloadVault>Atualizar lista</button><button id=logoutVault>Sair</button></div><button class=primary id=pushAll>Enviar músicas deste aparelho</button><p>Inclui os playbacks, as letras, o tom e as marcações. Se houver conflito, a cópia na nuvem será preservada. Mantenha o app aberto até o envio terminar.</p><div id=onlineSongs></div>')
+ $('identity').textContent=owner.email;$('cloudLog').textContent=cloudMsg
+ $('reloadVault').onclick=()=>{if(!sending)loadVault(musicClient,owner)}
+ $('pushAll').onclick=()=>{
+ if(!readyCloud||boot||sending)return noteCloud('Aguarde o carregamento ou atualize a lista.')
+ const list=[...archive.values()].filter(s=>{let l=binding(s.uid);return !l||l.owner===owner.id&&l.edited!==s.edited})
+ if(!list.length)return noteCloud('Nenhuma faixa local pendente para esta conta.')
+ if(confirm('Enviar '+list.length+' faixa(s) para '+owner.email+'?')){for(let s of list)scheduleCloud(s,true);pump()}
+ }
+ $('logoutVault').onclick=async()=>{
+ if(sending)return noteCloud('Aguarde o envio terminar antes de sair.')
+ let {error}=await musicClient.auth.signOut({scope:'local'})
+ if(error)return noteCloud(reason(error))
+ sessionNo++;owner=null;readyCloud=false;work.clear();failures.clear();remoteRows=[];tellStatus();$('modal').close()
+ }
+ showCloudRows()
+}
+$('vault').onclick=vaultUI
+globalThis.addEventListener?.('online',()=>{if(owner&&!sending)loadVault(musicClient,owner)})
+
+function indexSongs(){refreshBoard();
  for(let s of tracks)if(!s.demo){
  s.uid??=token()
  archive.set(s.uid,s)
@@ -2042,8 +2249,10 @@ function indexSongs(){
 }
 function saveAll(){
  if(guest)return
+ const added=new Set(tracks.filter(s=>!s.demo&&!s.uid))
  indexSongs()
  if(!db||boot)return
+ const saveOwner=owner?.id
  const rev=++revision
  $('storage').textContent='Salvando…'
  function fail(){if(rev===revision)$('storage').textContent='Falha ao salvar. Verifique o espaço disponível e mantenha a janela aberta.'}
@@ -2055,7 +2264,7 @@ function saveAll(){
  let {url,shiftURL,lines,file,edited,...data}=s
  let digest=JSON.stringify(data)
  if(written.get(id)===digest&&attached.get(id)===file)continue
- s.edited=Date.now()
+ if(!fromCloud.delete(id))s.edited=Math.max((s.edited||0)+1,Date.now())
  st.put({...data,edited:s.edited},'song:'+id)
  if(file!==attached.get(id)){if(file)st.put(file,'audio:'+id);else st.delete('audio:'+id)}
  pending.push([id,digest,file])
@@ -2066,6 +2275,10 @@ function saveAll(){
  for(let [id,digest,file] of pending){written.set(id,digest);attached.set(id,file)}
  tx.onabort=()=>{written.clear();attached.clear();fail()}
  tx.oncomplete=()=>{
+ if(owner&&owner.id===saveOwner){
+ for(let [uid] of pending){let s=archive.get(uid);if(s)scheduleCloud(s,added.has(s))}
+ if(work.size)pump()
+ }
  if(rev!==revision)return
  for(let id of written.keys())if(!archive.has(id)){written.delete(id);attached.delete(id)}
  $('storage').textContent='Salvo neste navegador • '+new Date().toLocaleTimeString('pt-BR')
@@ -2104,13 +2317,14 @@ function restore(){
  else tracks.push(...loaded)
  }}
  boot=false;indexSongs();queue();$('storage').textContent='Biblioteca local • salvamento automático'
+ if(owner){for(let s of archive.values())scheduleCloud(s);if(work.size)pump()}
  if(saved?.data||tracks.some(s=>!s.demo&&!written.has(s.uid)))saveAll()
  }}
  }catch{fail()}
 }
 $('library').onclick=()=>{
  indexSongs()
- box('Minha biblioteca','<p>Retirar da fila mantém a última edição salva neste navegador.</p><div class=tools><button id=backup>Exportar backup</button><button id=import>Importar backup</button></div><input id=backupFile hidden type=file accept=".palco"><input id=filterSongs type=search placeholder="Pesquisar música ou cantor"><div id=savedList></div>')
+ box('Minha biblioteca','<p>Retirar da fila mantém a última edição. Excluir aqui remove só a cópia deste navegador.</p><div class=tools><button id=backup>Exportar backup</button><button id=import>Importar backup</button></div><input id=backupFile hidden type=file accept=".palco"><input id=filterSongs type=search placeholder="Pesquisar música ou cantor"><div id=savedList></div>')
  function show(){
  let out=$('savedList'),q=$('filterSongs').value.trim().toLowerCase();out.replaceChildren()
  for(let s of [...archive.values()].sort((a,b)=>(b.edited||0)-(a.edited||0))){
@@ -2131,7 +2345,7 @@ $('library').onclick=()=>{
  del.onclick=()=>{
  if(tracks.includes(s)){return alert('Retire esta faixa da fila antes de excluir da biblioteca.')}
  if(!confirm('Excluir da biblioteca o áudio e os ajustes de “'+s.title+'”?'))return
- archive.delete(s.uid);if(s.id)delete historyCache[s.id];saveAll();show()
+ archive.delete(s.uid);work.delete(s.uid);failures.delete(s.uid);if(s.id)delete historyCache[s.id];saveAll();show()
  }
  out.append(row)
  }
@@ -2192,11 +2406,11 @@ $('lower').onclick=()=>changeKey(-1)
 $('raise').onclick=()=>changeKey(1)
 $('key').onclick=()=>changeKey(0)
 function panel(){
- let s=current;$('who').textContent=s.person||'Escolher cantor';$('key').textContent=keyDisplay(s.key||0)
+ let s=current;$('who').textContent=singer(s)||'Escolher cantor';$('key').textContent=keyDisplay(s.key||0)
  $('lower').disabled=s.key===-6;$('raise').disabled=s.key===6
  $('key').title='Tom original ao tocar • '+(s.key||0)+' semitons'
  $('sync').textContent=statusOf(s)+' · Letra '+(s.lag>0?'+':'')+(s.lag||0)+' s'+(s.credit?' · '+s.credit:'')+(s.link&&!s.file?' · Play para anexar áudio':'')
- $('avatar').hidden=!s.photo;if(s.photo)$('avatar').src=s.photo
+ $('avatar').hidden=requests.has(s)||!s.photo;if(s.photo)$('avatar').src=s.photo
  $('line').style.fontSize=s.font?s.font+'%':''
  $('round').textContent=duel?'Duelo • '+(duel.first?'2/2':'1/2'):'Duelo'
 }
@@ -2214,7 +2428,7 @@ function adjust(){
  <label>Posição na fila<input type=number min=1 id=idx></label>
  <p id=warning></p><button class=primary id=keep>Aplicar e preparar do início</button>`)
  $('source').textContent=s.file?s.file.name:'Sem arquivo local. O link sozinho não permite alterar o áudio.'
- for(let [k,v] of Object.entries({person:s.person||'',songtitle:s.title,transpose:s.key||0,dur:s.duration,lag:s.lag||0,scale:s.scale||100,seconds:delay,idx:tracks.indexOf(s)+1}))$(k).value=v
+ for(let [k,v] of Object.entries({person:singer(s),songtitle:s.title,transpose:s.key||0,dur:s.duration,lag:s.lag||0,scale:s.scale||100,seconds:delay,idx:tracks.indexOf(s)+1}))$(k).value=v
  $('dur').disabled=!!s.file
  ;($('transpose').oninput=()=>$('kval').textContent=$('transpose').value)()
  $('keep').onclick=async e=>{
@@ -2227,6 +2441,10 @@ function adjust(){
  if(f){let m=new Audio(),u=URL.createObjectURL(f);updates.duration=await new Promise((ok,no)=>{m.onloadedmetadata=()=>isFinite(m.duration)?ok(m.duration):no();m.onerror=no;m.src=u});Object.assign(updates,{file:f,url:u,kind:'Arquivo local'})}
  if(!btn.isConnected||!$('modal').open)return
  if(f&&s.url)URL.revokeObjectURL(s.url)
+ if(requests.has(s)){
+ if(updates.person===singer(s))delete updates.person
+ else requests.delete(s)
+ }
  Object.assign(s,updates);tracks.splice(tracks.indexOf(s),1);tracks.splice(index,0,s);$('modal').close();select(s);saveAll()
  }catch{btn.disabled=false;$('warning').textContent='Confira o formato do áudio ou da imagem.'}}
 }
@@ -2268,12 +2486,12 @@ function timing(){
  if(isFinite(best)&&Math.abs(best-i)<=5){total+=Math.min(100,120-20*Math.abs(best-i));hits.splice(hits.indexOf(best),1)}}
  return Math.round(total/starts.length)
 }
-function endShow(){rendered=null;
+function endShow(){refreshBoard();rendered=null;
  let pitchScore=samples.size?Math.round(live/samples.size):null,rhythm=current.guide?timing():null,stars=votes.size?[...votes.values()].reduce((a,b)=>a+b,0)*20/votes.size:null
  let points=pitchScore==null?null:Math.round((7*pitchScore+(rhythm==null?0:2*rhythm)+(stars??0))/(7+(rhythm==null?0:2)+(stars==null?0:1)))
  let base=points,bonus=points!=null&&!skipped&&samples.size>=10?energy():0
  if(points!=null)points+=bonus
- let result={base,bonus,reactions:counts.slice(),name:current.person||'Visitante',title:current.title,points,guide:!!current.guide,key:current.key||0,photo:current.photo}
+ let result={base,bonus,reactions:counts.slice(),name:singer(current)||'Visitante',member:requests.get(current)?.id,title:current.title,points,guide:!!current.guide,key:current.key||0,photo:requests.has(current)?null:current.photo}
  let detail=[pitchScore==null?'Sem avaliação vocal':(current.guide?'Afinação ':'Faixa ')+pitchScore,rhythm==null?'':'Entradas '+rhythm,stars==null?'':'Plateia '+Math.round(stars)].filter(Boolean).join(' · ')
  if(points!=null&&!skipped&&samples.size>=10){logbook.unshift(result);logbook=logbook.slice(0,100);saveAll()
  if(duel){
@@ -2285,17 +2503,21 @@ function endShow(){rendered=null;
  celebrate(result,counts.slice(),detail)
  panel()
 }
-$('again').onclick=()=>{if(duel?.first){current.person=duel.second;current.photo=null;select(current);$('again').hidden=true}}
+$('again').onclick=()=>{if(duel?.first){requests.delete(current);current.person=duel.second;current.photo=null;select(current);$('again').hidden=true}}
 $('round').onclick=()=>{
  if(duel){dismiss();duel=null;$('again').hidden=true;panel();return say('Duelo encerrado')}
  box('Duelo em duas rodadas','<p>Uma faixa, duas pessoas. Use o mesmo microfone, guia e tom. Cada pessoa deve cantar até o final sem pular.</p><label>Primeiro cantor<input id=p1 maxlength=45></label><label>Segundo cantor<input id=p2 maxlength=45></label><button class=primary id=startD>Preparar primeira rodada</button>')
- $('p1').value=current.person||'';$('startD').onclick=()=>{if(!$('p1').value.trim()||!$('p2').value.trim())return;duel={second:$('p2').value.trim()};current.person=$('p1').value.trim();$('modal').close();select(current)}}
+ $('p1').value=singer(current);$('startD').onclick=()=>{if(!$('p1').value.trim()||!$('p2').value.trim())return;duel={second:$('p2').value.trim()};if(singer(current)!==$('p1').value.trim()){requests.delete(current);current.person=$('p1').value.trim()};$('modal').close();select(current)}}
 $('ranking').onclick=()=>{
  box('Ranking da noite','<p>Até 100 apresentações recentes deste navegador. Compare pessoas do mesmo modo.</p><div id=leaders></div><button id=cleanRank>Limpar ranking</button>')
+ if(totals().size){
+ let head=document.createElement('h3');head.textContent='Pontos por participante • últimas 100 apresentações';$('leaders').append(head)
+ for(let [id,t] of [...totals()].sort((a,b)=>b[1].points-a[1].points)){let p=document.createElement('p');p.textContent=t.name+' #'+id.slice(-4)+' • '+t.points+' pts ('+t.count+' músicas)';$('leaders').append(p)}
+ }
  for(let guide of [true,false]){
  let h=document.createElement('h3');h.textContent=guide?'Com guia':'Faixa vocal';$('leaders').append(h)
  logbook.filter(r=>r.guide===guide).sort((a,b)=>b.points-a.points).forEach((r,i)=>{let p=document.createElement('p');p.textContent=(i+1)+'. '+r.name+' • '+r.points+' pts'+(r.bonus?' (+'+r.bonus+' da plateia)':'')+' — '+r.title+' (tom '+r.key+')';$('leaders').append(p)})}
- $('cleanRank').onclick=()=>{if(confirm('Apagar o ranking deste navegador?')){logbook=[];saveAll();$('modal').close()}}}
+ $('cleanRank').onclick=()=>{if(confirm('Apagar o ranking deste navegador?')){logbook=[];refreshBoard();saveAll();$('modal').close()}}}
 $('prepare').onclick=$('who').onclick=adjust;$('find').onclick=searchBox
 $('approve').onclick=()=>{if(!current.raw)return searchBox();current.review=false;refresh(current);say('Letra conferida')}
 $('timer').addEventListener('click',()=>{current.seconds=delay;saveAll()})
@@ -2308,7 +2530,7 @@ function float(i,decor=false){if(!reactions[i])return;let e=document.createEleme
 let lan,cloud={},lastEvent=0
 function token(){return Array.from(crypto.getRandomValues(new Uint8Array(12)),x=>x.toString(16).padStart(2,'0')).join('')}
 let voter=token()
-if(guest){try{voter=localStorage.palcoVoter||voter;localStorage.palcoVoter=voter}catch{}}
+if(guest){try{if(/^[a-f0-9]{24}$/.test(localStorage.palcoVoter))voter=localStorage.palcoVoter;localStorage.palcoVoter=voter}catch{}}
 const publicNames=new Map()
 let myAlias=''
 function cleanAlias(input){
@@ -2340,7 +2562,7 @@ function attendance(msg){
  let name=cleanAlias(m[2]),id=m[1],prior=publicNames.get(id)
  if(!monogram(name)||(!prior&&publicNames.size>=500))return
  if(prior?.name===name){prior.at=Date.now();return}
- publicNames.delete(id);publicNames.set(id,{name,at:Date.now()});displayAudience()
+ publicNames.delete(id);publicNames.set(id,{name,at:Date.now()});displayAudience();refreshBoard()
 }
 function pruneNames(){
  let refresh=false
@@ -2357,11 +2579,129 @@ $('audience').onclick=()=>{
  badge.textContent=monogram(p.name);name.textContent=p.name;row.append(badge,name);$('whoIsHere').append(row)
  }
 }
+// Pedidos válidos somente nesta sala. Os identificadores são temporários.
+const requests=new Map(),requestIds=new WeakMap()
+let requestsOpen=false,boardTimer,boardSeq=0,lastBoard=0,clientBoard=null,waitingFor='',picked=false
+function songCode(s){if(!requestIds.has(s))requestIds.set(s,token());return requestIds.get(s)}
+function offerings(){return [...archive.values()].filter(s=>s.file&&!s.demo)}
+function requestBoard(){
+ const list=requestsOpen?offerings().map(s=>[songCode(s),String(s.title).slice(0,120)]):[]
+ const next=tracks.slice(tracks.indexOf(current)+1).filter(s=>requests.has(s)).map(s=>[songCode(s),String(s.title).slice(0,120),requests.get(s).name])
+ return {scores:[...totals()].filter(([id])=>publicNames.has(id)||requests.get(current)?.id===id).map(([id,t])=>[profileCode(id),t.points,t.last,t.count]),turn:requests.has(current)?profileCode(requests.get(current).id):'',open:requestsOpen,list,next,now:current?.demo?'':String(current?.title||'').slice(0,120),artist:current?.demo?'':String(current?singer(current):'').slice(0,45),playing:state==='playing',by:requests.get(current)?.name||'',active:current?songCode(current):'',seq:++boardSeq}
+}
+async function announceBoard(payload){
+ if(!lan||guest)return
+ try{
+ if(lan.online){const id=lan.urls[0].split('?sala=')[1];await cloud[id]?.send({type:'broadcast',event:'fila',payload})}
+ else await fetch('/fila/'+lan.cmd,{method:'POST',body:JSON.stringify(payload)})
+ }catch{}
+}
+function refreshBoard(){
+ if(guest||!lan)return
+ clearTimeout(boardTimer);boardTimer=setTimeout(()=>announceBoard(requestBoard()),180)
+}
+function acceptRequest(msg){
+ let parts=msg.match(/^p([a-f0-9]{24})([a-f0-9]{24})([a-f0-9]{24})$/)
+ if(!parts)return
+ const [,id,code,ref]=parts,person=publicNames.get(id)
+ const answer=t=>{announceBoard({ref,note:t});refreshBoard();return t}
+ if(!requestsOpen)return answer('O palco pausou os pedidos.')
+ if(!person)return answer('Entre novamente com seu nome.')
+ const song=offerings().find(s=>songCode(s)===code)
+ if(!song)return answer('Faixa indisponível. Atualize a lista.')
+ if(current===song||requests.has(song))return answer('Essa faixa já foi escolhida.')
+ if([...requests].some(([s,r])=>s!==current&&r.id===id))return answer('Você já tem um pedido na fila.')
+ if(!song.url)song.url=URL.createObjectURL(song.file)
+ const i=tracks.indexOf(song)
+ if(i>=0)tracks.splice(i,1)
+ let at=tracks.indexOf(current)+1
+ while(at<tracks.length&&requests.has(tracks[at]))at++
+ requests.set(song,{id,name:person.name});tracks.splice(at,0,song)
+ queue();saveAll();say(person.name+' pediu '+song.title)
+ return answer('Pedido confirmado • '+song.title)
+}
+function showRequests(){
+ const b=clientBoard;if(!b)return
+ const mine=b.turn===profileCode(voter),score=b.scores?.find?.(r=>r?.[0]===profileCode(voter))
+ $('myPoints').textContent=(mine?'Sua vez! • ':'')+'Meus pontos • '+(score?score[1]+' pts em '+score[3]+' apresentação(ões) • Última nota '+score[2]:'0 pts')+' • #'+voter.slice(-4)
+ for(let star of $('stars').children||[])star.disabled=mine||!b.playing
+ $('guestNow').textContent=(b.playing?'Cantando agora':'No palco')+(b.artist?' • '+b.artist:'')
+ $('guestSong').textContent=(b.now||'Aguardando música')+(b.by?' • Pedido de '+b.by:'')
+ $('coming').replaceChildren()
+ for(let [id,t,name] of b.next){
+ let line=document.createElement('div'),title=document.createElement('b'),tag=document.createElement('span')
+ line.className='askLine';title.textContent=t;tag.className='requestTag';tag.textContent='Pedido de '+name;line.append(title,tag);$('coming').append(line)
+ }
+ $('upNext').hidden=!b.next.length
+ $('songFilter').hidden=!b.open
+ $('choices').replaceChildren()
+ let words=$('songFilter').value.toLowerCase().trim(),blocked=new Set([b.active,...b.next.map(x=>x[0])])
+ let titles=b.list.filter(x=>x[1].toLowerCase().includes(words)).sort((a,b)=>a[1].localeCompare(b[1],'pt-BR'))
+ $('catalogHint').textContent=!b.open?'O apresentador ainda não liberou os pedidos.':!titles.length?'Nenhuma música disponível.':'Peça para cantar. Um pedido pendente por pessoa. Vote nos outros cantores acima.'
+ for(let [id,t] of titles){
+ let row=document.createElement('div'),label=document.createElement('b'),btn=document.createElement('button')
+ row.className='askLine';label.textContent=t
+ btn.textContent=id===b.active?'No palco':blocked.has(id)?'Na fila':'＋ Pedir'
+ btn.disabled=blocked.has(id)||!!waitingFor
+ btn.onclick=async()=>{
+ if(waitingFor)return
+ const ref=waitingFor=token()
+ $('answer').textContent='Enviando pedido…';showRequests()
+ let ok=await send('p'+voter+id+ref,true)
+ if(waitingFor!==ref)return
+ const fail=()=>{if(waitingFor===ref){waitingFor='';$('answer').textContent='Sem confirmação. Confira a fila antes de repetir.';showRequests()}}
+ if(!ok)fail();else setTimeout(fail,7000)
+ }
+ row.append(label,btn);$('choices').append(row)
+ }
+}
+function readBoard(b){
+ if(!room||!b)return
+ if(b.ref){
+ if(waitingFor&&b.ref===waitingFor){waitingFor='';$('answer').textContent=String(b.note).slice(0,180);showRequests()}
+ return
+ }
+ if(!Array.isArray(b.list)||!Array.isArray(b.next)||!Number.isSafeInteger(b.seq)||b.seq<lastBoard)return
+ if(![...b.list,...b.next].every(r=>Array.isArray(r)&&typeof r[1]==='string'&&/^[a-f0-9]{24}$/.test(r[0])))return
+ if(!Array.isArray(b.scores))return
+ lastBoard=b.seq;clientBoard=b;showRequests()
+ if(!b.playing||picked!==b.active){picked=b.active;for(let e of $('stars').children||[])e.classList.remove('voted')}
+}
+function guestRequests(){
+ $('participate').insertAdjacentHTML('afterbegin','<div id=liveSong><small id=guestNow>No palco</small><b id=guestSong>Aguardando o palco…</b><small id=myPoints aria-live=polite></small></div>')
+ $('participate').insertAdjacentHTML('beforeend','<div id=requestPane><div id=upNext hidden><h3>Pedidos na fila</h3><div id=coming></div></div><div class=between><h3>Pedir música</h3><button id=refreshSongs>Atualizar</button></div><p id=catalogHint>Buscando músicas…</p><input id=songFilter type=search placeholder="Pesquisar música" hidden><p id=answer role=status></p><div id=choices></div></div>')
+ $('songFilter').oninput=showRequests
+ $('refreshSongs').onclick=()=>{lastBoard=0;send('catalog',true)}
+ if(location.protocol!=='https:'){
+ const feed=new EventSource('/fila/'+encodeURIComponent(room))
+ feed.onmessage=e=>{try{readBoard(JSON.parse(e.data))}catch{}}
+ feed.onopen=()=>{lastBoard=0;if(myAlias)send('catalog',true)}
+ }
+}
+$('allowRequests').onclick=()=>{
+ requestsOpen=!requestsOpen
+ $('allowRequests').textContent=requestsOpen?'Pausar pedidos':'Liberar pedidos'
+ $('allowRequests').className=requestsOpen?'openRequests':''
+ $('allowInfo').textContent=requestsOpen?'Os títulos com áudio deste aparelho estão disponíveis para a plateia.':'Pedidos pausados. Os já recebidos permanecem na fila.'
+ refreshBoard()
+}
+
+function singer(s){return requests.get(s)?.name||s.person||''}
+function totals(){
+ const result=new Map()
+ for(let r of logbook)if(r.member){
+ let line=result.get(r.member)
+ if(!line)result.set(r.member,line={name:r.name,points:0,last:r.points,count:0})
+ line.points+=r.points;line.count++
+ }
+ return result
+}
+function profileCode(id){return id.slice(-12)}
 function entryForm(){
  let entry=$('entry'),name=$('alias'),go=$('enterParty')
  $('participate').append($('emotes'))
  $('participate').insertAdjacentHTML('beforeend','<p>Vote durante a música • de 1 a 5 estrelas</p><div id=stars></div>')
- for(let j=1;j<=5;j++)button('stars',j+' ★',()=>send('v'+j+voter))
+ for(let j=1;j<=5;j++)button('stars',j+' ★',async()=>{if(await send('v'+j+voter))Array.from($('stars').children).forEach((e,i)=>e.classList.toggle('voted',i===j-1))})
  function preview(){
   let letters=monogram(cleanAlias(name.value));$('myBadge').textContent=letters||'?';$('myBadge').style.background=badgeColor(voter);go.disabled=!letters
  }
@@ -2374,11 +2714,11 @@ function entryForm(){
   let ok=await send('j'+voter+':'+alias,true)
   if(!ok){$('feedback').textContent='Sala indisponível. Confirme o QR e tente novamente.';preview();return}
   myAlias=alias;entry.hidden=true;$('feedback').textContent='';$('participate').hidden=false;$('welcome').textContent='Olá, '+alias+'!'
-  name.value=alias;preview()
+  name.value=alias;preview();send('catalog',true)
  }
  $('rename').onclick=()=>{$('participate').hidden=true;entry.hidden=false;name.focus()}
  const beat=()=>{if(myAlias&&!document.hidden)send('j'+voter+':'+myAlias,true)}
- document.addEventListener('visibilitychange',beat);setInterval(beat,25000)
+ document.addEventListener('visibilitychange',()=>{beat();if(myAlias&&!document.hidden)send('catalog',true)});setInterval(beat,25000)
 }
 $('testStar').onclick=()=>{
  if(showMode)return say('Aguarde o fim da animação.')
@@ -2402,8 +2742,10 @@ function receive(msg,control=false,local=false){
  if($('modal').open)return
  if(['play','prev','skip','mute','lower','raise','key'].includes(msg))$(msg).click()
  return}
+ if(msg==='catalog')return refreshBoard()
+ if(msg.startsWith('p'))return acceptRequest(msg)
  if(/^[0-4]$/.test(msg))addReaction(+msg,local)
- if(/^v[1-5][a-f0-9]{24}$/.test(msg)&&state==='playing'&&votes.size<1000){votes.set(msg.slice(2),+msg[1]);$('rating').textContent=votes.size+' voto(s)'}
+ if(/^v[1-5][a-f0-9]{24}$/.test(msg)&&state==='playing'&&requests.get(current)?.id!==msg.slice(2)&&votes.size<1000){votes.set(msg.slice(2),+msg[1]);$('rating').textContent=votes.size+' voto(s)'}
 }
 async function send(msg,quiet=false){
  if(!guest)return receive(msg,false,true)
@@ -2427,7 +2769,7 @@ if(guest){
  document.querySelector('main').hidden=true;document.querySelector('nav').hidden=true;$('join').hidden=false
  if(remote){$('join').innerHTML='<h2>Controle do palco</h2><p>Inicie a primeira faixa no aparelho principal.</p><div id=keys></div>'
  for(let [k,t] of Object.entries({play:'Reproduzir / pausar',prev:'Anterior',skip:'Próxima',mute:'Silenciar / ouvir',lower:'− Meio tom',raise:'+ Meio tom',key:'Tom original'}))button('keys',t,()=>send(k))}
- else entryForm()
+ else {entryForm();guestRequests()}
 }
 if(!guest&&['localhost','127.0.0.1'].includes(location.hostname)){
  fetch('/sala').then(r=>r.json()).then(data=>{lan=data;let events=new EventSource('/eventos/'+data.key)
@@ -2437,25 +2779,27 @@ async function online(){
  try{let cfg=await fetch('/palco-config.json').then(r=>r.json());if(!cfg.url||!cfg.publicKey){$('hint').textContent='Sala offline • configure palco-config.json para exibir o QR.';return}
  let script=document.createElement('script');script.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2'
  await new Promise((ok,no)=>{script.onload=ok;script.onerror=no;document.head.append(script)})
+ if(!guest){try{cloudInit(cfg.url,cfg.publicKey)}catch{noteCloud('Não foi possível iniciar a nuvem.')}}
  let sb=window.supabase.createClient(cfg.url,cfg.publicKey,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}}),key=room||token(),cmd=remote||token()
  for(let id of guest?[guest]:[key,cmd]){
  let ch=sb.channel('palco-'+id,{config:{broadcast:{ack:true}}})
  if(!guest)ch.on('broadcast',{event:'palco'},e=>receive(e.payload?.msg,id===cmd))
+ else if(room)ch.on('broadcast',{event:'fila'},e=>readBoard(e.payload))
  ch.subscribe(status=>{if(status==='SUBSCRIBED'){cloud[id]=ch
- if(room&&myAlias)send('j'+voter+':'+myAlias,true);if(!guest&&cloud[key]&&cloud[cmd]){lan={urls:[location.origin+'/?sala='+key],cmd,online:true};pinRoom(lan.urls[0]);$('hint').textContent='Sala online • QR disponível.'}}
+ if(room&&myAlias){lastBoard=0;send('j'+voter+':'+myAlias,true).then(()=>send('catalog',true))}if(!guest&&cloud[key]&&cloud[cmd]){lan={urls:[location.origin+'/?sala='+key],cmd,online:true};pinRoom(lan.urls[0]);$('hint').textContent='Sala online • QR disponível.'}}
  else if(['CHANNEL_ERROR','TIMED_OUT','CLOSED'].includes(status)){delete cloud[id];if(!guest){lan=null;pinRoom();$('hint').textContent='Sala desconectada.'}}})}
  }catch{}}
 online()
 function invite(control){
  if(document.fullscreenElement){$('stage').append($('modal'));$('modal').addEventListener('close',()=>document.body.append($('modal')),{once:true})}
- if(!lan?.urls?.length)return box('Abrir sala','<p>Para receber reações ou usar o controle, rode Iniciar.cmd do pacote Palco-2.4-PC.zip no PC com Node.js. Abra http://localhost:8787 e conecte os celulares ao mesmo Wi-Fi. Para internet, configure a versão online conforme o guia.</p>')
+ if(!lan?.urls?.length)return box('Abrir sala','<p>Para receber reações ou usar o controle, rode Iniciar.cmd do pacote Palco-3.0-PC.zip no PC com Node.js. Abra http://localhost:8787 e conecte os celulares ao mesmo Wi-Fi. Para internet, configure a versão online conforme o guia.</p>')
  box(control?'Controle do apresentador':'Entre na plateia','<p>'+(control?'Mantenha este código privado. Quem tiver o link pode controlar a sessão.':'Escaneie para reagir e votar durante a apresentação.')+(lan.online?'':' Use o mesmo Wi-Fi do palco.')+'</p><div id=qr></div><select id=addresses></select>')
  for(let u of lan.urls){let url=control?u.split('?')[0]+'?controle='+lan.cmd:u;$('addresses').add(new Option(url,url))}
  if(!control&&lan.urls.includes(pinUrl))$('addresses').value=pinUrl
  ;($('addresses').onchange=()=>{let u=$('addresses').value;$('qr').innerHTML=qrMarkup(u);if(!control)pinRoom(u)})()}
 function qrMarkup(url){let q=new QR(-1,1);q.addData(url);q.make();let n=q.getModuleCount(),d='';for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(q.isDark(y,x))d+='M'+x+' '+y+'h1v1h-1z';return '<svg style="background:white" viewBox="-4 -4 '+(n+8)+' '+(n+8)+'" shape-rendering="crispEdges"><path fill="black" d="'+d+'"/></svg>'}
 let pinUrl=''
-function pinRoom(url){
+function pinRoom(url){refreshBoard();
  if(guest||!lan?.urls?.includes(url)||!url.includes('?sala=')){ $('joinCard').hidden=true;return }
  pinUrl=url;$('qrSmall').innerHTML=qrMarkup(url)
  $('networkText').textContent=lan.online?'Escaneie para reagir e votar':'Mesmo Wi-Fi • reaja e vote'
@@ -2550,10 +2894,10 @@ function opening(test=false){
  showPart('intro',next)
  let second=!test&&duel.first
  $('badge').textContent=test?'PRÉVIA • DUELO':second?'DUELO • 2 / 2':'DUELO • 1 / 2'
- $('leftName').textContent=test?'Azul':second?duel.first.name:current.person
+ $('leftName').textContent=test?'Azul':second?duel.first.name:singer(current)
  $('rightName').textContent=test?'Rosa':duel.second
  $('headline').textContent='Duelo de vozes'
- $('showNote').textContent=test?'Teste de abertura e roleta':'No palco agora • '+current.person
+ $('showNote').textContent=test?'Teste de abertura e roleta':'No palco agora • '+singer(current)
  cue(0);after(6000,()=>{dismiss();next()})
 }
 function celebrate(result,tally,detail,test=false){
