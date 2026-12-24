@@ -3,7 +3,7 @@
 *{box-sizing:border-box}body{margin:0;background:#0d0d16;color:#f7f6ff;font:15px system-ui,sans-serif;--mut:#aaa7bf;--line:#2d2c3d;--v:#a891ff;color-scheme:dark}main,header{max-width:1340px;margin:auto;padding:0 4%}header,.row,nav,.between{display:flex;align-items:center;gap:12px}header,.between{justify-content:space-between}header{height:88px}#brand{font-size:26px;letter-spacing:-1.3px;font-weight:850;gap:9px}#brand svg{width:37px;height:37px;background:linear-gradient(135deg,#a254ff,#6430e8);border-radius:12px;padding:5px}svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}button,input,select,textarea,.btn{font:inherit;color:inherit;background:#212130;border:1px solid #38374a;border-radius:12px;padding:11px 14px;max-width:100%}button,.btn{font-size:14px;font-weight:630;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:.2s}button:hover,.btn:hover{background:#393450}button:active{transform:scale(.96)}.primary{background:#7950f7;border-color:#895aff;color:white}.primary:hover{background:#9266ff}.bare{background:none;border:0;padding:8px}main{display:grid;grid-template-columns:minmax(0,2.35fr) minmax(295px,1fr);gap:20px;padding-bottom:35px}section,aside,dialog{background:#171722;border:1px solid var(--line);border-radius:21px;overflow:hidden}#screen{position:relative;isolation:isolate;height:clamp(350px,47vh,530px);background:radial-gradient(ellipse at 85% 90%,#ad206a77,transparent 53%),radial-gradient(ellipse at 27% 80%,#6425ecaa,transparent 62%),linear-gradient(125deg,#20143e,#110e21 60%,#341530);padding:21px 24px;display:flex;flex-direction:column;justify-content:space-between}canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1}.tag,small{font-size:11px;letter-spacing:1.6px;text-transform:uppercase;font-weight:750;color:#c4b6ff}.tag{background:#18122dcc;border:1px solid #ffffff22;padding:8px 12px;border-radius:22px;color:white;letter-spacing:1px}.tag:before{content:'';display:inline-block;background:#54e6c6;border-radius:50%;width:7px;height:7px;margin-right:8px}#words{min-height:0;text-align:center;text-shadow:0 3px 22px #170936;overflow:auto}h1{font-size:clamp(30px,3.5vw,56px);letter-spacing:-.045em;line-height:1.14;margin:10px 0 13px;overflow-wrap:anywhere}#next{color:#d2c2f1;font-size:clamp(16px,1.55vw,25px);font-weight:500}#name{font-weight:680;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;max-width:55%;flex:1}#mini{font-size:13px;color:#eee;font-weight:700;white-space:nowrap}#transport{padding:16px 24px}input[type=range]{padding:0;min-width:0;flex:1;accent-color:#a68aff;cursor:pointer}#controls{display:grid;grid-template-columns:1fr auto 1fr;margin-top:12px;align-items:center}#play{border-radius:50%;width:55px;height:55px;box-shadow:0 0 25px #773eff40}#play svg{fill:white;width:23px;height:23px}#vol{width:65px;flex:none}#controls>button{justify-self:end}.mut,p{color:var(--mut);font-size:13px;line-height:1.55}#progress{font-variant-numeric:tabular-nums}h2,h3,p{margin:0}h2{font-size:19px;letter-spacing:-.5px}aside,#voice{padding:21px}aside{grid-column:2;grid-row:1/3;display:flex;flex-direction:column;min-width:0}#queue{margin:18px 0 12px;max-height:470px;overflow:auto}.track{display:flex;align-items:center;padding:10px;gap:10px;border-radius:13px;border:1px solid transparent;margin-bottom:5px}.track.active{background:#28213f;border-color:#53417e}.track>button:first-child{flex:1;min-width:0;text-align:left;justify-content:start;padding:0;gap:12px}b,span{min-width:0}.track b,.track p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}.track p{font-weight:400;font-size:12px;margin-top:4px}.cover{flex:none;display:grid;place-items:center;background:linear-gradient(140deg,#bc7dff,#5834ca 60%,#372573);width:45px;height:45px;border-radius:10px}.cover svg{width:25px;height:25px}#add2{border-style:dashed;background:none;color:#c4adff}#add2:hover{background:#242237}#crowd{margin-top:auto;padding-top:30px}hr{border:0;border-top:1px solid var(--line);margin:19px 0}#emotes{display:flex;gap:7px;margin:15px 0 0}#emotes button{font-size:22px;flex:1;padding:9px 0}#count,#total{color:#c9baff;background:#31294b;padding:4px 10px;border-radius:12px;font-size:12px}#stats{display:grid;grid-template-columns:1fr 2fr 1fr;gap:20px;align-items:center;margin-top:19px}#stats strong{display:block;font-size:26px;letter-spacing:-1px}#stats>div:last-child{text-align:right}#score{color:#ae92ff}#meter{height:8px;border-radius:8px;background:linear-gradient(90deg,#f09099,#ffe686 21%,#54dec3 25% 75%,#ffe686 79%,#f09099);position:relative;margin:10px 0}#pin{position:absolute;height:18px;width:4px;background:white;top:-5px;border-radius:4px;box-shadow:0 0 6px black}#voice h2 svg{color:var(--v);margin-right:7px}dialog{width:min(500px,94vw);padding:24px;max-height:92dvh;overflow:auto;color:white}dialog::backdrop{background:#06040bd9;backdrop-filter:blur(6px)}label{display:block;margin:15px 0 6px;font-size:13px;color:#cecbe0}dialog input,dialog textarea,dialog select{width:100%;margin-top:6px}dialog p{margin:10px 0}dialog .primary{margin-top:16px;width:100%}a{color:#c7b2ff}#toast{position:fixed;bottom:25px;left:50%;transform:translateX(-50%);background:#efeaff;color:#211531;padding:13px 19px;border-radius:14px;z-index:15;width:max-content;max-width:95%}.float{position:absolute;bottom:12%;animation:rise 2.4s forwards;font-size:38px;pointer-events:none}@keyframes rise{to{transform:translate(-20px,-270px) rotate(18deg);opacity:0}}[hidden]{display:none!important}#stage:fullscreen #screen,.big #screen{height:calc(100dvh - 125px)}.big{position:fixed;inset:0;z-index:9}.big h1,:fullscreen h1{font-size:6vw}#qr svg{width:225px;height:auto;stroke:none;display:block;margin:auto}#join{margin:auto;max-width:460px;text-align:center;padding:32px 20px}#join #emotes{display:grid;grid-template-columns:1fr 1fr}#join button{font-size:48px;padding:28px}
 @media(max-width:880px){main{grid-template-columns:100%;gap:14px}aside{grid-area:auto}header{height:73px}#screen{height:350px}#voice{grid-row:2}}
 @media(max-width:560px){header,main{padding-left:12px;padding-right:12px}header button{font-size:0;gap:0;padding:11px}nav{gap:7px}#brand{font-size:23px}#screen{padding:14px;height:330px}#transport,#voice,aside{padding:15px}#vol{display:none}#controls .row{gap:5px}#stats{gap:10px}#stats strong{font-size:21px}#stats p{font-size:11px}#mic{font-size:12px;padding:10px}h2{font-size:17px}.tag{font-size:9px}#screen .row{gap:5px}}
-#prep{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:14px 18px}#avatar{width:38px;height:38px;border-radius:50%;object-fit:cover}#prep .row,.tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}#prep button,.tools button{padding:9px 12px;font-size:13px}#key{background:#39305b;color:#e1d3ff}#sync{margin-top:10px;overflow-wrap:anywhere}#plot{position:static;display:block;width:100%;height:76px;background:#100f1d;border-radius:10px;margin:10px 0 6px}#options button,#keys button{display:block;width:100%;margin-top:9px}#join #stars button{font-size:16px;padding:11px;color:#ffd169}#stars{display:flex;gap:5px;justify-content:center}#stars button{flex:1}#options{margin-top:15px}#leaders h3{margin-top:18px}#auto{width:auto}#again{margin:0 auto}aside{grid-row:2/4}#queue{max-height:510px}#rank{margin-top:10px}.track>button:first-child>span:last-child{flex:1}.track .cover{width:39px;height:39px}.track{gap:4px;padding:8px}#brand:after{content:'2.4';font-size:10px;letter-spacing:0;color:#bca0ff;border:1px solid #4c3d69;padding:2px 5px;border-radius:6px}.track .msg{color:#cdbbff}.track .ok{color:#63e9d1}
+#prep{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:14px 18px}#avatar{width:38px;height:38px;border-radius:50%;object-fit:cover}#prep .row,.tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}#prep button,.tools button{padding:9px 12px;font-size:13px}#key{background:#39305b;color:#e1d3ff}#sync{margin-top:10px;overflow-wrap:anywhere}#plot{position:static;display:block;width:100%;height:76px;background:#100f1d;border-radius:10px;margin:10px 0 6px}#options button,#keys button{display:block;width:100%;margin-top:9px}#join #stars button{font-size:16px;padding:11px;color:#ffd169}#stars{display:flex;gap:5px;justify-content:center}#stars button{flex:1}#options{margin-top:15px}#leaders h3{margin-top:18px}#auto{width:auto}#again{margin:0 auto}aside{grid-row:2/4}#queue{max-height:510px}#rank{margin-top:10px}.track>button:first-child>span:last-child{flex:1}.track .cover{width:39px;height:39px}.track{gap:4px;padding:8px}#brand:after{content:'2.6';font-size:10px;letter-spacing:0;color:#bca0ff;border:1px solid #4c3d69;padding:2px 5px;border-radius:6px}.track .msg{color:#cdbbff}.track .ok{color:#63e9d1}
 @media(max-width:880px){aside{grid-area:auto}#voice{grid-row:3}#prep{padding:10px}#prep .row{gap:6px}#prep button{padding:8px 9px;font-size:12px}#screen{height:315px}}@media(max-width:400px){#brand:after{display:none}#prep button{padding:8px}#stats{gap:6px}}
 #stage:fullscreen,.big{display:flex;flex-direction:column}#stage:fullscreen #screen,.big #screen{height:auto;flex:1;min-height:0}#stage:fullscreen #transport,.big #transport{flex:none}#stage:fullscreen .tools,.big .tools,#stage:fullscreen #sync,.big #sync{display:none}@media(max-height:500px){#stage:fullscreen #transport,.big #transport{padding:4px 12px}#stage:fullscreen h1,.big h1{font-size:5vw}#stage:fullscreen #screen,.big #screen{padding:6px 14px}}#join #keys button{font-size:20px;padding:18px}#line .kara{background-clip:text;-webkit-background-clip:text;color:transparent;-webkit-text-fill-color:transparent;box-decoration-break:clone;-webkit-box-decoration-break:clone}#line{text-shadow:none;filter:drop-shadow(0 3px 9px #150a39)}#adjustLines{padding:12px;background:#221c36;border-radius:12px;margin-bottom:12px}#pickLine{width:100%;margin:8px 0}#adjustLines button{padding:9px;margin:3px 2px}#calibrate{background:#483579;color:white}#markInfo{color:#d2c1ff}#takeMark{background:#ffdb42;color:#211736;border-color:#ffdb42}@media(forced-colors:active){#line .kara{-webkit-text-fill-color:CanvasText;color:CanvasText}}#toneBar{display:flex;align-items:center;background:#100b23e6;border:1px solid #ffffff35;border-radius:15px;padding:3px;margin-left:auto;flex:none;box-shadow:0 3px 14px #09031744}
 #toneBar button{touch-action:manipulation;height:44px;padding:0;border:0;font:700 25px system-ui;width:44px;background:#7142dd;border-radius:11px;color:white}
@@ -12,11 +12,6 @@
 #screen>.between:first-of-type{gap:8px;flex-wrap:wrap}
 @media(max-width:560px){#screen>.between:first-of-type{gap:5px}#toneBar #key{width:72px;font-size:13px}#toneBar button{width:42px;height:42px}#screen #status{padding:5px 7px;max-width:90px;line-height:1.25;letter-spacing:.35px}#screen #full{padding:5px}}
 @media(max-width:390px){#screen #status{font-size:0;padding:6px}#screen #status:before{margin:0}}
-#power{width:100%;display:flex;align-items:center;gap:10px;font-size:11px;letter-spacing:1px;font-weight:800;text-transform:uppercase;color:#ffe683;padding:6px 0}
-#rail{height:11px;flex:1;position:relative;background:#0a081e99;border-radius:12px;overflow:hidden;outline:1px solid #ffffff20}
-#rail:after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(10% - 3px),#191133 0 10%)}
-#charge{height:100%;width:0%;background:linear-gradient(90deg,#42ffcd,#fff16c,#ff973e);transition:width .28s ease-out}
-#power.full #rail{box-shadow:0 0 15px #ffca4188}
 #show{position:absolute;inset:0;z-index:4;display:grid;place-items:center;overflow:auto;background:radial-gradient(ellipse at 10% 100%,#4a35b9,transparent 60%),radial-gradient(ellipse at 100% 0,#bf206aaa,transparent 69%),#0d0826;text-align:center;padding:12px}
 #show:before{content:'';position:absolute;inset:0;pointer-events:none;background:repeating-conic-gradient(from 15deg at 50% 110%,#ffffff08 0 8deg,transparent 8deg 19deg)}
 #card{position:relative;width:min(100%,650px);display:grid;gap:10px;justify-items:center}
@@ -34,47 +29,93 @@
 .cell strong{display:block;font-variant-numeric:tabular-nums}
 #showAction{background:#ffffff17;border:1px solid #ffffff45;padding:9px 19px}
 #show .float{z-index:6}
-#mix{display:flex;align-items:center;gap:8px;margin-top:16px;font-size:12px}
-#mix input{width:80px;min-width:60px}#mix button{padding:7px}
 @keyframes spin{to{transform:translateY(calc(-100% + 1.4em))}}
 @keyframes slideIn{from{transform:translateX(-65%) rotate(-8deg);opacity:0}}
 @keyframes slideBack{from{transform:translateX(65%) rotate(8deg);opacity:0}}
 @keyframes bounce{to{transform:scale(1.17)}}
 @media(prefers-reduced-motion:reduce){#show *{animation:none!important}.slot div{transform:translateY(calc(-100% + 1.4em))}}
 @media(max-height:510px){#card{gap:5px}#show{padding:6px}#machine{padding:4px}.slot{font-size:21px}#headline{font-size:21px}}
-#arena{display:flex;min-width:0;background:#171125}#arena #screen{flex:1;min-width:0}
-#joinCard{border:0;background:linear-gradient(145deg,#201637,#100d20);border-radius:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:13px;width:clamp(146px,14vw,205px);padding:12px;text-align:center}
-#joinCard b{color:white;font-size:15px}#networkText{display:block;font-size:12px;letter-spacing:0;text-transform:none;font-weight:500;line-height:1.4;color:#cbbbe9;margin-top:5px}
-#qrSmall{display:block;width:100%;border-radius:9px;overflow:hidden}#qrSmall svg{width:100%;height:auto;display:block;stroke:none}
+#arena{display:flex;min-width:0}
+#arena #screen{flex:1;min-width:0;width:100%;container-type:inline-size;--side:clamp(78px,11vw,110px);--inset:12px}
 #stage:fullscreen #arena,#stage.big #arena{flex:1;min-height:0}
-#stage:fullscreen #arena #screen,#stage.big #arena #screen{height:auto}
-#stage:fullscreen #joinCard,#stage.big #joinCard{width:clamp(145px,18vw,310px)}
-#stage:fullscreen #joinCard b,#stage.big #joinCard b{font-size:clamp(16px,1.6vw,26px)}
-@media(max-width:650px) and (orientation:portrait), (max-width:510px){
- #arena{flex-direction:column}#arena #screen{flex:auto;min-height:260px}
- #arena #joinCard,#stage:fullscreen #arena #joinCard,#stage.big #arena #joinCard{flex-direction:row;width:100%;padding:7px;text-align:left}
- #qrSmall{width:108px;flex:none}
- #stage:fullscreen #arena #screen,#stage.big #arena #screen{min-height:180px}
+#stage:fullscreen #arena #screen,#stage.big #arena #screen{height:auto;--side:clamp(76px,min(14vw,20dvh),210px);--inset:clamp(10px,1.25vw,22px)}
+#joinCard{position:absolute;top:var(--inset);right:var(--inset);width:var(--side);height:var(--side);padding:0;border:0;background:white;box-shadow:0 4px 18px #09052266;overflow:hidden;border-radius:9px;z-index:7;display:block}
+#joinCard>span:last-child{display:none}
+#qrSmall,#qrSmall svg{display:block;width:100%;height:100%;stroke:none}
+#screen:has(#joinCard:not([hidden]))>.between:first-of-type{margin-right:calc(var(--side) + 8px)}
+
+#screen:has(#joinCard:not([hidden])) #show{padding-top:calc(var(--side) + var(--inset) + 3px)}
+#extra{font-variant-numeric:tabular-nums;white-space:nowrap}
+
+@container (max-width:560px){
+ #screen:has(#joinCard:not([hidden])) #status{font-size:0;padding:6px}#screen #status:before{margin:0}
+ #screen #toneBar button{width:39px;height:40px}#screen #toneBar #key{width:67px}
+ #screen #full{padding:4px}
+ #joinCard{--side:72px;--inset:8px}
+ #screen:has(#joinCard:not([hidden]))>.between:first-of-type{margin-right:74px;gap:4px}
+ 
+ #screen:has(#joinCard:not([hidden])) #show{padding-top:83px}
+ #show #card{gap:5px}#show #headline{font-size:20px}#show #showNote{font-size:12px}
 }
-@media(max-height:480px) and (orientation:landscape){#networkText{display:none}#arena #joinCard{padding:6px;gap:6px}#qrSmall{max-width:34vh}}
-@media(min-width:881px) and (max-width:1100px){#screen{padding:12px}#screen #status{font-size:0;padding:6px}#screen #status:before{margin:0}}
+@container (max-width:325px){
+ #screen:has(#joinCard:not([hidden])) #status{display:none}
+ #screen #toneBar button{width:34px;height:36px}#screen #toneBar #key{width:55px}
+}
+@media(max-height:490px) and (orientation:landscape){
+ #screen:has(#joinCard:not([hidden])) #show{padding:6px calc(var(--side) + 18px) 6px 6px}
+
+}
+#power{--bar:clamp(22px,3.1vw,48px);position:absolute;z-index:2;left:clamp(6px,1vw,19px);top:23%;height:59%;width:calc(var(--bar) + 20px);pointer-events:none;display:flex;align-items:center;flex-direction:column;justify-content:center;gap:7px}
+#rail{position:relative;flex:1;width:var(--bar);min-height:0;border-radius:7px;background:#08072385;outline:1px solid #ffffff24}
+#charge,#rail:before{position:absolute;content:"";inset:auto 0 0;height:0%;border-radius:5px;background:linear-gradient(90deg,#13e8ff 0 22%,transparent 22% 26%,#ff2764 26% 48%,transparent 48% 52%,#afff29 52% 74%,transparent 74% 78%,#cc40ff 78% 100%);transition:height .34s linear}
+#rail:before{height:100%;opacity:.19}
+#charge{box-shadow:0 0 15px #ac60ff42}
+#rail i{position:absolute;left:-6px;bottom:var(--h);transform:translateY(50%);font:normal 900 clamp(14px,1.65vw,26px)/1 system-ui;color:#554677;-webkit-text-stroke:1px #d4b7fc99;transition:color .25s,filter .25s}
+#rail i.lit{color:#ffdf40;-webkit-text-stroke:1px #fff4a7;filter:drop-shadow(0 0 5px #ffac22)}
+#power.full #charge{box-shadow:0 0 20px #ffe34388}
+#extra{font-size:clamp(10px,1vw,15px);color:#ffe689;text-shadow:0 1px 4px black}
+#words{padding-inline:clamp(32px,4.4vw,76px)}
+#transport{container-type:inline-size}
+#controls{grid-template-columns:1fr auto 1fr auto;gap:10px}
+#mix{display:flex;align-items:center;gap:7px;justify-self:end;min-width:0;max-width:100%}
+#mix button{font-size:12px;padding:7px 6px;gap:4px;border:1px solid #615085;background:#2e2445;white-space:nowrap;color:#e0cfff}
+#mix button[aria-pressed=true]{color:#ffacbf}
+#mix input{width:clamp(55px,10cqw,145px);min-width:40px;accent-color:#ff64b4;margin:0}
+#fxValue{font:650 12px system-ui;min-width:34px;color:#ffc6e8;text-align:right}
+@container (max-width:710px){
+ #controls{grid-template-columns:1fr auto 1fr;gap:5px}
+ #mix{grid-column:1/-1;grid-row:2;width:100%;margin-top:5px}
+ #mix input{flex:1;width:100%}
+ #timer{grid-row:1;grid-column:3}
+}
+@container (max-width:420px){
+ #power{--bar:16px;left:1px;gap:4px;top:27%;height:54%}
+ #rail i{left:-5px;font-size:12px}#extra{font-size:9px}
+ #words{padding-inline:22px}#vol{display:none}
+}
+@media(max-height:490px) and (orientation:landscape){
+ #power{top:32%;height:49%;--bar:19px;gap:3px;left:4px}
+ #rail i{font-size:11px}
+ #mix{margin-top:0}#mix button{padding:3px 5px}
+ #controls{margin-top:3px}
+}
 </style>
 <header><div class=row id=brand><svg viewBox="0 0 28 28" style="stroke-width:3"><path d="M3 12v4m5-9v14m6-18v22m6-16v10m5-7v4"/></svg>Palco</div><nav><button id=invite data-i=qr aria-label="Convidar plateia">Convidar plateia</button><button id=add class=primary data-i=plus aria-label="Adicionar música">Adicionar música</button></nav></header>
 <main><section id=prep><div class=row><img hidden id=avatar alt=""><button id=who>Escolher cantor</button><button id=prepare>Ajustes</button></div><div class=row><button id=round>Duelo</button><button id=previewShow>Testar festa</button><button id=ranking>Ranking</button><button id=remote>Controle remoto</button></div></section><section id=stage><div id=arena><div id=screen><canvas></canvas><div class=between><span id=status class=tag>Pronto para cantar</span><div id=toneBar role=group aria-label="Tom do playback"><button id=lower aria-label="Descer meio tom" title="Descer meio tom">−</button><button id=key title="Voltar ao tom original" aria-live=polite>Tom 0</button><button id=raise aria-label="Subir meio tom" title="Subir meio tom">+</button></div><button class=bare data-i=expand id=full aria-label="Tela cheia"></button></div>
-<div id=show hidden><div id=card><div id=badge></div><div id=headline></div>
+<button id=joinCard hidden aria-label="Ampliar QR da plateia" title="Ampliar QR da plateia"><span id=qrSmall></span><span><b>Entre na plateia</b><small id=networkText></small></span></button><div id=show hidden><div id=card><div id=badge></div><div id=headline></div>
 <div id=fight hidden><b id=leftName></b><i>VS</i><b id=rightName></b></div>
 <div id=machine hidden></div><div id=showNote></div><button id=showAction>Pular</button></div></div>
-<div id=power><span>⚡ Energia</span><div id=rail role=meter aria-label="Bônus da plateia" aria-valuemin=0 aria-valuemax=10><div id=charge></div></div><b id=extra>+0 / 10</b></div>
+<div id=power><div id=rail role=meter aria-label="Energia da plateia" aria-valuemin=0 aria-valuemax=100 aria-orientation=vertical><div id=charge></div><i aria-hidden=true id=star20 style="--h:20%">★</i><i aria-hidden=true id=star40 style="--h:40%">★</i><i aria-hidden=true id=star60 style="--h:60%">★</i><i aria-hidden=true id=star80 style="--h:80%">★</i><i aria-hidden=true id=star100 style="--h:100%">★</i></div><b id=extra>0%</b></div>
 <div id=words><h1 id=line></h1><div id=next></div></div>
 <button hidden class=primary id=again>Preparar segundo cantor</button><div class=between><div id=name></div><span id=mini hidden></span><button class=bare data-i=edit id=edit>Letra</button></div></div>
-<button id=joinCard hidden title="Ampliar QR da plateia"><span id=qrSmall></span><span><b>Entre na plateia</b><small id=networkText></small></span></button></div><div id=transport><div hidden id=adjustLines><p id=markInfo></p><p>Escolha a frase e toque em “Começou agora” quando ela começar. Marque outra mais adiante para ajustar o ritmo.</p><select id=pickLine aria-label="Frase para sincronizar"></select><button id=takeMark>Começou agora</button><button id=undoMark>Desfazer</button><button id=resetMark>Restaurar</button></div><div class=tools><button id=calibrate>Sincronizar</button><button id=find>Buscar letra</button><button id=approve>Confirmar letra</button><button id=earlier aria-label="Adiantar letra">−0,5 s</button><button id=later aria-label="Atrasar letra">+0,5 s</button><span id=rating class=mut></span></div><p id=sync></p><div style="margin-top:12px" id=progress class="row mut"><span id=time>0:00</span><input type=range min=0 max=30 step=.01 value=0 id=seek aria-label="Posição"><span id=end></span></div>
+</div><div id=transport><div hidden id=adjustLines><p id=markInfo></p><p>Escolha a frase e toque em “Começou agora” quando ela começar. Marque outra mais adiante para ajustar o ritmo.</p><select id=pickLine aria-label="Frase para sincronizar"></select><button id=takeMark>Começou agora</button><button id=undoMark>Desfazer</button><button id=resetMark>Restaurar</button></div><div class=tools><button id=calibrate>Sincronizar</button><button id=find>Buscar letra</button><button id=approve>Confirmar letra</button><button id=earlier aria-label="Adiantar letra">−0,5 s</button><button id=later aria-label="Atrasar letra">+0,5 s</button><span id=rating class=mut></span></div><p id=sync></p><div style="margin-top:12px" id=progress class="row mut"><span id=time>0:00</span><input type=range min=0 max=30 step=.01 value=0 id=seek aria-label="Posição"><span id=end></span></div>
 <div id=controls><div class=row><button class=bare data-i=volume id=mute aria-label="Som"></button><input type=range id=vol value=.8 max=1 step=.01 aria-label="Volume"></div>
 <div class=row><button class=bare data-i=prev id=prev aria-label="Anterior"></button><button class=primary data-i=play id=play aria-label="Reproduzir"></button><button class=bare data-i=skip id=skip aria-label="Próxima"></button></div>
-<button class=bare data-i=timer id=timer>3 s</button></div></div></section>
+<div id=mix><button id=fxMute title="Silenciar ou reativar as reações" aria-pressed=false>🔊 Reações</button><input type=range id=fx min=0 max=22 value=12 step=1 aria-label="Volume das reações em relação à música"><b id=fxValue>12%</b></div><button class=bare data-i=timer id=timer>3 s</button></div></div></section>
 <section id=voice><div class=between><h2 data-i=mic>Afinação</h2><div class=row><button class=bare data-i=settings id=settings aria-label="Configurar voz"></button><button id=mic>Ativar microfone</button></div></div>
 <div id=stats><div><p>Nota cantada</p><strong id=note>—</strong></div><div><div id=meter><i id=pin hidden></i></div><p style="text-align:center" id=range></p></div><div><p>Pontuação</p><strong id=score>—</strong></div></div><p id=info style="margin-top:12px"></p><canvas id=plot width=800 height=108></canvas><p><span style="color:#55e2cc">● Sua voz</span>　<span style="color:#b699ff">● Guia</span>　·　Últimos 6 s e próximos 2 s</p></section>
 <aside><div class=between><h2>Fila de músicas</h2><span id=count></span></div><div id=queue></div><button id=library style="margin-bottom:10px;background:#383056">Biblioteca</button><button id=add2 data-i=plus>Adicionar música</button><button id=retry class=bare>Buscar letras pendentes</button><p id=storage style="margin-top:14px">Abrindo biblioteca…</p>
-<div id=crowd><hr><div class=between><h2>Reações da plateia</h2><span id=total>0</span></div><div id=emotes></div><div id=mix><label for=fx style="margin:0">Som das reações</label><input id=fx type=range min=0 max=22 value=12 step=1><b id=fxValue>12%</b></div><p>Até +10 pontos por rodada. Apenas reações da plateia durante o canto contam.</p><p id=hint style="margin-top:12px">Teste uma reação ou convide a plateia pelo QR Code.</p></div></aside></main>
+<div id=crowd><hr><div class=between><h2>Reações da plateia</h2><span id=total>0</span></div><div id=emotes></div><p>100 reações = 10% • 500 = 100%. Cada 10% completos valem +1 ponto. Só contam reações da plateia durante o canto.</p><p id=hint style="margin-top:12px">Teste uma reação ou convide a plateia pelo QR Code.</p></div></aside></main>
 <section hidden id=join><h2>Você está na plateia!</h2><p>Toque para enviar uma reação ao palco.</p></section>
 <dialog id=modal><div class=between><h2 id=heading></h2><button class=bare data-i=close onclick="this.closest('dialog').close()" aria-label="Fechar"></button></div><div id=body></div></dialog><div id=toast hidden></div>
 <script>
@@ -2313,10 +2354,17 @@ function overall(){return a.muted?0:Math.max(0,Math.min(1,Number($('vol').value)
 function mixLevels(){
  if(activeFx)activeFx.gain.gain.value=overall()*Number($('fx').value)/100
  if(activeMusic)activeMusic.gain.gain.value=overall()*.78
+ $('fxMute').textContent=+$('fx').value?'🔊 Reações':'🔇 Reações'
+ $('fxMute').setAttribute?.('aria-pressed',String(!Number($('fx').value)))
  $('fxValue').textContent=+$('fx').value?$('fx').value+'%':'Mudo'
 }
 $('fx').oninput=()=>{mixLevels();try{localStorage.palcoFx=$('fx').value}catch{}}
 try{if(localStorage.palcoFx!=null)$('fx').value=localStorage.palcoFx}catch{}
+let priorFx=Number($('fx').value)||12
+$('fxMute').onclick=()=>{
+ if(Number($('fx').value)){priorFx=Number($('fx').value);$('fx').value=0}else $('fx').value=priorFx
+ $('fx').oninput()
+}
 mixLevels()
 function halt(node){if(node){try{node.source.stop()}catch{}node.gain.disconnect()}}
 async function cue(i,fx=false){
@@ -2337,12 +2385,19 @@ async function cue(i,fx=false){
  source.onended=()=>{gain.disconnect();if(activeFx===item)activeFx=null;if(activeMusic===item)activeMusic=null}
  source.start()
 }
-function energy(){return Math.min(10,counts.reduce((a,b)=>a+b,0))}
+function reactionProgress(){
+ const n=Math.min(500,counts.reduce((a,b)=>a+b,0))
+ return n*(n+300)/4000
+}
+function energy(){return Math.floor(reactionProgress()/10)}
 function meter(){
- const bonus=energy()
- $('charge').style.width=bonus*10+'%';$('extra').textContent='+'+bonus+' / 10'
- $('rail').setAttribute?.('aria-valuenow',bonus)
- $('power').className=bonus===10?'full':''
+ const p=reactionProgress(),bonus=energy()
+ const label=p.toLocaleString('pt-BR',{maximumFractionDigits:1})+'%'
+ $('charge').style.height=p+'%';for(let v=20;v<=100;v+=20)$('star'+v).className=p>=v?'lit':''
+ $('extra').textContent=label
+ $('rail').setAttribute?.('aria-valuenow',p)
+ $('rail').setAttribute?.('aria-valuetext',label+' • '+bonus+' pontos extras')
+ $('power').className=p===100?'full':''
 }
 function freshCrowd(){counts.fill(0);$('total').textContent='0';meter();allowIntro=true}
 function addReaction(i,local=false){
@@ -2363,7 +2418,7 @@ function showPart(type,action){
 }
 $('showAction').onclick=()=>{const f=completeStage;dismiss();f?.()}
 function opening(test=false){
- const next=test?()=>celebrate({name:'Demonstração',points:96,base:88,bonus:8},[3,2,1,1,1],'Exemplo • nenhum ponto salvo',true):()=>startHere()
+ const next=test?()=>celebrate({name:'Demonstração',points:96,base:88,bonus:8},[140,110,90,60,40],'Exemplo • nenhum ponto salvo',true):()=>startHere()
  showPart('intro',next)
  let second=!test&&duel.first
  $('badge').textContent=test?'PRÉVIA • DUELO':second?'DUELO • 2 / 2':'DUELO • 1 / 2'
@@ -2387,7 +2442,7 @@ function celebrate(result,tally,detail,test=false){
  }
  showPart('result',null)
  $('badge').textContent=test?'PRÉVIA • PLATEIA':'ENERGIA DA PLATEIA'
- $('headline').textContent='Somando reações…';$('showNote').textContent='Cada reação vale 1 ponto • máximo de 10'
+ $('headline').textContent='Somando reações…';$('showNote').textContent='500 reações enchem a barra • até +10 pontos'
  $('machine').replaceChildren()
  tally.forEach((value,i)=>{
  const cell=document.createElement('div'),slot=document.createElement('div'),strip=document.createElement('div'),counter=document.createElement('strong')
