@@ -1,0 +1,1 @@
+{"headers":[{"source":"/(.*)","headers":[{"key":"Permissions-Policy","value":"microphone=(self), camera=()"},{"key":"Referrer-Policy","value":"no-referrer"}]}]}

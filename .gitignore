@@ -1,0 +1,9 @@
+.env*
+node_modules/
+.vercel/
+*.palco
+*.mp3
+*.wav
+*.m4a
+*.mp4
+*.zip

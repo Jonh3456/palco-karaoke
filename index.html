@@ -1,0 +1,2241 @@
+<!doctype html><html lang="pt-BR"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Palco • Karaokê</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0d0d16;color:#f7f6ff;font:15px system-ui,sans-serif;--mut:#aaa7bf;--line:#2d2c3d;--v:#a891ff;color-scheme:dark}main,header{max-width:1340px;margin:auto;padding:0 4%}header,.row,nav,.between{display:flex;align-items:center;gap:12px}header,.between{justify-content:space-between}header{height:88px}#brand{font-size:26px;letter-spacing:-1.3px;font-weight:850;gap:9px}#brand svg{width:37px;height:37px;background:linear-gradient(135deg,#a254ff,#6430e8);border-radius:12px;padding:5px}svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}button,input,select,textarea,.btn{font:inherit;color:inherit;background:#212130;border:1px solid #38374a;border-radius:12px;padding:11px 14px;max-width:100%}button,.btn{font-size:14px;font-weight:630;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:.2s}button:hover,.btn:hover{background:#393450}button:active{transform:scale(.96)}.primary{background:#7950f7;border-color:#895aff;color:white}.primary:hover{background:#9266ff}.bare{background:none;border:0;padding:8px}main{display:grid;grid-template-columns:minmax(0,2.35fr) minmax(295px,1fr);gap:20px;padding-bottom:35px}section,aside,dialog{background:#171722;border:1px solid var(--line);border-radius:21px;overflow:hidden}#screen{position:relative;isolation:isolate;height:clamp(350px,47vh,530px);background:radial-gradient(ellipse at 85% 90%,#ad206a77,transparent 53%),radial-gradient(ellipse at 27% 80%,#6425ecaa,transparent 62%),linear-gradient(125deg,#20143e,#110e21 60%,#341530);padding:21px 24px;display:flex;flex-direction:column;justify-content:space-between}canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1}.tag,small{font-size:11px;letter-spacing:1.6px;text-transform:uppercase;font-weight:750;color:#c4b6ff}.tag{background:#18122dcc;border:1px solid #ffffff22;padding:8px 12px;border-radius:22px;color:white;letter-spacing:1px}.tag:before{content:'';display:inline-block;background:#54e6c6;border-radius:50%;width:7px;height:7px;margin-right:8px}#words{min-height:0;text-align:center;text-shadow:0 3px 22px #170936;overflow:auto}h1{font-size:clamp(30px,3.5vw,56px);letter-spacing:-.045em;line-height:1.14;margin:10px 0 13px;overflow-wrap:anywhere}#next{color:#d2c2f1;font-size:clamp(16px,1.55vw,25px);font-weight:500}#name{font-weight:680;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;max-width:55%;flex:1}#mini{font-size:13px;color:#eee;font-weight:700;white-space:nowrap}#transport{padding:16px 24px}input[type=range]{padding:0;min-width:0;flex:1;accent-color:#a68aff;cursor:pointer}#controls{display:grid;grid-template-columns:1fr auto 1fr;margin-top:12px;align-items:center}#play{border-radius:50%;width:55px;height:55px;box-shadow:0 0 25px #773eff40}#play svg{fill:white;width:23px;height:23px}#vol{width:65px;flex:none}#controls>button{justify-self:end}.mut,p{color:var(--mut);font-size:13px;line-height:1.55}#progress{font-variant-numeric:tabular-nums}h2,h3,p{margin:0}h2{font-size:19px;letter-spacing:-.5px}aside,#voice{padding:21px}aside{grid-column:2;grid-row:1/3;display:flex;flex-direction:column;min-width:0}#queue{margin:18px 0 12px;max-height:470px;overflow:auto}.track{display:flex;align-items:center;padding:10px;gap:10px;border-radius:13px;border:1px solid transparent;margin-bottom:5px}.track.active{background:#28213f;border-color:#53417e}.track>button:first-child{flex:1;min-width:0;text-align:left;justify-content:start;padding:0;gap:12px}b,span{min-width:0}.track b,.track p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}.track p{font-weight:400;font-size:12px;margin-top:4px}.cover{flex:none;display:grid;place-items:center;background:linear-gradient(140deg,#bc7dff,#5834ca 60%,#372573);width:45px;height:45px;border-radius:10px}.cover svg{width:25px;height:25px}#add2{border-style:dashed;background:none;color:#c4adff}#add2:hover{background:#242237}#crowd{margin-top:auto;padding-top:30px}hr{border:0;border-top:1px solid var(--line);margin:19px 0}#emotes{display:flex;gap:7px;margin:15px 0 0}#emotes button{font-size:22px;flex:1;padding:9px 0}#count,#total{color:#c9baff;background:#31294b;padding:4px 10px;border-radius:12px;font-size:12px}#stats{display:grid;grid-template-columns:1fr 2fr 1fr;gap:20px;align-items:center;margin-top:19px}#stats strong{display:block;font-size:26px;letter-spacing:-1px}#stats>div:last-child{text-align:right}#score{color:#ae92ff}#meter{height:8px;border-radius:8px;background:linear-gradient(90deg,#f09099,#ffe686 21%,#54dec3 25% 75%,#ffe686 79%,#f09099);position:relative;margin:10px 0}#pin{position:absolute;height:18px;width:4px;background:white;top:-5px;border-radius:4px;box-shadow:0 0 6px black}#voice h2 svg{color:var(--v);margin-right:7px}dialog{width:min(500px,94vw);padding:24px;max-height:92dvh;overflow:auto;color:white}dialog::backdrop{background:#06040bd9;backdrop-filter:blur(6px)}label{display:block;margin:15px 0 6px;font-size:13px;color:#cecbe0}dialog input,dialog textarea,dialog select{width:100%;margin-top:6px}dialog p{margin:10px 0}dialog .primary{margin-top:16px;width:100%}a{color:#c7b2ff}#toast{position:fixed;bottom:25px;left:50%;transform:translateX(-50%);background:#efeaff;color:#211531;padding:13px 19px;border-radius:14px;z-index:15;width:max-content;max-width:95%}.float{position:absolute;bottom:12%;animation:rise 2.4s forwards;font-size:38px;pointer-events:none}@keyframes rise{to{transform:translate(-20px,-270px) rotate(18deg);opacity:0}}[hidden]{display:none!important}#stage:fullscreen #screen,.big #screen{height:calc(100dvh - 125px)}.big{position:fixed;inset:0;z-index:9}.big h1,:fullscreen h1{font-size:6vw}#qr svg{width:225px;height:auto;stroke:none;display:block;margin:auto}#join{margin:auto;max-width:460px;text-align:center;padding:32px 20px}#join #emotes{display:grid;grid-template-columns:1fr 1fr}#join button{font-size:48px;padding:28px}
+@media(max-width:880px){main{grid-template-columns:100%;gap:14px}aside{grid-area:auto}header{height:73px}#screen{height:350px}#voice{grid-row:2}}
+@media(max-width:560px){header,main{padding-left:12px;padding-right:12px}header button{font-size:0;gap:0;padding:11px}nav{gap:7px}#brand{font-size:23px}#screen{padding:14px;height:330px}#transport,#voice,aside{padding:15px}#vol{display:none}#controls .row{gap:5px}#stats{gap:10px}#stats strong{font-size:21px}#stats p{font-size:11px}#mic{font-size:12px;padding:10px}h2{font-size:17px}.tag{font-size:9px}#screen .row{gap:5px}}
+#prep{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:14px 18px}#avatar{width:38px;height:38px;border-radius:50%;object-fit:cover}#prep .row,.tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}#prep button,.tools button{padding:9px 12px;font-size:13px}#key{background:#39305b;color:#e1d3ff}#sync{margin-top:10px;overflow-wrap:anywhere}#plot{position:static;display:block;width:100%;height:76px;background:#100f1d;border-radius:10px;margin:10px 0 6px}#options button,#keys button{display:block;width:100%;margin-top:9px}#join #stars button{font-size:16px;padding:11px;color:#ffd169}#stars{display:flex;gap:5px;justify-content:center}#stars button{flex:1}#options{margin-top:15px}#leaders h3{margin-top:18px}#auto{width:auto}#again{margin:0 auto}aside{grid-row:2/4}#queue{max-height:510px}#rank{margin-top:10px}.track>button:first-child>span:last-child{flex:1}.track .cover{width:39px;height:39px}.track{gap:4px;padding:8px}#brand:after{content:'2.3';font-size:10px;letter-spacing:0;color:#bca0ff;border:1px solid #4c3d69;padding:2px 5px;border-radius:6px}.track .msg{color:#cdbbff}.track .ok{color:#63e9d1}
+@media(max-width:880px){aside{grid-area:auto}#voice{grid-row:3}#prep{padding:10px}#prep .row{gap:6px}#prep button{padding:8px 9px;font-size:12px}#screen{height:315px}}@media(max-width:400px){#brand:after{display:none}#prep button{padding:8px}#stats{gap:6px}}
+#stage:fullscreen,.big{display:flex;flex-direction:column}#stage:fullscreen #screen,.big #screen{height:auto;flex:1;min-height:0}#stage:fullscreen #transport,.big #transport{flex:none}#stage:fullscreen .tools,.big .tools,#stage:fullscreen #sync,.big #sync{display:none}@media(max-height:500px){#stage:fullscreen #transport,.big #transport{padding:4px 12px}#stage:fullscreen h1,.big h1{font-size:5vw}#stage:fullscreen #screen,.big #screen{padding:6px 14px}}#join #keys button{font-size:20px;padding:18px}#line .kara{background-clip:text;-webkit-background-clip:text;color:transparent;-webkit-text-fill-color:transparent;box-decoration-break:clone;-webkit-box-decoration-break:clone}#line{text-shadow:none;filter:drop-shadow(0 3px 9px #150a39)}#adjustLines{padding:12px;background:#221c36;border-radius:12px;margin-bottom:12px}#pickLine{width:100%;margin:8px 0}#adjustLines button{padding:9px;margin:3px 2px}#calibrate{background:#483579;color:white}#markInfo{color:#d2c1ff}#takeMark{background:#ffdb42;color:#211736;border-color:#ffdb42}@media(forced-colors:active){#line .kara{-webkit-text-fill-color:CanvasText;color:CanvasText}}#toneBar{display:flex;align-items:center;background:#100b23e6;border:1px solid #ffffff35;border-radius:15px;padding:3px;margin-left:auto;flex:none;box-shadow:0 3px 14px #09031744}
+#toneBar button{touch-action:manipulation;height:44px;padding:0;border:0;font:700 25px system-ui;width:44px;background:#7142dd;border-radius:11px;color:white}
+#toneBar #key{width:88px;font-size:14px;letter-spacing:0;background:transparent;color:#fff;font-variant-numeric:tabular-nums}
+#toneBar button:hover:not(:disabled){background:#915fff}#toneBar button:disabled{opacity:.38;cursor:default}
+#screen>.between:first-of-type{gap:8px;flex-wrap:wrap}
+@media(max-width:560px){#screen>.between:first-of-type{gap:5px}#toneBar #key{width:72px;font-size:13px}#toneBar button{width:42px;height:42px}#screen #status{padding:5px 7px;max-width:90px;line-height:1.25;letter-spacing:.35px}#screen #full{padding:5px}}
+@media(max-width:390px){#screen #status{font-size:0;padding:6px}#screen #status:before{margin:0}}
+</style>
+<header><div class=row id=brand><svg viewBox="0 0 28 28" style="stroke-width:3"><path d="M3 12v4m5-9v14m6-18v22m6-16v10m5-7v4"/></svg>Palco</div><nav><button id=invite data-i=qr aria-label="Convidar plateia">Convidar plateia</button><button id=add class=primary data-i=plus aria-label="Adicionar música">Adicionar música</button></nav></header>
+<main><section id=prep><div class=row><img hidden id=avatar alt=""><button id=who>Escolher cantor</button><button id=prepare>Ajustes</button></div><div class=row><button id=round>Duelo</button><button id=ranking>Ranking</button><button id=remote>Controle remoto</button></div></section><section id=stage><div id=screen><canvas></canvas><div class=between><span id=status class=tag>Pronto para cantar</span><div id=toneBar role=group aria-label="Tom do playback"><button id=lower aria-label="Descer meio tom" title="Descer meio tom">−</button><button id=key title="Voltar ao tom original" aria-live=polite>Tom 0</button><button id=raise aria-label="Subir meio tom" title="Subir meio tom">+</button></div><button class=bare data-i=expand id=full aria-label="Tela cheia"></button></div>
+<div id=words><h1 id=line></h1><div id=next></div></div>
+<button hidden class=primary id=again>Preparar segundo cantor</button><div class=between><div id=name></div><span id=mini hidden></span><button class=bare data-i=edit id=edit>Letra</button></div></div>
+<div id=transport><div hidden id=adjustLines><p id=markInfo></p><p>Escolha a frase e toque em “Começou agora” quando ela começar. Marque outra mais adiante para ajustar o ritmo.</p><select id=pickLine aria-label="Frase para sincronizar"></select><button id=takeMark>Começou agora</button><button id=undoMark>Desfazer</button><button id=resetMark>Restaurar</button></div><div class=tools><button id=calibrate>Sincronizar</button><button id=find>Buscar letra</button><button id=approve>Confirmar letra</button><button id=earlier aria-label="Adiantar letra">−0,5 s</button><button id=later aria-label="Atrasar letra">+0,5 s</button><span id=rating class=mut></span></div><p id=sync></p><div style="margin-top:12px" id=progress class="row mut"><span id=time>0:00</span><input type=range min=0 max=30 step=.01 value=0 id=seek aria-label="Posição"><span id=end></span></div>
+<div id=controls><div class=row><button class=bare data-i=volume id=mute aria-label="Som"></button><input type=range id=vol value=.8 max=1 step=.01 aria-label="Volume"></div>
+<div class=row><button class=bare data-i=prev id=prev aria-label="Anterior"></button><button class=primary data-i=play id=play aria-label="Reproduzir"></button><button class=bare data-i=skip id=skip aria-label="Próxima"></button></div>
+<button class=bare data-i=timer id=timer>3 s</button></div></div></section>
+<section id=voice><div class=between><h2 data-i=mic>Afinação</h2><div class=row><button class=bare data-i=settings id=settings aria-label="Configurar voz"></button><button id=mic>Ativar microfone</button></div></div>
+<div id=stats><div><p>Nota cantada</p><strong id=note>—</strong></div><div><div id=meter><i id=pin hidden></i></div><p style="text-align:center" id=range></p></div><div><p>Pontuação</p><strong id=score>—</strong></div></div><p id=info style="margin-top:12px"></p><canvas id=plot width=800 height=108></canvas><p><span style="color:#55e2cc">● Sua voz</span>　<span style="color:#b699ff">● Guia</span>　·　Últimos 6 s e próximos 2 s</p></section>
+<aside><div class=between><h2>Fila de músicas</h2><span id=count></span></div><div id=queue></div><button id=library style="margin-bottom:10px;background:#383056">Biblioteca</button><button id=add2 data-i=plus>Adicionar música</button><button id=retry class=bare>Buscar letras pendentes</button><p id=storage style="margin-top:14px">Abrindo biblioteca…</p>
+<div id=crowd><hr><div class=between><h2>Reações da plateia</h2><span id=total>0</span></div><div id=emotes></div><p id=hint style="margin-top:12px">Teste uma reação ou convide a plateia pelo QR Code.</p></div></aside></main>
+<section hidden id=join><h2>Você está na plateia!</h2><p>Toque para enviar uma reação ao palco.</p></section>
+<dialog id=modal><div class=between><h2 id=heading></h2><button class=bare data-i=close onclick="this.closest('dialog').close()" aria-label="Fechar"></button></div><div id=body></div></dialog><div id=toast hidden></div>
+<script>
+/*
+                                 Apache License
+                           Version 2.0, January 2004
+                        http://www.apache.org/licenses/
+
+   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+
+   1. Definitions.
+
+      "License" shall mean the terms and conditions for use, reproduction,
+      and distribution as defined by Sections 1 through 9 of this document.
+
+      "Licensor" shall mean the copyright owner or entity authorized by
+      the copyright owner that is granting the License.
+
+      "Legal Entity" shall mean the union of the acting entity and all
+      other entities that control, are controlled by, or are under common
+      control with that entity. For the purposes of this definition,
+      "control" means (i) the power, direct or indirect, to cause the
+      direction or management of such entity, whether by contract or
+      otherwise, or (ii) ownership of fifty percent (50%) or more of the
+      outstanding shares, or (iii) beneficial ownership of such entity.
+
+      "You" (or "Your") shall mean an individual or Legal Entity
+      exercising permissions granted by this License.
+
+      "Source" form shall mean the preferred form for making modifications,
+      including but not limited to software source code, documentation
+      source, and configuration files.
+
+      "Object" form shall mean any form resulting from mechanical
+      transformation or translation of a Source form, including but
+      not limited to compiled object code, generated documentation,
+      and conversions to other media types.
+
+      "Work" shall mean the work of authorship, whether in Source or
+      Object form, made available under the License, as indicated by a
+      copyright notice that is included in or attached to the work
+      (an example is provided in the Appendix below).
+
+      "Derivative Works" shall mean any work, whether in Source or Object
+      form, that is based on (or derived from) the Work and for which the
+      editorial revisions, annotations, elaborations, or other modifications
+      represent, as a whole, an original work of authorship. For the purposes
+      of this License, Derivative Works shall not include works that remain
+      separable from, or merely link (or bind by name) to the interfaces of,
+      the Work and Derivative Works thereof.
+
+      "Contribution" shall mean any work of authorship, including
+      the original version of the Work and any modifications or additions
+      to that Work or Derivative Works thereof, that is intentionally
+      submitted to Licensor for inclusion in the Work by the copyright owner
+      or by an individual or Legal Entity authorized to submit on behalf of
+      the copyright owner. For the purposes of this definition, "submitted"
+      means any form of electronic, verbal, or written communication sent
+      to the Licensor or its representatives, including but not limited to
+      communication on electronic mailing lists, source code control systems,
+      and issue tracking systems that are managed by, or on behalf of, the
+      Licensor for the purpose of discussing and improving the Work, but
+      excluding communication that is conspicuously marked or otherwise
+      designated in writing by the copyright owner as "Not a Contribution."
+
+      "Contributor" shall mean Licensor and any individual or Legal Entity
+      on behalf of whom a Contribution has been received by Licensor and
+      subsequently incorporated within the Work.
+
+   2. Grant of Copyright License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      copyright license to reproduce, prepare Derivative Works of,
+      publicly display, publicly perform, sublicense, and distribute the
+      Work and such Derivative Works in Source or Object form.
+
+   3. Grant of Patent License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      (except as stated in this section) patent license to make, have made,
+      use, offer to sell, sell, import, and otherwise transfer the Work,
+      where such license applies only to those patent claims licensable
+      by such Contributor that are necessarily infringed by their
+      Contribution(s) alone or by combination of their Contribution(s)
+      with the Work to which such Contribution(s) was submitted. If You
+      institute patent litigation against any entity (including a
+      cross-claim or counterclaim in a lawsuit) alleging that the Work
+      or a Contribution incorporated within the Work constitutes direct
+      or contributory patent infringement, then any patent licenses
+      granted to You under this License for that Work shall terminate
+      as of the date such litigation is filed.
+
+   4. Redistribution. You may reproduce and distribute copies of the
+      Work or Derivative Works thereof in any medium, with or without
+      modifications, and in Source or Object form, provided that You
+      meet the following conditions:
+
+      (a) You must give any other recipients of the Work or
+          Derivative Works a copy of this License; and
+
+      (b) You must cause any modified files to carry prominent notices
+          stating that You changed the files; and
+
+      (c) You must retain, in the Source form of any Derivative Works
+          that You distribute, all copyright, patent, trademark, and
+          attribution notices from the Source form of the Work,
+          excluding those notices that do not pertain to any part of
+          the Derivative Works; and
+
+      (d) If the Work includes a "NOTICE" text file as part of its
+          distribution, then any Derivative Works that You distribute must
+          include a readable copy of the attribution notices contained
+          within such NOTICE file, excluding those notices that do not
+          pertain to any part of the Derivative Works, in at least one
+          of the following places: within a NOTICE text file distributed
+          as part of the Derivative Works; within the Source form or
+          documentation, if provided along with the Derivative Works; or,
+          within a display generated by the Derivative Works, if and
+          wherever such third-party notices normally appear. The contents
+          of the NOTICE file are for informational purposes only and
+          do not modify the License. You may add Your own attribution
+          notices within Derivative Works that You distribute, alongside
+          or as an addendum to the NOTICE text from the Work, provided
+          that such additional attribution notices cannot be construed
+          as modifying the License.
+
+      You may add Your own copyright statement to Your modifications and
+      may provide additional or different license terms and conditions
+      for use, reproduction, or distribution of Your modifications, or
+      for any such Derivative Works as a whole, provided Your use,
+      reproduction, and distribution of the Work otherwise complies with
+      the conditions stated in this License.
+
+   5. Submission of Contributions. Unless You explicitly state otherwise,
+      any Contribution intentionally submitted for inclusion in the Work
+      by You to the Licensor shall be under the terms and conditions of
+      this License, without any additional terms or conditions.
+      Notwithstanding the above, nothing herein shall supersede or modify
+      the terms of any separate license agreement you may have executed
+      with Licensor regarding such Contributions.
+
+   6. Trademarks. This License does not grant permission to use the trade
+      names, trademarks, service marks, or product names of the Licensor,
+      except as required for reasonable and customary use in describing the
+      origin of the Work and reproducing the content of the NOTICE file.
+
+   7. Disclaimer of Warranty. Unless required by applicable law or
+      agreed to in writing, Licensor provides the Work (and each
+      Contributor provides its Contributions) on an "AS IS" BASIS,
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
+      implied, including, without limitation, any warranties or conditions
+      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
+      PARTICULAR PURPOSE. You are solely responsible for determining the
+      appropriateness of using or redistributing the Work and assume any
+      risks associated with Your exercise of permissions under this License.
+
+   8. Limitation of Liability. In no event and under no legal theory,
+      whether in tort (including negligence), contract, or otherwise,
+      unless required by applicable law (such as deliberate and grossly
+      negligent acts) or agreed to in writing, shall any Contributor be
+      liable to You for damages, including any direct, indirect, special,
+      incidental, or consequential damages of any character arising as a
+      result of this License or out of the use or inability to use the
+      Work (including but not limited to damages for loss of goodwill,
+      work stoppage, computer failure or malfunction, or any and all
+      other commercial damages or losses), even if such Contributor
+      has been advised of the possibility of such damages.
+
+   9. Accepting Warranty or Additional Liability. While redistributing
+      the Work or Derivative Works thereof, You may choose to offer,
+      and charge a fee for, acceptance of support, warranty, indemnity,
+      or other liability obligations and/or rights consistent with this
+      License. However, in accepting such obligations, You may act only
+      on Your own behalf and on Your sole responsibility, not on behalf
+      of any other Contributor, and only if You agree to indemnify,
+      defend, and hold each Contributor harmless for any liability
+      incurred by, or claims asserted against, such Contributor by reason
+      of your accepting any such warranty or additional liability.
+
+   END OF TERMS AND CONDITIONS
+
+   APPENDIX: How to apply the Apache License to your work.
+
+      To apply the Apache License to your work, attach the following
+      boilerplate notice, with the fields enclosed by brackets "[]"
+      replaced with your own identifying information. (Don't include
+      the brackets!)  The text should be enclosed in the appropriate
+      comment syntax for the file format. We also recommend that a
+      file or class name and description of purpose be included on the
+      same "printed page" as the copyright notice for easier
+      identification within third-party archives.
+
+   Copyright [yyyy] [name of copyright owner]
+
+   Licensed under the Apache License, Version 2.0 (the "License");
+   you may not use this file except in compliance with the License.
+   You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+   Unless required by applicable law or agreed to in writing, software
+   distributed under the License is distributed on an "AS IS" BASIS,
+   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   See the License for the specific language governing permissions and
+   limitations under the License.
+
+==============================================================
+This product also include the following software:
+==============================================================
+
+ QRCode for JavaScript
+
+ Copyright (c) 2009 Kazuhiko Arase
+
+ URL: http://www.d-project.com/
+
+ Licensed under the MIT license:
+   http://www.opensource.org/licenses/mit-license.php
+
+ The word "QR Code" is registered trademark of 
+ DENSO WAVE INCORPORATED
+   http://www.denso-wave.com/qrcode/faqpatent-e.html
+
+Located in ./vendor/QRCode
+- project has been modified to work in Node and some refactoring was done for code cleanup
+*/
+const QR=(()=>{const modules={};modules['./QR8bitByte']=function(module,require){
+var QRMode = require('./QRMode');
+
+function QR8bitByte(data) {
+	this.mode = QRMode.MODE_8BIT_BYTE;
+	this.data = data;
+}
+
+QR8bitByte.prototype = {
+
+	getLength : function() {
+		return this.data.length;
+	},
+	
+	write : function(buffer) {
+		for (var i = 0; i < this.data.length; i++) {
+			// not JIS ...
+			buffer.put(this.data.charCodeAt(i), 8);
+		}
+	}
+};
+
+module.exports = QR8bitByte;
+
+};
+modules['./QRBitBuffer']=function(module,require){
+function QRBitBuffer() {
+	this.buffer = [];
+	this.length = 0;
+}
+
+QRBitBuffer.prototype = {
+
+	get : function(index) {
+		var bufIndex = Math.floor(index / 8);
+		return ( (this.buffer[bufIndex] >>> (7 - index % 8) ) & 1) == 1;
+	},
+	
+	put : function(num, length) {
+		for (var i = 0; i < length; i++) {
+			this.putBit( ( (num >>> (length - i - 1) ) & 1) == 1);
+		}
+	},
+	
+	getLengthInBits : function() {
+		return this.length;
+	},
+	
+	putBit : function(bit) {
+	
+		var bufIndex = Math.floor(this.length / 8);
+		if (this.buffer.length <= bufIndex) {
+			this.buffer.push(0);
+		}
+	
+		if (bit) {
+			this.buffer[bufIndex] |= (0x80 >>> (this.length % 8) );
+		}
+	
+		this.length++;
+	}
+};
+
+module.exports = QRBitBuffer;
+
+};
+modules['./QRErrorCorrectLevel']=function(module,require){
+module.exports = {
+	L : 1,
+	M : 0,
+	Q : 3,
+	H : 2
+};
+
+
+};
+modules['./QRMaskPattern']=function(module,require){
+module.exports = {
+	PATTERN000 : 0,
+	PATTERN001 : 1,
+	PATTERN010 : 2,
+	PATTERN011 : 3,
+	PATTERN100 : 4,
+	PATTERN101 : 5,
+	PATTERN110 : 6,
+	PATTERN111 : 7
+};
+
+};
+modules['./QRMath']=function(module,require){
+var QRMath = {
+
+	glog : function(n) {
+	
+		if (n < 1) {
+			throw new Error("glog(" + n + ")");
+		}
+		
+		return QRMath.LOG_TABLE[n];
+	},
+	
+	gexp : function(n) {
+	
+		while (n < 0) {
+			n += 255;
+		}
+	
+		while (n >= 256) {
+			n -= 255;
+		}
+	
+		return QRMath.EXP_TABLE[n];
+	},
+	
+	EXP_TABLE : new Array(256),
+	
+	LOG_TABLE : new Array(256)
+
+};
+	
+for (var i = 0; i < 8; i++) {
+	QRMath.EXP_TABLE[i] = 1 << i;
+}
+for (var i = 8; i < 256; i++) {
+	QRMath.EXP_TABLE[i] = QRMath.EXP_TABLE[i - 4]
+		^ QRMath.EXP_TABLE[i - 5]
+		^ QRMath.EXP_TABLE[i - 6]
+		^ QRMath.EXP_TABLE[i - 8];
+}
+for (var i = 0; i < 255; i++) {
+	QRMath.LOG_TABLE[QRMath.EXP_TABLE[i] ] = i;
+}
+
+module.exports = QRMath;
+
+};
+modules['./QRMode']=function(module,require){
+module.exports = {
+    MODE_NUMBER :       1 << 0,
+    MODE_ALPHA_NUM :    1 << 1,
+    MODE_8BIT_BYTE :    1 << 2,
+    MODE_KANJI :        1 << 3
+};
+
+};
+modules['./QRPolynomial']=function(module,require){
+var QRMath = require('./QRMath');
+
+function QRPolynomial(num, shift) {
+	if (num.length === undefined) {
+		throw new Error(num.length + "/" + shift);
+	}
+
+	var offset = 0;
+
+	while (offset < num.length && num[offset] === 0) {
+		offset++;
+	}
+
+	this.num = new Array(num.length - offset + shift);
+	for (var i = 0; i < num.length - offset; i++) {
+		this.num[i] = num[i + offset];
+	}
+}
+
+QRPolynomial.prototype = {
+
+	get : function(index) {
+		return this.num[index];
+	},
+	
+	getLength : function() {
+		return this.num.length;
+	},
+	
+	multiply : function(e) {
+	
+		var num = new Array(this.getLength() + e.getLength() - 1);
+	
+		for (var i = 0; i < this.getLength(); i++) {
+			for (var j = 0; j < e.getLength(); j++) {
+				num[i + j] ^= QRMath.gexp(QRMath.glog(this.get(i) ) + QRMath.glog(e.get(j) ) );
+			}
+		}
+	
+		return new QRPolynomial(num, 0);
+	},
+	
+	mod : function(e) {
+	
+		if (this.getLength() - e.getLength() < 0) {
+			return this;
+		}
+	
+		var ratio = QRMath.glog(this.get(0) ) - QRMath.glog(e.get(0) );
+	
+		var num = new Array(this.getLength() );
+		
+		for (var i = 0; i < this.getLength(); i++) {
+			num[i] = this.get(i);
+		}
+		
+		for (var x = 0; x < e.getLength(); x++) {
+			num[x] ^= QRMath.gexp(QRMath.glog(e.get(x) ) + ratio);
+		}
+	
+		// recursive call
+		return new QRPolynomial(num, 0).mod(e);
+	}
+};
+
+module.exports = QRPolynomial;
+
+};
+modules['./QRRSBlock']=function(module,require){
+var QRErrorCorrectLevel = require('./QRErrorCorrectLevel');
+
+function QRRSBlock(totalCount, dataCount) {
+	this.totalCount = totalCount;
+	this.dataCount  = dataCount;
+}
+
+QRRSBlock.RS_BLOCK_TABLE = [
+
+	// L
+	// M
+	// Q
+	// H
+
+	// 1
+	[1, 26, 19],
+	[1, 26, 16],
+	[1, 26, 13],
+	[1, 26, 9],
+	
+	// 2
+	[1, 44, 34],
+	[1, 44, 28],
+	[1, 44, 22],
+	[1, 44, 16],
+
+	// 3
+	[1, 70, 55],
+	[1, 70, 44],
+	[2, 35, 17],
+	[2, 35, 13],
+
+	// 4		
+	[1, 100, 80],
+	[2, 50, 32],
+	[2, 50, 24],
+	[4, 25, 9],
+	
+	// 5
+	[1, 134, 108],
+	[2, 67, 43],
+	[2, 33, 15, 2, 34, 16],
+	[2, 33, 11, 2, 34, 12],
+	
+	// 6
+	[2, 86, 68],
+	[4, 43, 27],
+	[4, 43, 19],
+	[4, 43, 15],
+	
+	// 7		
+	[2, 98, 78],
+	[4, 49, 31],
+	[2, 32, 14, 4, 33, 15],
+	[4, 39, 13, 1, 40, 14],
+	
+	// 8
+	[2, 121, 97],
+	[2, 60, 38, 2, 61, 39],
+	[4, 40, 18, 2, 41, 19],
+	[4, 40, 14, 2, 41, 15],
+	
+	// 9
+	[2, 146, 116],
+	[3, 58, 36, 2, 59, 37],
+	[4, 36, 16, 4, 37, 17],
+	[4, 36, 12, 4, 37, 13],
+	
+	// 10		
+	[2, 86, 68, 2, 87, 69],
+	[4, 69, 43, 1, 70, 44],
+	[6, 43, 19, 2, 44, 20],
+	[6, 43, 15, 2, 44, 16],
+
+	// 11
+	[4, 101, 81],
+	[1, 80, 50, 4, 81, 51],
+	[4, 50, 22, 4, 51, 23],
+	[3, 36, 12, 8, 37, 13],
+
+	// 12
+	[2, 116, 92, 2, 117, 93],
+	[6, 58, 36, 2, 59, 37],
+	[4, 46, 20, 6, 47, 21],
+	[7, 42, 14, 4, 43, 15],
+
+	// 13
+	[4, 133, 107],
+	[8, 59, 37, 1, 60, 38],
+	[8, 44, 20, 4, 45, 21],
+	[12, 33, 11, 4, 34, 12],
+
+	// 14
+	[3, 145, 115, 1, 146, 116],
+	[4, 64, 40, 5, 65, 41],
+	[11, 36, 16, 5, 37, 17],
+	[11, 36, 12, 5, 37, 13],
+
+	// 15
+	[5, 109, 87, 1, 110, 88],
+	[5, 65, 41, 5, 66, 42],
+	[5, 54, 24, 7, 55, 25],
+	[11, 36, 12],
+
+	// 16
+	[5, 122, 98, 1, 123, 99],
+	[7, 73, 45, 3, 74, 46],
+	[15, 43, 19, 2, 44, 20],
+	[3, 45, 15, 13, 46, 16],
+
+	// 17
+	[1, 135, 107, 5, 136, 108],
+	[10, 74, 46, 1, 75, 47],
+	[1, 50, 22, 15, 51, 23],
+	[2, 42, 14, 17, 43, 15],
+
+	// 18
+	[5, 150, 120, 1, 151, 121],
+	[9, 69, 43, 4, 70, 44],
+	[17, 50, 22, 1, 51, 23],
+	[2, 42, 14, 19, 43, 15],
+
+	// 19
+	[3, 141, 113, 4, 142, 114],
+	[3, 70, 44, 11, 71, 45],
+	[17, 47, 21, 4, 48, 22],
+	[9, 39, 13, 16, 40, 14],
+
+	// 20
+	[3, 135, 107, 5, 136, 108],
+	[3, 67, 41, 13, 68, 42],
+	[15, 54, 24, 5, 55, 25],
+	[15, 43, 15, 10, 44, 16],
+
+	// 21
+	[4, 144, 116, 4, 145, 117],
+	[17, 68, 42],
+	[17, 50, 22, 6, 51, 23],
+	[19, 46, 16, 6, 47, 17],
+
+	// 22
+	[2, 139, 111, 7, 140, 112],
+	[17, 74, 46],
+	[7, 54, 24, 16, 55, 25],
+	[34, 37, 13],
+
+	// 23
+	[4, 151, 121, 5, 152, 122],
+	[4, 75, 47, 14, 76, 48],
+	[11, 54, 24, 14, 55, 25],
+	[16, 45, 15, 14, 46, 16],
+
+	// 24
+	[6, 147, 117, 4, 148, 118],
+	[6, 73, 45, 14, 74, 46],
+	[11, 54, 24, 16, 55, 25],
+	[30, 46, 16, 2, 47, 17],
+
+	// 25
+	[8, 132, 106, 4, 133, 107],
+	[8, 75, 47, 13, 76, 48],
+	[7, 54, 24, 22, 55, 25],
+	[22, 45, 15, 13, 46, 16],
+
+	// 26
+	[10, 142, 114, 2, 143, 115],
+	[19, 74, 46, 4, 75, 47],
+	[28, 50, 22, 6, 51, 23],
+	[33, 46, 16, 4, 47, 17],
+
+	// 27
+	[8, 152, 122, 4, 153, 123],
+	[22, 73, 45, 3, 74, 46],
+	[8, 53, 23, 26, 54, 24],
+	[12, 45, 15, 28, 46, 16],
+
+	// 28
+	[3, 147, 117, 10, 148, 118],
+	[3, 73, 45, 23, 74, 46],
+	[4, 54, 24, 31, 55, 25],
+	[11, 45, 15, 31, 46, 16],
+
+	// 29
+	[7, 146, 116, 7, 147, 117],
+	[21, 73, 45, 7, 74, 46],
+	[1, 53, 23, 37, 54, 24],
+	[19, 45, 15, 26, 46, 16],
+
+	// 30
+	[5, 145, 115, 10, 146, 116],
+	[19, 75, 47, 10, 76, 48],
+	[15, 54, 24, 25, 55, 25],
+	[23, 45, 15, 25, 46, 16],
+
+	// 31
+	[13, 145, 115, 3, 146, 116],
+	[2, 74, 46, 29, 75, 47],
+	[42, 54, 24, 1, 55, 25],
+	[23, 45, 15, 28, 46, 16],
+
+	// 32
+	[17, 145, 115],
+	[10, 74, 46, 23, 75, 47],
+	[10, 54, 24, 35, 55, 25],
+	[19, 45, 15, 35, 46, 16],
+
+	// 33
+	[17, 145, 115, 1, 146, 116],
+	[14, 74, 46, 21, 75, 47],
+	[29, 54, 24, 19, 55, 25],
+	[11, 45, 15, 46, 46, 16],
+
+	// 34
+	[13, 145, 115, 6, 146, 116],
+	[14, 74, 46, 23, 75, 47],
+	[44, 54, 24, 7, 55, 25],
+	[59, 46, 16, 1, 47, 17],
+
+	// 35
+	[12, 151, 121, 7, 152, 122],
+	[12, 75, 47, 26, 76, 48],
+	[39, 54, 24, 14, 55, 25],
+	[22, 45, 15, 41, 46, 16],
+
+	// 36
+	[6, 151, 121, 14, 152, 122],
+	[6, 75, 47, 34, 76, 48],
+	[46, 54, 24, 10, 55, 25],
+	[2, 45, 15, 64, 46, 16],
+
+	// 37
+	[17, 152, 122, 4, 153, 123],
+	[29, 74, 46, 14, 75, 47],
+	[49, 54, 24, 10, 55, 25],
+	[24, 45, 15, 46, 46, 16],
+
+	// 38
+	[4, 152, 122, 18, 153, 123],
+	[13, 74, 46, 32, 75, 47],
+	[48, 54, 24, 14, 55, 25],
+	[42, 45, 15, 32, 46, 16],
+
+	// 39
+	[20, 147, 117, 4, 148, 118],
+	[40, 75, 47, 7, 76, 48],
+	[43, 54, 24, 22, 55, 25],
+	[10, 45, 15, 67, 46, 16],
+
+	// 40
+	[19, 148, 118, 6, 149, 119],
+	[18, 75, 47, 31, 76, 48],
+	[34, 54, 24, 34, 55, 25],
+	[20, 45, 15, 61, 46, 16]
+];
+
+QRRSBlock.getRSBlocks = function(typeNumber, errorCorrectLevel) {
+	
+	var rsBlock = QRRSBlock.getRsBlockTable(typeNumber, errorCorrectLevel);
+	
+	if (rsBlock === undefined) {
+		throw new Error("bad rs block @ typeNumber:" + typeNumber + "/errorCorrectLevel:" + errorCorrectLevel);
+	}
+
+	var length = rsBlock.length / 3;
+	
+	var list = [];
+	
+	for (var i = 0; i < length; i++) {
+
+		var count = rsBlock[i * 3 + 0];
+		var totalCount = rsBlock[i * 3 + 1];
+		var dataCount  = rsBlock[i * 3 + 2];
+
+		for (var j = 0; j < count; j++) {
+			list.push(new QRRSBlock(totalCount, dataCount) );	
+		}
+	}
+	
+	return list;
+};
+
+QRRSBlock.getRsBlockTable = function(typeNumber, errorCorrectLevel) {
+
+	switch(errorCorrectLevel) {
+	case QRErrorCorrectLevel.L :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 0];
+	case QRErrorCorrectLevel.M :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 1];
+	case QRErrorCorrectLevel.Q :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 2];
+	case QRErrorCorrectLevel.H :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 3];
+	default :
+		return undefined;
+	}
+};
+
+module.exports = QRRSBlock;
+
+};
+modules['./QRUtil']=function(module,require){
+var QRMode = require('./QRMode');
+var QRPolynomial = require('./QRPolynomial');
+var QRMath = require('./QRMath');
+var QRMaskPattern = require('./QRMaskPattern');
+
+var QRUtil = {
+
+    PATTERN_POSITION_TABLE : [
+        [],
+        [6, 18],
+        [6, 22],
+        [6, 26],
+        [6, 30],
+        [6, 34],
+        [6, 22, 38],
+        [6, 24, 42],
+        [6, 26, 46],
+        [6, 28, 50],
+        [6, 30, 54],        
+        [6, 32, 58],
+        [6, 34, 62],
+        [6, 26, 46, 66],
+        [6, 26, 48, 70],
+        [6, 26, 50, 74],
+        [6, 30, 54, 78],
+        [6, 30, 56, 82],
+        [6, 30, 58, 86],
+        [6, 34, 62, 90],
+        [6, 28, 50, 72, 94],
+        [6, 26, 50, 74, 98],
+        [6, 30, 54, 78, 102],
+        [6, 28, 54, 80, 106],
+        [6, 32, 58, 84, 110],
+        [6, 30, 58, 86, 114],
+        [6, 34, 62, 90, 118],
+        [6, 26, 50, 74, 98, 122],
+        [6, 30, 54, 78, 102, 126],
+        [6, 26, 52, 78, 104, 130],
+        [6, 30, 56, 82, 108, 134],
+        [6, 34, 60, 86, 112, 138],
+        [6, 30, 58, 86, 114, 142],
+        [6, 34, 62, 90, 118, 146],
+        [6, 30, 54, 78, 102, 126, 150],
+        [6, 24, 50, 76, 102, 128, 154],
+        [6, 28, 54, 80, 106, 132, 158],
+        [6, 32, 58, 84, 110, 136, 162],
+        [6, 26, 54, 82, 110, 138, 166],
+        [6, 30, 58, 86, 114, 142, 170]
+    ],
+
+    G15 : (1 << 10) | (1 << 8) | (1 << 5) | (1 << 4) | (1 << 2) | (1 << 1) | (1 << 0),
+    G18 : (1 << 12) | (1 << 11) | (1 << 10) | (1 << 9) | (1 << 8) | (1 << 5) | (1 << 2) | (1 << 0),
+    G15_MASK : (1 << 14) | (1 << 12) | (1 << 10)    | (1 << 4) | (1 << 1),
+
+    getBCHTypeInfo : function(data) {
+        var d = data << 10;
+        while (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G15) >= 0) {
+            d ^= (QRUtil.G15 << (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G15) ) );    
+        }
+        return ( (data << 10) | d) ^ QRUtil.G15_MASK;
+    },
+
+    getBCHTypeNumber : function(data) {
+        var d = data << 12;
+        while (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G18) >= 0) {
+            d ^= (QRUtil.G18 << (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G18) ) );    
+        }
+        return (data << 12) | d;
+    },
+
+    getBCHDigit : function(data) {
+
+        var digit = 0;
+
+        while (data !== 0) {
+            digit++;
+            data >>>= 1;
+        }
+
+        return digit;
+    },
+
+    getPatternPosition : function(typeNumber) {
+        return QRUtil.PATTERN_POSITION_TABLE[typeNumber - 1];
+    },
+
+    getMask : function(maskPattern, i, j) {
+        
+        switch (maskPattern) {
+            
+        case QRMaskPattern.PATTERN000 : return (i + j) % 2 === 0;
+        case QRMaskPattern.PATTERN001 : return i % 2 === 0;
+        case QRMaskPattern.PATTERN010 : return j % 3 === 0;
+        case QRMaskPattern.PATTERN011 : return (i + j) % 3 === 0;
+        case QRMaskPattern.PATTERN100 : return (Math.floor(i / 2) + Math.floor(j / 3) ) % 2 === 0;
+        case QRMaskPattern.PATTERN101 : return (i * j) % 2 + (i * j) % 3 === 0;
+        case QRMaskPattern.PATTERN110 : return ( (i * j) % 2 + (i * j) % 3) % 2 === 0;
+        case QRMaskPattern.PATTERN111 : return ( (i * j) % 3 + (i + j) % 2) % 2 === 0;
+
+        default :
+            throw new Error("bad maskPattern:" + maskPattern);
+        }
+    },
+
+    getErrorCorrectPolynomial : function(errorCorrectLength) {
+
+        var a = new QRPolynomial([1], 0);
+
+        for (var i = 0; i < errorCorrectLength; i++) {
+            a = a.multiply(new QRPolynomial([1, QRMath.gexp(i)], 0) );
+        }
+
+        return a;
+    },
+
+    getLengthInBits : function(mode, type) {
+
+        if (1 <= type && type < 10) {
+
+            // 1 - 9
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 10;
+            case QRMode.MODE_ALPHA_NUM  : return 9;
+            case QRMode.MODE_8BIT_BYTE  : return 8;
+            case QRMode.MODE_KANJI      : return 8;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else if (type < 27) {
+
+            // 10 - 26
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 12;
+            case QRMode.MODE_ALPHA_NUM  : return 11;
+            case QRMode.MODE_8BIT_BYTE  : return 16;
+            case QRMode.MODE_KANJI      : return 10;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else if (type < 41) {
+
+            // 27 - 40
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 14;
+            case QRMode.MODE_ALPHA_NUM  : return 13;
+            case QRMode.MODE_8BIT_BYTE  : return 16;
+            case QRMode.MODE_KANJI      : return 12;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else {
+            throw new Error("type:" + type);
+        }
+    },
+
+    getLostPoint : function(qrCode) {
+        
+        var moduleCount = qrCode.getModuleCount();
+        var lostPoint = 0;
+        var row = 0; 
+        var col = 0;
+
+        
+        // LEVEL1
+        
+        for (row = 0; row < moduleCount; row++) {
+
+            for (col = 0; col < moduleCount; col++) {
+
+                var sameCount = 0;
+                var dark = qrCode.isDark(row, col);
+
+                for (var r = -1; r <= 1; r++) {
+
+                    if (row + r < 0 || moduleCount <= row + r) {
+                        continue;
+                    }
+
+                    for (var c = -1; c <= 1; c++) {
+
+                        if (col + c < 0 || moduleCount <= col + c) {
+                            continue;
+                        }
+
+                        if (r === 0 && c === 0) {
+                            continue;
+                        }
+
+                        if (dark === qrCode.isDark(row + r, col + c) ) {
+                            sameCount++;
+                        }
+                    }
+                }
+
+                if (sameCount > 5) {
+                    lostPoint += (3 + sameCount - 5);
+                }
+            }
+        }
+
+        // LEVEL2
+
+        for (row = 0; row < moduleCount - 1; row++) {
+            for (col = 0; col < moduleCount - 1; col++) {
+                var count = 0;
+                if (qrCode.isDark(row,     col    ) ) count++;
+                if (qrCode.isDark(row + 1, col    ) ) count++;
+                if (qrCode.isDark(row,     col + 1) ) count++;
+                if (qrCode.isDark(row + 1, col + 1) ) count++;
+                if (count === 0 || count === 4) {
+                    lostPoint += 3;
+                }
+            }
+        }
+
+        // LEVEL3
+
+        for (row = 0; row < moduleCount; row++) {
+            for (col = 0; col < moduleCount - 6; col++) {
+                if (qrCode.isDark(row, col) && 
+                        !qrCode.isDark(row, col + 1) && 
+                         qrCode.isDark(row, col + 2) && 
+                         qrCode.isDark(row, col + 3) && 
+                         qrCode.isDark(row, col + 4) && 
+                        !qrCode.isDark(row, col + 5) && 
+                         qrCode.isDark(row, col + 6) ) {
+                    lostPoint += 40;
+                }
+            }
+        }
+
+        for (col = 0; col < moduleCount; col++) {
+            for (row = 0; row < moduleCount - 6; row++) {
+                if (qrCode.isDark(row, col) &&
+                        !qrCode.isDark(row + 1, col) &&
+                         qrCode.isDark(row + 2, col) &&
+                         qrCode.isDark(row + 3, col) &&
+                         qrCode.isDark(row + 4, col) &&
+                        !qrCode.isDark(row + 5, col) &&
+                         qrCode.isDark(row + 6, col) ) {
+                    lostPoint += 40;
+                }
+            }
+        }
+
+        // LEVEL4
+        
+        var darkCount = 0;
+
+        for (col = 0; col < moduleCount; col++) {
+            for (row = 0; row < moduleCount; row++) {
+                if (qrCode.isDark(row, col) ) {
+                    darkCount++;
+                }
+            }
+        }
+        
+        var ratio = Math.abs(100 * darkCount / moduleCount / moduleCount - 50) / 5;
+        lostPoint += ratio * 10;
+
+        return lostPoint;       
+    }
+
+};
+
+module.exports = QRUtil;
+
+};
+modules['./index']=function(module,require){
+//---------------------------------------------------------------------
+// QRCode for JavaScript
+//
+// Copyright (c) 2009 Kazuhiko Arase
+//
+// URL: http://www.d-project.com/
+//
+// Licensed under the MIT license:
+//   http://www.opensource.org/licenses/mit-license.php
+//
+// The word "QR Code" is registered trademark of 
+// DENSO WAVE INCORPORATED
+//   http://www.denso-wave.com/qrcode/faqpatent-e.html
+//
+//---------------------------------------------------------------------
+// Modified to work in node for this project (and some refactoring)
+//---------------------------------------------------------------------
+
+var QR8bitByte = require('./QR8bitByte');
+var QRUtil = require('./QRUtil');
+var QRPolynomial = require('./QRPolynomial');
+var QRRSBlock = require('./QRRSBlock');
+var QRBitBuffer = require('./QRBitBuffer');
+
+function QRCode(typeNumber, errorCorrectLevel) {
+	this.typeNumber = typeNumber;
+	this.errorCorrectLevel = errorCorrectLevel;
+	this.modules = null;
+	this.moduleCount = 0;
+	this.dataCache = null;
+	this.dataList = [];
+}
+
+QRCode.prototype = {
+	
+	addData : function(data) {
+		var newData = new QR8bitByte(data);
+		this.dataList.push(newData);
+		this.dataCache = null;
+	},
+	
+	isDark : function(row, col) {
+		if (row < 0 || this.moduleCount <= row || col < 0 || this.moduleCount <= col) {
+			throw new Error(row + "," + col);
+		}
+		return this.modules[row][col];
+	},
+
+	getModuleCount : function() {
+		return this.moduleCount;
+	},
+	
+	make : function() {
+		// Calculate automatically typeNumber if provided is < 1
+		if (this.typeNumber < 1 ){
+			var typeNumber = 1;
+			for (typeNumber = 1; typeNumber < 40; typeNumber++) {
+				var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, this.errorCorrectLevel);
+
+				var buffer = new QRBitBuffer();
+				var totalDataCount = 0;
+				for (var i = 0; i < rsBlocks.length; i++) {
+					totalDataCount += rsBlocks[i].dataCount;
+				}
+
+				for (var x = 0; x < this.dataList.length; x++) {
+					var data = this.dataList[x];
+					buffer.put(data.mode, 4);
+					buffer.put(data.getLength(), QRUtil.getLengthInBits(data.mode, typeNumber) );
+					data.write(buffer);
+				}
+				if (buffer.getLengthInBits() <= totalDataCount * 8)
+					break;
+			}
+			this.typeNumber = typeNumber;
+		}
+		this.makeImpl(false, this.getBestMaskPattern() );
+	},
+	
+	makeImpl : function(test, maskPattern) {
+		
+		this.moduleCount = this.typeNumber * 4 + 17;
+		this.modules = new Array(this.moduleCount);
+		
+		for (var row = 0; row < this.moduleCount; row++) {
+			
+			this.modules[row] = new Array(this.moduleCount);
+			
+			for (var col = 0; col < this.moduleCount; col++) {
+				this.modules[row][col] = null;//(col + row) % 3;
+			}
+		}
+	
+		this.setupPositionProbePattern(0, 0);
+		this.setupPositionProbePattern(this.moduleCount - 7, 0);
+		this.setupPositionProbePattern(0, this.moduleCount - 7);
+		this.setupPositionAdjustPattern();
+		this.setupTimingPattern();
+		this.setupTypeInfo(test, maskPattern);
+		
+		if (this.typeNumber >= 7) {
+			this.setupTypeNumber(test);
+		}
+	
+		if (this.dataCache === null) {
+			this.dataCache = QRCode.createData(this.typeNumber, this.errorCorrectLevel, this.dataList);
+		}
+	
+		this.mapData(this.dataCache, maskPattern);
+	},
+
+	setupPositionProbePattern : function(row, col)  {
+		
+		for (var r = -1; r <= 7; r++) {
+			
+			if (row + r <= -1 || this.moduleCount <= row + r) continue;
+			
+			for (var c = -1; c <= 7; c++) {
+				
+				if (col + c <= -1 || this.moduleCount <= col + c) continue;
+				
+				if ( (0 <= r && r <= 6 && (c === 0 || c === 6) ) || 
+                     (0 <= c && c <= 6 && (r === 0 || r === 6) ) || 
+                     (2 <= r && r <= 4 && 2 <= c && c <= 4) ) {
+					this.modules[row + r][col + c] = true;
+				} else {
+					this.modules[row + r][col + c] = false;
+				}
+			}		
+		}		
+	},
+	
+	getBestMaskPattern : function() {
+	
+		var minLostPoint = 0;
+		var pattern = 0;
+	
+		for (var i = 0; i < 8; i++) {
+			
+			this.makeImpl(true, i);
+	
+			var lostPoint = QRUtil.getLostPoint(this);
+	
+			if (i === 0 || minLostPoint >  lostPoint) {
+				minLostPoint = lostPoint;
+				pattern = i;
+			}
+		}
+	
+		return pattern;
+	},
+	
+	createMovieClip : function(target_mc, instance_name, depth) {
+	
+		var qr_mc = target_mc.createEmptyMovieClip(instance_name, depth);
+		var cs = 1;
+	
+		this.make();
+
+		for (var row = 0; row < this.modules.length; row++) {
+			
+			var y = row * cs;
+			
+			for (var col = 0; col < this.modules[row].length; col++) {
+	
+				var x = col * cs;
+				var dark = this.modules[row][col];
+			
+				if (dark) {
+					qr_mc.beginFill(0, 100);
+					qr_mc.moveTo(x, y);
+					qr_mc.lineTo(x + cs, y);
+					qr_mc.lineTo(x + cs, y + cs);
+					qr_mc.lineTo(x, y + cs);
+					qr_mc.endFill();
+				}
+			}
+		}
+		
+		return qr_mc;
+	},
+
+	setupTimingPattern : function() {
+		
+		for (var r = 8; r < this.moduleCount - 8; r++) {
+			if (this.modules[r][6] !== null) {
+				continue;
+			}
+			this.modules[r][6] = (r % 2 === 0);
+		}
+	
+		for (var c = 8; c < this.moduleCount - 8; c++) {
+			if (this.modules[6][c] !== null) {
+				continue;
+			}
+			this.modules[6][c] = (c % 2 === 0);
+		}
+	},
+	
+	setupPositionAdjustPattern : function() {
+	
+		var pos = QRUtil.getPatternPosition(this.typeNumber);
+		
+		for (var i = 0; i < pos.length; i++) {
+		
+			for (var j = 0; j < pos.length; j++) {
+			
+				var row = pos[i];
+				var col = pos[j];
+				
+				if (this.modules[row][col] !== null) {
+					continue;
+				}
+				
+				for (var r = -2; r <= 2; r++) {
+				
+					for (var c = -2; c <= 2; c++) {
+					
+						if (Math.abs(r) === 2 || 
+                            Math.abs(c) === 2 ||
+                            (r === 0 && c === 0) ) {
+							this.modules[row + r][col + c] = true;
+						} else {
+							this.modules[row + r][col + c] = false;
+						}
+					}
+				}
+			}
+		}
+	},
+	
+	setupTypeNumber : function(test) {
+	
+		var bits = QRUtil.getBCHTypeNumber(this.typeNumber);
+        var mod;
+	
+		for (var i = 0; i < 18; i++) {
+			mod = (!test && ( (bits >> i) & 1) === 1);
+			this.modules[Math.floor(i / 3)][i % 3 + this.moduleCount - 8 - 3] = mod;
+		}
+	
+		for (var x = 0; x < 18; x++) {
+			mod = (!test && ( (bits >> x) & 1) === 1);
+			this.modules[x % 3 + this.moduleCount - 8 - 3][Math.floor(x / 3)] = mod;
+		}
+	},
+	
+	setupTypeInfo : function(test, maskPattern) {
+	
+		var data = (this.errorCorrectLevel << 3) | maskPattern;
+		var bits = QRUtil.getBCHTypeInfo(data);
+        var mod;
+	
+		// vertical		
+		for (var v = 0; v < 15; v++) {
+	
+			mod = (!test && ( (bits >> v) & 1) === 1);
+	
+			if (v < 6) {
+				this.modules[v][8] = mod;
+			} else if (v < 8) {
+				this.modules[v + 1][8] = mod;
+			} else {
+				this.modules[this.moduleCount - 15 + v][8] = mod;
+			}
+		}
+	
+		// horizontal
+		for (var h = 0; h < 15; h++) {
+	
+			mod = (!test && ( (bits >> h) & 1) === 1);
+			
+			if (h < 8) {
+				this.modules[8][this.moduleCount - h - 1] = mod;
+			} else if (h < 9) {
+				this.modules[8][15 - h - 1 + 1] = mod;
+			} else {
+				this.modules[8][15 - h - 1] = mod;
+			}
+		}
+	
+		// fixed module
+		this.modules[this.moduleCount - 8][8] = (!test);
+	
+	},
+	
+	mapData : function(data, maskPattern) {
+		
+		var inc = -1;
+		var row = this.moduleCount - 1;
+		var bitIndex = 7;
+		var byteIndex = 0;
+		
+		for (var col = this.moduleCount - 1; col > 0; col -= 2) {
+	
+			if (col === 6) col--;
+	
+			while (true) {
+	
+				for (var c = 0; c < 2; c++) {
+					
+					if (this.modules[row][col - c] === null) {
+						
+						var dark = false;
+	
+						if (byteIndex < data.length) {
+							dark = ( ( (data[byteIndex] >>> bitIndex) & 1) === 1);
+						}
+	
+						var mask = QRUtil.getMask(maskPattern, row, col - c);
+	
+						if (mask) {
+							dark = !dark;
+						}
+						
+						this.modules[row][col - c] = dark;
+						bitIndex--;
+	
+						if (bitIndex === -1) {
+							byteIndex++;
+							bitIndex = 7;
+						}
+					}
+				}
+								
+				row += inc;
+	
+				if (row < 0 || this.moduleCount <= row) {
+					row -= inc;
+					inc = -inc;
+					break;
+				}
+			}
+		}
+		
+	}
+
+};
+
+QRCode.PAD0 = 0xEC;
+QRCode.PAD1 = 0x11;
+
+QRCode.createData = function(typeNumber, errorCorrectLevel, dataList) {
+	
+	var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, errorCorrectLevel);
+	
+	var buffer = new QRBitBuffer();
+	
+	for (var i = 0; i < dataList.length; i++) {
+		var data = dataList[i];
+		buffer.put(data.mode, 4);
+		buffer.put(data.getLength(), QRUtil.getLengthInBits(data.mode, typeNumber) );
+		data.write(buffer);
+	}
+
+	// calc num max data.
+	var totalDataCount = 0;
+	for (var x = 0; x < rsBlocks.length; x++) {
+		totalDataCount += rsBlocks[x].dataCount;
+	}
+
+	if (buffer.getLengthInBits() > totalDataCount * 8) {
+		throw new Error("code length overflow. (" + 
+            buffer.getLengthInBits() + 
+            ">" +  
+            totalDataCount * 8 + 
+            ")");
+	}
+
+	// end code
+	if (buffer.getLengthInBits() + 4 <= totalDataCount * 8) {
+		buffer.put(0, 4);
+	}
+
+	// padding
+	while (buffer.getLengthInBits() % 8 !== 0) {
+		buffer.putBit(false);
+	}
+
+	// padding
+	while (true) {
+		
+		if (buffer.getLengthInBits() >= totalDataCount * 8) {
+			break;
+		}
+		buffer.put(QRCode.PAD0, 8);
+		
+		if (buffer.getLengthInBits() >= totalDataCount * 8) {
+			break;
+		}
+		buffer.put(QRCode.PAD1, 8);
+	}
+
+	return QRCode.createBytes(buffer, rsBlocks);
+};
+
+QRCode.createBytes = function(buffer, rsBlocks) {
+
+	var offset = 0;
+	
+	var maxDcCount = 0;
+	var maxEcCount = 0;
+	
+	var dcdata = new Array(rsBlocks.length);
+	var ecdata = new Array(rsBlocks.length);
+	
+	for (var r = 0; r < rsBlocks.length; r++) {
+
+		var dcCount = rsBlocks[r].dataCount;
+		var ecCount = rsBlocks[r].totalCount - dcCount;
+
+		maxDcCount = Math.max(maxDcCount, dcCount);
+		maxEcCount = Math.max(maxEcCount, ecCount);
+		
+		dcdata[r] = new Array(dcCount);
+		
+		for (var i = 0; i < dcdata[r].length; i++) {
+			dcdata[r][i] = 0xff & buffer.buffer[i + offset];
+		}
+		offset += dcCount;
+		
+		var rsPoly = QRUtil.getErrorCorrectPolynomial(ecCount);
+		var rawPoly = new QRPolynomial(dcdata[r], rsPoly.getLength() - 1);
+
+		var modPoly = rawPoly.mod(rsPoly);
+		ecdata[r] = new Array(rsPoly.getLength() - 1);
+		for (var x = 0; x < ecdata[r].length; x++) {
+            var modIndex = x + modPoly.getLength() - ecdata[r].length;
+			ecdata[r][x] = (modIndex >= 0)? modPoly.get(modIndex) : 0;
+		}
+
+	}
+	
+	var totalCodeCount = 0;
+	for (var y = 0; y < rsBlocks.length; y++) {
+		totalCodeCount += rsBlocks[y].totalCount;
+	}
+
+	var data = new Array(totalCodeCount);
+	var index = 0;
+
+	for (var z = 0; z < maxDcCount; z++) {
+		for (var s = 0; s < rsBlocks.length; s++) {
+			if (z < dcdata[s].length) {
+				data[index++] = dcdata[s][z];
+			}
+		}
+	}
+
+	for (var xx = 0; xx < maxEcCount; xx++) {
+		for (var t = 0; t < rsBlocks.length; t++) {
+			if (xx < ecdata[t].length) {
+				data[index++] = ecdata[t][xx];
+			}
+		}
+	}
+
+	return data;
+
+};
+
+module.exports = QRCode;
+
+};
+const cache={};function req(k){if(!cache[k]){let m=cache[k]={exports:{}};modules[k](m,req)}return cache[k].exports}return req('./index')})();
+const $=id=>document.getElementById(id),icons={plus:'M12 4v16M4 12h16',qr:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h2v2h-2zM21 14v4m0 3h-6v-1',expand:'M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5',edit:'M4 20l5-1L21 7l-4-4L5 15zM14 6l4 4',play:'M6 4l14 8-14 8z',pause:'M7 5h3v14H7zM15 5h3v14h-3z',prev:'M5 5v14M19 5L8 12l11 7z',skip:'M19 5v14M5 5l11 7-11 7z',volume:'M3 9h4l5-5v16l-5-5H3zM16 9q3 3 0 6m3-9q6 6 0 12',timer:'M12 7v6l3 2M12 3a9 9 0 1 0 .01 0',mic:'M9 6a3 3 0 0 1 6 0v6a3 3 0 0 1-6 0zM5 11a7 7 0 0 0 14 0M12 18v4M9 22h6',settings:'M3 6h6m4 0h8M3 18h10m4 0h4M9 4h4v4H9zM13 16h4v4h-4z',close:'M6 6l12 12M18 6L6 18',music:'M9 18V5l11-2v13M9 18a3 3 0 1 1-3-3h3M20 16a3 3 0 1 1-3-3h3M9 9l11-2'};
+const icon=i=>'<svg viewBox="0 0 24 24"><path d="'+icons[i]+'"/></svg>';
+document.querySelectorAll('[data-i]').forEach(e=>e.insertAdjacentHTML('afterbegin',icon(e.dataset.i)))
+let toast;function say(t){clearTimeout(toast);$('toast').textContent=t;$('toast').hidden=false;toast=setTimeout(()=>$('toast').hidden=true,3700)}
+function box(t,s){$('heading').textContent=t;$('body').innerHTML=s;$('modal').showModal()}
+const canvas=document.querySelector('canvas'),g=canvas.getContext('2d')
+function art(){let w=canvas.width=1200,h=canvas.height=540
+for(let j=0;j<340;j++){let x=(j*631.47)%w,y=(j*j*413.11)%h;g.fillStyle='rgba(235,210,255,'+(.12+j%6*.06)+')';g.beginPath();g.arc(x,y,j%4*.48+.3,0,7);g.fill()}
+for(let k=0;k<2;k++)for(let j=0;j<58;j++){g.beginPath();for(let x=0;x<=w;x+=4){let a=x/w,y=407+Math.sin(a*7+j*.022+k*2.7)*52+Math.cos(a*11+k*3+j*.016)*29+j*.96-125*Math.pow(Math.abs(2*a-1),3);g.lineTo(x,y)}
+g.strokeStyle=k?'rgba(255,101,194,'+(.11+.34*(j/58)**4)+')':'rgba(166,116,255,'+(.15+.5*(1-j/58)**4)+')';g.stroke()}}
+art()
+const tracks=[{title:'Teste de palco',kind:'Demonstração sem áudio',duration:24,raw:'[00:00]Solte a sua voz\n[00:04]Cante uma nota confortável\n[00:09]Observe o afinador\n[00:14]Experimente uma nota mais alta\n[00:19]Agora respire e relaxe'},{title:'Aquecimento vocal',kind:'Exercício sem áudio',duration:32,raw:'[00:00]Relaxe os ombros\n[00:05]Inspire devagar\n[00:09]Sustente a vogal “a”\n[00:15]Faça uma pausa\n[00:19]Inspire novamente\n[00:23]Sustente a vogal “u”\n[00:29]Muito bem!'}]
+let current,a=new Audio(),state='idle',pos=0,start=0,deadline=0,delay=3,low=48,high=72,offset=0,detected=null,stream,ctx,analyser,device='',samples=new Map(),live=0,finished=false
+const fmt=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0')
+const stampSeconds=(m,s)=>Number(m)*60+Number(s.replace(',','.'))
+const stampText=t=>{let cs=Math.max(0,Math.round(t*100));return [Math.floor(cs/6000),Math.floor(cs/100)%60].map(x=>String(x).padStart(2,'0')).join(':')+'.'+String(cs%100).padStart(2,'0')}
+function parse(s){
+ const shift=Number(s.raw.match(/\[offset:\s*([+-]?\d+)\]/i)?.[1]||0)/1000
+ let rows=[]
+ for(let l of s.raw.split(/\r?\n/)){
+  l=l.trim();if(!l||/^\[[a-z]+:/i.test(l))continue
+  let stamps=[],m
+  while((m=l.match(/^\[(\d+):(\d+(?:[.,]\d+)?)\]\s*/))){stamps.push(stampSeconds(m[1],m[2]));l=l.slice(m[0].length)}
+  if(!stamps.length)stamps.push(null)
+  for(let at of stamps){
+   let parts=[],prev=0,t=at==null?null:at-shift
+   for(let mark of l.matchAll(/<(\d+):(\d+(?:[.,]\d+)?)>/g)){
+    if(mark.index>prev)parts.push([t,l.slice(prev,mark.index)])
+    t=stampSeconds(mark[1],mark[2])-shift+(at-stamps[0]);prev=mark.index+mark[0].length
+   }
+   if(prev<l.length||prev)parts.push([t,l.slice(prev)])
+   rows.push([at==null?null:at-shift,parts.map(x=>x[1]).join(''),prev?parts:[]])
+  }
+ }
+ for(let i=0;i<rows.length;){
+  if(rows[i][0]!=null){i++;continue}
+  let j=i;while(j<rows.length&&rows[j][0]==null)j++
+  let left=i?rows[i-1][0]:0,right=j<rows.length?rows[j][0]:s.duration
+  for(let k=i;k<j;k++)rows[k][0]=left+(right-left)*(k-i+(i?1:0))/(j-i+(i?1:0))
+  i=j
+ }
+ return rows.sort((a,b)=>a[0]-b[0])
+}
+function mapped(t,s=current){
+ if(!Number.isFinite(t))return t
+ const pts=s.anchors||[]
+ let y=t
+ if(pts.length===1)y+=pts[0][1]-pts[0][0]
+ if(pts.length>=2){
+  let i=pts.findIndex(x=>x[0]>t);i=i<0?pts.length-1:Math.max(1,i)
+  let [x1,y1]=pts[i-1],[x2,y2]=pts[i];y=y1+(t-x1)*(y2-y1)/(x2-x1)
+ }
+ return y*100/(s.scale||100)+(s.lag||0)
+}
+function activeLine(t){
+ let lo=0,hi=current.lines.length
+ while(lo<hi){let k=(lo+hi)>>1;if(mapped(current.lines[k][0])<=t+.00001)lo=k+1;else hi=k}
+ return lo-1
+}
+let rendered=null,chunks=[],tracking=false,undoStack=[]
+function paint(n,t){
+ let row=current.lines[n],el=$('line')
+ if(rendered!==row){
+  rendered=row;chunks=[];el.textContent=''
+  let pieces=row[2].length?row[2]:[[row[0],row[1]]]
+  
+  pieces.forEach(([at,part],j)=>{
+   let words=part.match(/\S+\s*|\s+/gu)||[],chars=0
+   for(let word of words){
+    let span=document.createElement('span');span.className='kara';span.textContent=word;el.append(span)
+    chunks.push({span,at:at??row[0],until:pieces[j+1]?.[0],left:chars/part.length,right:(chars+word.length)/part.length})
+    chars+=word.length
+   }
+  })
+ }
+ let start=mapped(row[0]),finish=Math.min(mapped(current.lines[n+1]?.[0]??Infinity),current.duration)
+ if(!row[2].length)finish=Math.min(finish,start+Math.max(2.5,row[1].length*.16))
+ for(let c of chunks){
+  let from=mapped(c.at),end=c.until==null?finish:Math.min(finish,mapped(c.until))
+  let ratio=((t-from)/Math.max(.01,end-from)-c.left)/(c.right-c.left)
+  let fill=Math.max(0,Math.min(100,ratio*100)).toFixed(2)+'%'
+  if(c.fill!==fill){c.span.style.backgroundImage='linear-gradient(90deg,#ffdb42 0 '+fill+',#fff '+fill+' 100%)';c.fill=fill}
+ }
+}
+function clockNow(){return state==='playing'?(current.url?a.currentTime:(performance.now()-start)/1000):pos}
+function sameTimes(s,raw){
+ if(raw===s.raw)return true
+ const lines=parse({...s,raw})
+ return lines.length===s.lines.length&&lines.every((l,i)=>l[0]===s.lines[i][0])
+}
+function clearSync(s){s.anchors=[];s.scale=100;s.lag=0;undoStack=[];rendered=null}
+function pickNext(i){
+ let picker=$('pickLine')
+ if(picker.options){for(let opt of picker.options)if(+opt.value>=i){picker.value=opt.value;return}picker.selectedIndex=picker.options.length-1}
+}
+function syncOptions(){
+ let picker=$('pickLine');picker.replaceChildren()
+ current.lines.forEach(([t,l],i)=>{if(!l.trim())return;let opt=document.createElement('option');opt.value=i;opt.textContent=stampText(mapped(t))+'  '+l;picker.append(opt)})
+ $('markInfo').textContent=(current.anchors?.length||0)+' marcações • '+(current.url?'Acompanha o áudio local':'Relógio manual, independente do YouTube')
+ $('undoMark').disabled=!undoStack.length
+}
+function updateSync(){
+ rendered=null;syncOptions();panel();if(!finished)draw();saveAll()
+}
+$('calibrate').onclick=()=>{
+ if(!current.lines.some(r=>r[1].trim()))return $('edit').click()
+ tracking=!tracking;$('adjustLines').hidden=!tracking
+ if(tracking){syncOptions();pickNext(Math.max(0,activeLine(clockNow())))}
+}
+$('takeMark').onclick=()=>{
+ let t=clockNow(),i=+$('pickLine').value,row=current.lines[i]
+ if(!row||!row[1].trim()||state==='count'||finished)return say('Inicie ou retome a faixa antes de marcar.')
+ if(state==='idle'&&current.url)return say('Toque em Play. Marque a frase quando ela começar.')
+ if(state==='idle'&&!current.url){start=performance.now()-pos*1000;state='playing';t=pos}
+ let old=current.anchors||[],x=row[0],y=(t-(current.lag||0))*(current.scale||100)/100
+ let pts=old.filter(p=>p[0]!==x).concat([[x,y]]).sort((a,b)=>a[0]-b[0])
+ if(pts.some((p,j)=>j&&pts[j-1][1]>=p[1]))return say('A ordem das frases ficou invertida. Confira a seleção ou desfaça a última marcação.')
+ undoStack.push(old);current.anchors=pts;pos=t;updateSync();pickNext(i+1)
+}
+$('undoMark').onclick=()=>{if(undoStack.length){current.anchors=undoStack.pop();updateSync()}}
+$('resetMark').onclick=()=>{if(confirm('Voltar aos tempos originais desta letra?')){clearSync(current);updateSync()}}
+
+function queue(){
+ $('count').textContent=tracks.length;$('queue').replaceChildren()
+ tracks.forEach((s,i)=>{let el=document.createElement('div');el.className='track'+(s===current?' active':'')
+ el.innerHTML='<button class=bare><span class=cover style="filter:hue-rotate('+i*64+'deg)">'+icon(s.url?'music':'mic')+'</span><span><b></b><p></p></span></button><button class=bare aria-label="Remover">'+icon('close')+'</button>'
+ el.querySelector('b').textContent=s.title;el.querySelector('p').textContent=(s.link&&!s.file?'Letra sem áudio':s.kind)+' · '+fmt(s.duration)
+ let st=document.createElement('p');st.className=s.raw&&!s.review?'ok':'msg';st.textContent=(s.person?s.person+' · ':'')+statusOf(s);el.querySelector('b').parentNode.append(st)
+ el.firstChild.onclick=()=>{select(s);if(innerWidth<881)$('stage').scrollIntoView({behavior:'smooth'})};el.lastChild.onclick=()=>{if(tracks.length===1){if(s.demo)return say('Adicione uma faixa primeiro.');tracks.push({title:'Teste de palco',demo:true,kind:'Sem áudio',duration:24,raw:'Solte a sua voz'})}tracks.splice(i,1);if(s.url){URL.revokeObjectURL(s.url);delete s.url}if(current===s)select(tracks[i]||tracks[0]);else queue();saveAll()};$('queue').append(el)});}
+function reset(){frameSession++;lastValue=null;voices.clear();votes.clear();skipped=false;$('rating').textContent='';lastBin=-1;live=0;samples.clear();$('score').textContent='—';finished=false}
+function select(s){a.pause();rendered=null;tracking=false;undoStack=[];$('adjustLines').hidden=true;if(current!==s)duel=null;$('again').hidden=true;delay=s.seconds??3;$('timer').innerHTML=icon('timer')+delay+' s';state='idle';current=s;offset=s.offset||0;[low,high]=s.band||[48,72];pos=0;reset();a.removeAttribute('src');if(s.url)a.src=s.url;a.load();try{a.volume=+$('vol').value}catch{}
+ $('name').textContent=s.title;$('seek').max=s.duration;$('end').textContent=fmt(s.duration);s.lines=parse(s);queue();draw();voice();panel();graph()}
+function draw(){
+ $('seek').value=pos;$('time').textContent=fmt(pos)
+ let n=activeLine(pos),line=current.lines[n]?.[1]??(current.lines.length?'Prepare-se…':current.title),next=current.lines[n+1]?.[1]||(!current.lines.length?'Use “Letra” para inserir o texto':'')
+ if(state==='count'){next=line;line=Math.max(1,Math.ceil((deadline-performance.now())/1000))}
+ if(finished){line=samples.size?$('score').textContent+' pontos':'Fim da faixa';next='Toque em reproduzir para repetir'}
+ if(n>=0&&state!=='count'&&!finished&&line)paint(n,pos);else{rendered=null;$('line').textContent=line||'♪'}$('next').textContent=next;$('status').textContent=finished?'Concluído':({idle:'Pronto para cantar',count:'Prepare-se',playing:'Cantando',paused:'Pausado'})[state]
+ $('play').innerHTML=icon(['playing','count'].includes(state)?'pause':'play')}
+function pause(){if(state==='playing')pos=clockNow();a.pause();state='paused';draw()}
+async function go(){start=performance.now()-pos*1000;state='playing';draw();if(current.url){let s=current;try{await a.play()}catch(e){if(s===current&&state==='playing'){pause();say('Toque novamente para iniciar ou use MP3/WAV.')}}}}
+$('play').onclick=()=>{if(state==='playing'||state==='count')return pause()
+ if(finished&&duel?.first){$('again').click();return}if(finished){pos=0;reset();if(current.url)a.currentTime=0}
+ if(input||current.file&&current.key){try{tune(current.key||0)}catch{return say('Não foi possível ajustar o áudio neste navegador.')}}
+ if(current.link&&!current.file&&state==='idle'&&!tracking){
+   if($('modal').open){startHere();return}
+   return choosePlayback()
+ }
+ startHere()
+}
+function startHere(){
+ if(delay&&state==='idle'&&pos===0){deadline=performance.now()+delay*1000;state='count';draw()}else go()
+}
+function choosePlayback(){
+ const song=current
+ box('Reproduzir no Palco',`<h3 id="playingTitle" style="margin-top:20px;overflow-wrap:anywhere"></h3>
+ <p>O link identifica a música para buscar a letra. Escolha seu playback para ouvir aqui e manter a letra, o cantor e os ajustes desta faixa.</p>
+ <input id="audioPicker" type="file" accept="audio/*,video/mp4,.mp3,.wav,.m4a" hidden>
+ <button id="chooseAudio" class="primary">Escolher playback e tocar</button>
+ <p id="audioMsg" role="status">MP3, WAV, M4A ou áudio de MP4</p>
+ <button id="justWords" style="width:100%">Só letra • sem áudio</button>`)
+ $('playingTitle').textContent=song.title
+ const picker=$('audioPicker'),btn=$('chooseAudio'),msg=$('audioMsg')
+ $('justWords').onclick=()=>{$('modal').close();startHere()}
+ btn.onclick=()=>picker.click()
+ picker.onchange=async()=>{
+ const file=picker.files[0];if(!file)return
+ const url=URL.createObjectURL(file),media=new Audio()
+ btn.disabled=true;msg.textContent='Preparando playback…'
+ try{
+ const duration=await new Promise((ok,no)=>{
+ let timer=setTimeout(no,15000)
+ media.onloadedmetadata=()=>{clearTimeout(timer);if(Number.isFinite(media.duration)&&media.duration>0)ok(media.duration);else no()}
+ media.onerror=()=>{clearTimeout(timer);no()};media.src=url
+ })
+ if(song!==current||!$('modal').open||btn!==$('chooseAudio')){URL.revokeObjectURL(url);return}
+ Object.assign(song,{file,url,duration,kind:'Arquivo local',fixed:true})
+ $('modal').close();select(song);saveAll();$('play').click()
+ }catch{URL.revokeObjectURL(url);btn.disabled=false;picker.value='';msg.textContent='Não foi possível abrir o arquivo. Tente um MP3 ou WAV.'}
+ }
+}
+$('seek').oninput=e=>{pos=+e.target.value;start=performance.now()-pos*1000;if(current.url)a.currentTime=pos;reset();skipped=true;draw()}
+$('timer').onclick=()=>{delay=delay===3?5:delay===5?10:delay===10?0:3;$('timer').innerHTML=icon('timer')+delay+' s'}
+$('vol').oninput=e=>{a.volume=+e.target.value;a.muted=false;$('mute').style.opacity=1}
+$('mute').onclick=()=>{a.muted=!a.muted;$('mute').style.opacity=a.muted?.4:1}
+for(let [id,d] of [['skip',1],['prev',-1]])$(id).onclick=()=>select(tracks[(tracks.indexOf(current)+d+tracks.length)%tracks.length])
+$('full').onclick=async()=>{let el=$('stage');if(document.fullscreenElement)return document.exitFullscreen();try{await el.requestFullscreen()}catch{el.classList.toggle('big')}}
+$('edit').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen()
+ box('Letra e sincronização','<p>Cole uma linha por frase. Sem marcação, as linhas dividem o tempo igualmente. Para maior precisão use o formato [00:12.50]Texto.</p><input type=file id=lrc accept=".lrc,.txt,.srt,.vtt"><textarea rows=9 id=raw placeholder="Cole a letra aqui"></textarea><button id=stamp>Marcar linha no tempo atual</button> <button id=listen>▶ / Ⅱ</button><p id=clock></p><button class=primary id=save>Salvar letra</button><button class=bare id=exportar>Baixar letra em LRC</button>')
+ $('raw').value=current.raw;$('lrc').onchange=async e=>{if(e.target.files[0])$('raw').value=subtitle(await e.target.files[0].text())}
+ $('listen').onclick=()=>$('play').click()
+ $('stamp').onclick=()=>{let r=$('raw'),i=r.value.lastIndexOf('\n',r.selectionStart-1)+1,j=r.value.indexOf('\n',i);if(j<0)j=r.value.length;let t='['+stampText(clockNow())+']';r.setRangeText(t+r.value.slice(i,j).replace(/^\[[\d:.,]+\]/,''),i,j,'end');r.selectionStart=r.selectionEnd=r.selectionEnd+1;r.focus()}
+ $('exportar').onclick=()=>{let el=document.createElement('a');el.download=current.title.replace(/[^a-z0-9á-ú -]/gi,'_')+'.lrc';let tmp={...current,raw:subtitle($('raw').value)};if(!sameTimes(current,tmp.raw))clearSync(tmp);let lines=parse(tmp);el.href=URL.createObjectURL(new Blob([lines.map(([t,l,parts])=>'['+stampText(mapped(t,tmp))+']'+(parts.length?parts.map(([at,text])=>'<'+stampText(mapped(at??t,tmp))+'>'+text).join(''):l)).join('\n')],{type:'text/plain'}));el.click();setTimeout(()=>URL.revokeObjectURL(el.href),3000)}
+ $('save').onclick=()=>{let raw=subtitle($('raw').value);if(!sameTimes(current,raw))clearSync(current);current.raw=raw;current.review=false;refresh(current);$('modal').close()}}
+$('add').onclick=$('add2').onclick=()=>{
+ box('Preparar repertório','<label>Playbacks do aparelho • um ou vários<input type=file accept="audio/*,video/mp4" multiple id=files></label><p>Use arquivos próprios ou autorizados. Apenas o áudio será reproduzido.</p><label>Links do YouTube, Letras ou Cifra Club • um por linha<textarea id=links rows=3 placeholder="https://youtu.be/… | Ana | Artista - Música"></textarea></label><p>Adicione um arquivo com um link para juntar áudio e letra na mesma faixa. O link fornece os nomes para a busca no LRCLIB. Para ouvir o áudio no Palco, toque em Play na faixa e anexe seu arquivo. Para ensaiar sem áudio, escolha Só letra.</p><label><input type=checkbox checked id=auto> Buscar letras autorizadas por título no LRCLIB</label><p>Para links de vídeo, o YouTube recebe o ID. A busca no catálogo usa artista e título. Revise a versão antes de cantar.</p><label>Duração para links ou ensaio sem áudio (segundos)<input type=number id=duration min=5 max=7200 value=180></label><label>Título opcional para uma faixa<input id=title placeholder="Nome da música"></label><label>Letra opcional para a primeira faixa<textarea id=lyrics rows=3></textarea></label><p id=err></p><button class=primary id=submit>Adicionar à fila</button>')
+ $('submit').onclick=async e=>{let btn=e.target,fetchLyrics=$('auto').checked,items=[],errors=[],duration=Math.min(7200,Math.max(5,+$('duration').value||180)),title=$('title').value.trim(),raw=$('lyrics').value,files=[...$('files').files],links=$('links').value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);btn.disabled=true;btn.textContent='Preparando…'
+ for(let l of links){try{let [link,person='',hint='']=l.split('|').map(x=>x.trim());if(/https?:\/\/(?:www\.|m\.)?(?:letras\.|cifraclub\.)/i.test(link)){let name=searchTitle(link);items.push({id:'texto:'+name,link,person:person.slice(0,45),title:hint||name,kind:'Letra sem áudio',duration,raw:'',msg:fetchLyrics?'Na espera…':''});continue}let id=yt(link);items.push({id,person:person.slice(0,45),link:'https://www.youtube.com/watch?v='+id,title:hint||id,kind:'Letra sem áudio',duration,raw:'',msg:fetchLyrics?'Na espera…':''})}catch{errors.push(l)}}
+ for(let file of files){let url=URL.createObjectURL(file),m=new Audio();let dur=await new Promise(r=>{m.onloadedmetadata=()=>r(m.duration);m.onerror=()=>r(0);setTimeout(()=>r(0),8000);m.src=url});if(dur&&isFinite(dur))items.push({title:file.name.replace(/\.[^.]+$/,''),kind:'Arquivo local',file,url,duration:dur,raw:''});else{URL.revokeObjectURL(url);errors.push(file.name)}}
+ if(!files.length&&!links.length&&title)items.push({title,kind:'Sem áudio',duration,raw:''})
+ if(!items.length){$('err').textContent='Confira os arquivos e links ou digite um título para ensaio sem áudio.';btn.disabled=false;btn.textContent='Adicionar à fila';return}
+ if(items.length===2&&items[0].link&&items[1].file){
+ const media=items.pop();Object.assign(items[0],{url:media.url,file:media.file,duration:media.duration,kind:'Arquivo local',fixed:true})
+ }
+ items[0].raw=subtitle(raw);if(tracks.every(x=>x.demo)&&state==='idle')tracks.length=0;if(items.length===1&&title)items[0].title=title;tracks.push(...items);saveAll();for(let s of items)if(s.id&&fetchLyrics&&!s.raw)auto(s);if(state==='idle'||finished)select(items[0]);else queue();$('modal').close();say(items.length+' na fila'+(errors.length?' • Não foi possível incluir '+errors.join(', '):''))}}
+// pYIN simplificado. Distribuição beta discretizada, mínimos do CMNDF e
+// caminho de maior verossimilhança em fluxo, com estado sem voz.
+function detector(){
+ let last=[]
+ return function(x,fs){
+ const step=Math.max(1,Math.floor(fs/8000)),rate=fs/step,N=Math.floor(x.length/step),y=new Float32Array(N)
+ let energy=0
+ for(let i=0;i<N;i++){for(let j=0;j<step;j++)y[i]+=x[i*step+j]/step;energy+=y[i]**2}
+ if(energy/N<.000035){last=[];return null}
+ const hi=Math.min(Math.floor(rate/65)+1,N>>1),lo=Math.max(2,Math.floor(rate/1100)),d=new Float32Array(hi+1)
+ let sum=0;d[0]=1
+ for(let k=1;k<=hi;k++){let diff=0;for(let i=0;i<N-hi;i++)diff+=(y[i]-y[i+k])**2;sum+=diff;d[k]=sum?diff*k/sum:1}
+ let mins=[]
+ for(let k=lo;k<hi;k++)if(d[k]<d[k-1]&&d[k]<=d[k+1]&&d[k]<.55)mins.push({k,p:0})
+ if(!mins.length){last=[];return null}
+ let z=0
+ for(let j=1;j<=50;j++){let t=(j-.5)/50,w=t*(1-t)**17;z+=w;let ok=mins.filter(m=>d[m.k]<t);ok.forEach((m,i)=>m.p+=w*Math.exp(-2*i)*(1-Math.exp(-2))/(1-Math.exp(-2*ok.length)))}
+ let cand=mins.filter(m=>m.p>0).map(({k,p})=>{let tau=k+.5*(d[k-1]-d[k+1])/(d[k-1]+d[k+1]-2*d[k]);return {n:69+12*Math.log2(rate/tau/440),p:p/z}})
+ cand.push({n:null,p:Math.max(.015,1-cand.reduce((s,m)=>s+m.p,0))})
+ for(let c of cand)c.v=Math.log(c.p)+(last.length?Math.max(...last.map(b=>b.v-(c.n===null||b.n===null?(c.n===b.n?0:2):Math.min(5,.45*Math.abs(c.n-b.n))))):0)
+ cand.sort((a,b)=>b.v-a.v);let top=cand[0].v;for(let c of cand)c.v-=top;last=cand;return cand[0].n
+ }}
+const label=n=>n==null?'—':['Dó','Dó♯','Ré','Ré♯','Mi','Fá','Fá♯','Sol','Sol♯','Lá','Lá♯','Si'][Math.round(n)%12]+(Math.floor(Math.round(n)/12)-1)
+let pitch=detector(),buffer=new Float32Array(4096),lastBin=-1
+function target(i){let n=current.guide?.[i-Math.round(offset/100)];return n==null?null:n+(current.key||0)}
+function voice(){
+ let guide=current.guide,ref=target(Math.floor(pos*10)),n=detected
+ $('note').textContent=label(n);$('pin').hidden=n==null||!!guide&&ref==null
+ $('range').textContent=guide?'Alvo • '+label(ref):label(low)+' – '+label(high)
+ let p=guide?50+(n-ref)*25:25+50*(n-low)/(high-low)
+ $('pin').style.left=Math.max(0,Math.min(99,p))+'%'
+ $('info').textContent=(guide?'Voz-guia':'Faixa vocal')+' · pYIN simplificado · '+(problem?problem:!stream?'Ative o microfone para pontuar.':n==null?'Aguardando voz…':guide?(ref==null?'Pausa da guia':Math.abs(n-ref)<=.5?'Afinado':n>ref?'Acima da nota':'Abaixo da nota'):n<low-.25?'Abaixo da faixa':n>high+.25?'Acima da faixa':'Dentro da faixa')
+ $('mini').hidden=!stream;$('mini').textContent=label(n)+' · '+$('score').textContent
+ $('mic').textContent=stream?'Desligar mic':'Ativar microfone'}
+function score(i){
+ if(!stream||state!=='playing'||i===lastBin)return
+ let guide=current.guide
+ for(let j=lastBin<0?i:lastBin+1;j<=i;j++){
+ let r=target(j),n=j===i?detected:null
+ voices.set(j,n);if(guide&&r==null||!guide&&n==null)continue
+ let points=n==null?0:guide?Math.max(0,Math.min(100,150-100*Math.abs(n-r))):n>=low-.25&&n<=high+.25?100:0
+ live+=points-(samples.get(j)||0);samples.set(j,points)}
+ lastBin=i;graph();if(samples.size)$('score').textContent=Math.round(live/samples.size)+'/100'}
+let worker=null,inFlight=0,sequence=0,lastResume=-5000,micSource=null,problem='',frameSession=0,lastGood=0,lastValue=null
+function closePitchWorker(){worker?.terminate();worker=null;inFlight=0;sequence++;pitch=detector()}
+function prepareWorker(){
+ closePitchWorker()
+ let uri
+ try{
+ uri=URL.createObjectURL(new Blob([detector.toString(),'\nconst run=detector();onmessage=e=>{let {id,data,rate}=e.data;postMessage({id,n:run(data,rate)})}'],{type:'text/javascript'}))
+ let w=worker=new Worker(uri)
+ w.onerror=e=>{e.preventDefault();if(worker===w)closePitchWorker()}
+ }catch{}finally{if(uri)URL.revokeObjectURL(uri)}
+}
+function resumeSound(){
+ if(ctx&&['suspended','interrupted'].includes(ctx.state))ctx.resume().catch(()=>{})
+}
+globalThis.addEventListener?.('pointerdown',resumeSound)
+document.addEventListener?.('visibilitychange',()=>{if(!document.hidden)resumeSound()})
+function monitorPitch(){
+ const now=performance.now(),track=stream.getAudioTracks()[0]
+ if(!track||track.readyState==='ended'){stopMic();say('Microfone desconectado. Ative novamente.');return}
+ if(ctx.state!=='running'||track.muted){
+ problem=track.muted?'Entrada interrompida. Verifique o microfone.':'Áudio suspenso. Toque na tela para retomar.'
+ if(now-lastResume>1600){lastResume=now;resumeSound()}
+ detected=null;lastBin=-1;lastValue=null;voice();return
+ }
+ problem=''
+ if(inFlight){if(now-inFlight<350)return;closePitchWorker()}
+ analyser.getFloatTimeDomainData(buffer)
+ let bin=Math.floor(pos*10),session=frameSession,playing=state==='playing',id=++sequence
+ function apply(n){
+ if(id!==sequence)return
+ inFlight=0
+ if(!stream||session!==frameSession||problem)return
+ if(n!=null&&Number.isFinite(n)){lastGood=now;lastValue=n}
+ detected=Number.isFinite(n)?n:null
+ if(playing&&state==='playing'&&bin>=lastBin){
+ if(bin-lastBin>5&&lastBin>=0)lastBin=-1
+ score(bin)
+ }
+ let exact=detected
+ if(detected==null&&now-lastGood<140)detected=lastValue
+ voice();detected=exact
+ }
+ if(worker){
+ inFlight=now||1;worker.onmessage=e=>{if(e.data.id===id)apply(e.data.n)}
+ try{worker.postMessage({id,data:buffer,rate:ctx.sampleRate});return}catch{closePitchWorker();return}
+ }
+ apply(pitch(buffer,ctx.sampleRate))
+}
+function stopMic(){closePitchWorker();micSource?.disconnect();micSource=null;stream?.getTracks().forEach(t=>{t.onended=null;t.stop()});stream=null;detected=lastValue=null;problem='';voice()}
+
+async function enable(){stopMic();try{
+ if(!navigator.mediaDevices)throw Error()
+ ctx??=new AudioContext();await ctx.resume()
+ stream=await navigator.mediaDevices.getUserMedia({audio:{deviceId:device?{exact:device}:undefined,echoCancellation:false,noiseSuppression:false,autoGainControl:false}})
+ analyser=ctx.createAnalyser();analyser.fftSize=4096;micSource=ctx.createMediaStreamSource(stream);micSource.connect(analyser);prepareWorker();stream.getAudioTracks()[0].onended=()=>{stopMic();say('Microfone desconectado. Ative novamente.')};lastBin=-1;voice()
+ }catch{stopMic();device='';say('Confira a permissão de microfone e abra em localhost ou HTTPS.')}}
+$('mic').onclick=()=>stream?stopMic():enable()
+$('settings').onclick=async()=>{
+ box('Configurar afinação','<label>Entrada de áudio<select id=dev><option value="">Padrão do sistema</option></select></label><p>Ative o microfone antes para ver os nomes. Use fones e uma entrada só com a voz.</p><label>Faixa vocal<select id=band><option value="36,84">Livre • Dó2 a Dó6</option><option value="40,64">Baixo • Mi2 a Mi4</option><option value="45,69">Barítono • Lá2 a Lá4</option><option value="48,72">Tenor • Dó3 a Dó5</option><option value="53,77">Contralto • Fá3 a Fá5</option><option value="57,81">Mezzo • Lá3 a Lá5</option><option value="60,84">Soprano • Dó4 a Dó6</option></select></label><p>Sem guia, a nota é a porcentagem da voz detectada dentro da faixa. Não mede a melodia.</p><hr><label>Voz-guia opcional para esta música<input type=file id=guide accept="audio/*"></label><p id=guideInfo></p><p>Use uma voz isolada com o mesmo início e andamento do playback. Com guia, a comparação é nota a nota, na mesma oitava. Até 50 cents vale 100, a partir de 150 vale zero. Silêncio na hora de cantar vale zero.</p><label>Atraso da guia em ms<input type=number step=100 id=offset></label><button id=clear>Remover guia</button><button class=primary id=apply>Aplicar e zerar nota</button>')
+ $('guideInfo').textContent=current.guideName||'Nenhuma guia selecionada';$('band').value=[low,high].join();$('offset').value=offset
+ $('clear').onclick=()=>{delete current.guide;delete current.guideName;saveAll();reset();voice();$('modal').close()}
+ $('apply').onclick=async e=>{let f=$('guide').files[0],s=current,btn=e.target,dev=$('dev').value,b=$('band').value.split(',').map(Number),off=+$('offset').value
+ if(f){pause();btn.disabled=true;try{ctx??=new AudioContext();let audio=await ctx.decodeAudioData(await f.arrayBuffer()),x=audio.getChannelData(0),rate=audio.sampleRate,track=detector(),out=[]
+ for(let i=0;i<audio.duration*10;i++){let k=Math.max(0,Math.round(i*rate/10)-2048);out.push(track(x.subarray(k,k+4096),rate));if(i%80===0){btn.textContent='Analisando '+Math.floor(i/audio.duration*10)+'%';await new Promise(r=>setTimeout(r,0))}}
+ if(!out.some(n=>n!=null))throw Error();s.guide=out;s.guideName=f.name
+ }catch{btn.textContent='Guia inválida. Tentar novamente';btn.disabled=false;return}}
+ if(s!==current||!$('modal').open)return
+ ;[low,high]=b;offset=off;current.offset=off;current.band=b;saveAll();reset();voice();$('modal').close();if(device!==dev){device=dev;if(stream)enable()}}
+ let list=await navigator.mediaDevices?.enumerateDevices().catch(()=>[])
+ list?.filter(d=>d.kind==='audioinput'&&d.deviceId).forEach((d,i)=>$('dev')?.add(new Option(d.label||'Entrada '+(i+1),d.deviceId,false,d.deviceId===device)))}
+setInterval(()=>{
+ if(state==='count'){if(performance.now()>=deadline)go();else draw()}
+ if(state==='playing'){pos=clockNow()
+ if(current.url?a.ended:pos>=current.duration){pos=current.duration;finished=true;state='idle';a.pause();draw();endShow()}else draw()}
+ if(stream)monitorPitch()
+ if(!stream&&state==='playing')graph();if($('clock'))$('clock').textContent=stampText(pos)
+},50)
+const params=new URLSearchParams(location.search),room=params.get('sala'),remote=params.get('controle'),guest=room||remote
+let db,round=[],votes=new Map(),logbook=[],duel=null,voices=new Map(),skipped=false,boot=true,historyCache={},running=Promise.resolve()
+function yt(l){
+ let u=new URL(l),h=u.hostname.replace(/^(www\.|m\.|music\.)/,'')
+ let id=h==='youtu.be'?u.pathname.split('/')[1]:h==='youtube.com'?u.searchParams.get('v')||u.pathname.match(/^\/(?:shorts|live|embed)\/([\w-]+)/)?.[1]:null
+ if(u.protocol!=='https:'||!id||!/^[-\w]{11}$/.test(id))throw Error('Link inválido')
+ return id
+}
+function clean(t){return t.replace(/karaok[eê]/gi,' ').replace(/\([^)]*\)|\[[^\]]*\]/g,' ').replace(/\b(playback|karaok[eê]|instrumental|letra|lyrics|legendado|oficial|official|video|vídeo|com letra|versão|original|hd|4k|ao vivo|tom original|com guia|sem voz|com|guia)\b/gi,' ').replace(/[|:•_–—-]/g,' ').replace(/\s+/g,' ').trim().slice(0,150)}
+function tokens(t){return clean(t).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().match(/[a-z0-9]+/g)||[]}
+async function lookup(type,value){
+ let v=encodeURIComponent(value),direct=type==='id'?'https://www.youtube.com/oembed?format=json&url='+encodeURIComponent('https://www.youtube.com/watch?v='+value):'https://lrclib.net/api/search?q='+v
+ for(let url of (location.protocol==='file:'?[direct]:['/api/busca?'+type+'='+v,direct])){
+ try{let r=await fetch(url,{signal:AbortSignal.timeout(11000)});if(r.ok)return await r.json();if(r.status===429)break}catch{}}
+ throw Error('Consulta indisponível')
+}
+function searchTitle(value){
+ if(!/^https?:/i.test(value))return value
+ let u=new URL(value),host=u.hostname.replace(/^(www|m)\./,'')
+ if(!['letras.mus.br','letras.com','cifraclub.com.br','cifraclub.com'].includes(host))throw Error()
+ let bits=u.pathname.split('/').filter(Boolean).slice(0,2).map(x=>decodeURIComponent(x).replace(/[-_]+/g,' '))
+ if(bits.length!==2)throw Error()
+ return bits.join(' ').slice(0,150)
+}
+function preference(q,m,s){
+ let score=rankMatch(q,m)
+ if(score<.63)return score
+ let diff=s?.file&&m.duration?Math.abs(m.duration-s.duration):null
+ return score+(m.syncedLyrics?.trim()?.length ? .22 : 0)+(diff==null?0:.16/(1+diff/5))
+}
+function rankMatch(q,m){
+ let words=new Set(tokens(q)),names=new Set(tokens(m.trackName)),all=new Set(tokens(m.trackName+' '+m.artistName))
+ let hit=[...words].filter(w=>all.has(w)).length/Math.max(1,words.size)
+ let title=[...names].filter(w=>words.has(w)).length/Math.max(1,names.size)
+ return hit*.45+title*.55+(m.syncedLyrics?.trim() ? .045 : 0)
+}
+async function matches(q,s=current){
+ let list=await lookup('q',q)
+ return list.filter(x=>x.syncedLyrics?.trim()||x.plainLyrics?.trim()).sort((a,b)=>preference(q,b,s)-preference(q,a,s))
+}
+function setMatch(s,m){
+ clearSync(s);s.raw=m.syncedLyrics?.trim()||m.plainLyrics.trim();s.credit=m.trackName+' • '+m.artistName;s.review=true;s.msg=''
+ if(!s.file&&m.duration&&!s.fixed)s.duration=Math.ceil(m.duration)
+ refresh(s)
+}
+function refresh(s){
+ s.lines=parse(s);if(s===current){rendered=null;if(tracking)syncOptions();$('seek').max=s.duration;$('end').textContent=fmt(s.duration);draw();panel()}queue();saveAll()
+}
+function auto(s){
+ running=running.then(async()=>{
+ if(!tracks.includes(s)||s.raw)return
+ s.msg='Buscando…';queue()
+ try{
+ let saved=historyCache[s.id]
+ if(saved&&(!s.file||Math.abs(s.duration-saved.duration)<2)){let d=s.duration;Object.assign(s,saved);if(s.file||s.fixed)s.duration=d;s.msg='';return}
+ if(s.title===s.id&&!s.id.startsWith('texto:'))s.title=(await lookup('id',s.id)).title||s.id
+ if(s.title===s.id)throw Error()
+ let q=clean(s.title),list=await matches(q,s)
+ if(!list.length||rankMatch(q,list[0])<.63){
+ for(let part of s.title.split(/\s*[-–—|]\s*/).map(clean).filter(t=>t.length>2&&t!==q).slice(0,3)){
+ let other=await matches(part,s);list=list.concat(other).sort((a,b)=>preference(q,b,s)-preference(q,a,s))
+ if(list.length&&rankMatch(q,list[0])>=.63)break}}
+ if(s.raw)return
+ if(list.length&&rankMatch(q,list[0])>=.63)setMatch(s,list[0]);else s.msg='Revisar busca'
+ }catch{s.msg='Busca pendente'}finally{if(tracks.includes(s))refresh(s)}
+ }).catch(()=>{})
+}
+function statusOf(s){return s.raw?(s.review?'Conferir • ':'')+(/^\[\d+:\d+/m.test(s.raw)?'Com tempos':s.anchors?.length?'Ajustada':'Tempo estimado'):s.msg||'Sem letra'}
+function subtitle(t){
+ if(!t.includes('-->'))return t
+ return t.replace(/\r/g,'').split(/\n\s*\n/).map(b=>{let m=b.match(/(?:(\d+):)?(\d+):(\d+[.,]\d+)\s+-->[^\n]*\n([\s\S]+)/)
+ return m?'['+(Number(m[1]||0)*60+Number(m[2]))+':'+m[3].replace(',','.')+']'+m[4].replace(/<[^>]+>/g,'').replace(/\n/g,' '):''}).filter(Boolean).join('\n')
+}
+function searchBox(){
+ let s=current
+ box('Encontrar letra','<p>Cole o link da música no Letras ou Cifra Club, ou digite artista e título. O Palco lê os nomes no link e busca a letra no LRCLIB. Use letras autorizadas.</p><input id=query maxlength=600><button class=primary id=searchNow>Pesquisar outras versões</button><div id=options></div>')
+ $('query').value=s.title===s.id?'':clean(s.title)
+ $('searchNow').onclick=async()=>{let dest=$('options');dest.textContent='Pesquisando…'
+ let q;try{q=searchTitle($('query').value.trim())}catch{dest.textContent='Cole o link de uma música do Letras ou Cifra Club.';return}
+ try{let list=await matches(q,s);dest.textContent=list.length?'Selecione para substituir a letra.':'Sem resultado. Tente apenas o título ou importe a letra.'
+ for(let m of list){let b=document.createElement('button');b.textContent=m.trackName+' • '+m.artistName+' · '+fmt(+m.duration||0)+(m.syncedLyrics?' • Com tempos':' • Texto')+(s.file&&m.duration?' • Diferença de '+Math.abs(m.duration-s.duration).toFixed(1)+' s':'');b.onclick=()=>{setMatch(s,m);$('modal').close();$('edit').click()};dest.append(b)}}catch{dest.textContent='Sem conexão com o catálogo. Tente pelo servidor do pacote ou importe um arquivo.'}}
+}
+const archive=new Map(),written=new Map(),attached=new Map()
+let revision=0
+function indexSongs(){
+ for(let s of tracks)if(!s.demo){
+ s.uid??=token()
+ archive.set(s.uid,s)
+ }
+ $('library').textContent='Biblioteca ('+archive.size+')'
+}
+function saveAll(){
+ if(guest)return
+ indexSongs()
+ if(!db||boot)return
+ const rev=++revision
+ $('storage').textContent='Salvando…'
+ function fail(){if(rev===revision)$('storage').textContent='Falha ao salvar. Verifique o espaço disponível e mantenha a janela aberta.'}
+ let tx
+ try{
+ tx=db.transaction('show','readwrite');let st=tx.objectStore('show')
+ const pending=[]
+ for(let [id,s] of archive){
+ let {url,shiftURL,lines,file,edited,...data}=s
+ let digest=JSON.stringify(data)
+ if(written.get(id)===digest&&attached.get(id)===file)continue
+ s.edited=Date.now()
+ st.put({...data,edited:s.edited},'song:'+id)
+ if(file!==attached.get(id)){if(file)st.put(file,'audio:'+id);else st.delete('audio:'+id)}
+ pending.push([id,digest,file])
+ if(s.id&&s.raw&&!s.review)historyCache[s.id]={raw:s.raw,title:s.title,credit:s.credit,duration:s.duration,lag:s.lag,scale:s.scale,anchors:s.anchors}
+ }
+ for(let id of written.keys())if(!archive.has(id)){st.delete('song:'+id);st.delete('audio:'+id)}
+ st.put({ids:Array.from(archive.keys()),order:tracks.filter(s=>!s.demo).map(s=>s.uid),logbook,historyCache},'set')
+ for(let [id,digest,file] of pending){written.set(id,digest);attached.set(id,file)}
+ tx.onabort=()=>{written.clear();attached.clear();fail()}
+ tx.oncomplete=()=>{
+ if(rev!==revision)return
+ for(let id of written.keys())if(!archive.has(id)){written.delete(id);attached.delete(id)}
+ $('storage').textContent='Salvo neste navegador • '+new Date().toLocaleTimeString('pt-BR')
+ }
+ }catch{try{tx?.abort()}catch{}fail()}
+}
+function restore(){
+ if(guest)return
+ const fail=()=>{db=null;boot=false;$('storage').textContent='Memória temporária • confira o armazenamento do navegador.'}
+ try{let r=indexedDB.open('palco-v2',1);r.onerror=fail;r.onupgradeneeded=()=>r.result.createObjectStore('show')
+ r.onsuccess=()=>{
+ db=r.result;let tx=db.transaction('show'),st=tx.objectStore('show'),get=st.get('set'),saved,rows=[]
+ tx.onabort=fail
+ get.onsuccess=()=>{
+ saved=get.result
+ if(!saved)return
+ if(saved.ids)for(let id of saved.ids){
+ let row={};rows.push(row)
+ st.get('song:'+id).onsuccess=e=>row.song=e.target.result
+ st.get('audio:'+id).onsuccess=e=>row.file=e.target.result
+ }}
+ tx.oncomplete=()=>{
+ if(saved){
+ historyCache=saved.historyCache||{};logbook=saved.logbook||[]
+ if(saved.ids){
+ if(rows.some(r=>!r.song))return fail()
+ for(let {song,file} of rows){
+ let {edited,...meta}=song
+ archive.set(song.uid,{...song,file})
+ written.set(song.uid,JSON.stringify(meta));attached.set(song.uid,file)
+ }}
+ let loaded=saved.ids?saved.order.map(id=>archive.get(id)).filter(Boolean):saved.data||[]
+ for(let s of loaded){if(s.file)s.url=URL.createObjectURL(s.file);s.msg=''}
+ if(loaded.length){
+ if(tracks.every(s=>s.demo)){tracks.splice(0,tracks.length,...loaded);select(tracks[0])}
+ else tracks.push(...loaded)
+ }}
+ boot=false;indexSongs();queue();$('storage').textContent='Biblioteca local • salvamento automático'
+ if(saved?.data||tracks.some(s=>!s.demo&&!written.has(s.uid)))saveAll()
+ }}
+ }catch{fail()}
+}
+$('library').onclick=()=>{
+ indexSongs()
+ box('Minha biblioteca','<p>Retirar da fila mantém a última edição salva neste navegador.</p><div class=tools><button id=backup>Exportar backup</button><button id=import>Importar backup</button></div><input id=backupFile hidden type=file accept=".palco"><input id=filterSongs type=search placeholder="Pesquisar música ou cantor"><div id=savedList></div>')
+ function show(){
+ let out=$('savedList'),q=$('filterSongs').value.trim().toLowerCase();out.replaceChildren()
+ for(let s of [...archive.values()].sort((a,b)=>(b.edited||0)-(a.edited||0))){
+ if(!(s.title+' '+(s.person||'')).toLowerCase().includes(q))continue
+ let row=document.createElement('div');row.innerHTML='<hr><b></b><p></p><button></button> <button class=bare>Excluir</button>'
+ row.querySelector('b').textContent=s.title+(s.person?' • '+s.person:'')
+ row.querySelector('p').textContent=[s.file?'Com áudio':'Sem áudio',keyDisplay(s.key||0),(s.anchors?.length||0)+' marcações',s.edited?new Date(s.edited).toLocaleString('pt-BR'):''].join(' · ')
+ let [open,del]=row.querySelectorAll('button')
+ open.textContent=tracks.includes(s)?'Abrir na fila':'Adicionar à fila'
+ open.onclick=()=>{
+ if(!tracks.includes(s)){
+ if(tracks.every(x=>x.demo))tracks.length=0
+ if(s.file&&!s.url)s.url=URL.createObjectURL(s.file)
+ tracks.push(s);queue();saveAll()
+ }
+ $('modal').close();if(current!==s&&state!=='playing'&&state!=='count')select(s);else say('Disponível na fila')
+ }
+ del.onclick=()=>{
+ if(tracks.includes(s)){return alert('Retire esta faixa da fila antes de excluir da biblioteca.')}
+ if(!confirm('Excluir da biblioteca o áudio e os ajustes de “'+s.title+'”?'))return
+ archive.delete(s.uid);if(s.id)delete historyCache[s.id];saveAll();show()
+ }
+ out.append(row)
+ }
+ if(!out.childElementCount)out.textContent=q?'Nenhuma música encontrada.':'Adicione sua primeira música à fila.'
+ }
+ $('backup').disabled=!archive.size;$('backup').onclick=backup;$('import').onclick=()=>$('backupFile').click();$('backupFile').onchange=e=>importBackup(e.target.files[0])
+ $('filterSongs').oninput=show;show()
+}
+function backup(){
+ let size=0,files=[],songs=[]
+ for(let {file,url,lines,shiftURL,...metadata} of archive.values()){
+ songs.push({metadata,size:file?.size||0,name:file?.name,type:file?.type})
+ if(file)files.push(file)
+ }
+ let head=new TextEncoder().encode(JSON.stringify({version:1,songs}))
+ let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['PALCO23:',String(head.length).padStart(12,'0'),head,...files],{type:'application/octet-stream'}))
+ a.download='Minha-biblioteca.palco';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000)
+}
+async function importBackup(f){
+ if(!f)return
+ try{
+ let prefix=await f.slice(0,20).text()
+ if(!/^PALCO23:\d{12}$/.test(prefix))throw Error()
+ let offset=20+Number(prefix.slice(8))
+ if(offset>f.size||offset>64000000)throw Error()
+ let {songs,version}=JSON.parse(await f.slice(20,offset).text())
+ if(version!==1||!Array.isArray(songs)||!songs.length)throw Error()
+ let entries=[]
+ for(let {metadata:m,size,name,type} of songs){
+ if(!Number.isSafeInteger(size)||size<0||offset+size>f.size||typeof m.title!=='string'||typeof m.raw!=='string'||!(Number.isFinite(m.duration)&&m.duration>0))throw Error()
+ let item={uid:token()}
+ for(let k of ['title','raw','duration','key','lag','scale','anchors','credit','guide','guideName','offset','band','seconds','person','kind','review','fixed','id','link'])if(k in m)item[k]=m[k]
+ if(!['undefined','string'].includes(typeof item.person)||!['undefined','string'].includes(typeof item.id)||['__proto__','constructor','prototype'].includes(item.id))throw Error()
+ if(typeof m.photo==='string'&&m.photo.startsWith('data:image/jpeg;base64,'))item.photo=m.photo
+ if(size)item.file=new File([f.slice(offset,offset+size)],name||'playback',{type:type||'audio/mpeg'})
+ entries.push(item);offset+=size
+ }
+ if(offset!==f.size)throw Error()
+ if(!confirm('Adicionar '+entries.length+' músicas como novas cópias? As atuais serão mantidas.'))return
+ for(let item of entries)archive.set(item.uid,item)
+ saveAll();$('modal').close();$('library').click()
+ }catch{alert('Não foi possível ler o backup. Escolha um arquivo .palco válido.')}
+}
+
+function keyDisplay(k){
+ const amount=['0','½','1','1½','2','2½','3'][Math.abs(k)]
+ return 'Tom '+(k>0?'+':k<0?'−':'')+amount
+}
+function changeKey(step){
+ if(!current.file){say('Anexe um playback local em Ajustes para alterar o tom.');return}
+ const old=current.key||0,k=step===0?0:Math.max(-6,Math.min(6,old+step))
+ if(old===k)return
+ try{if(state==='playing'||state==='count')tune(k)}
+ catch{try{tune(old)}catch{}say('O navegador não conseguiu alterar o tom.');return}
+ current.key=k;panel();voice();graph();saveAll()
+}
+$('lower').onclick=()=>changeKey(-1)
+$('raise').onclick=()=>changeKey(1)
+$('key').onclick=()=>changeKey(0)
+function panel(){
+ let s=current;$('who').textContent=s.person||'Escolher cantor';$('key').textContent=keyDisplay(s.key||0)
+ $('lower').disabled=s.key===-6;$('raise').disabled=s.key===6
+ $('key').title='Tom original ao tocar • '+(s.key||0)+' semitons'
+ $('sync').textContent=statusOf(s)+' · Letra '+(s.lag>0?'+':'')+(s.lag||0)+' s'+(s.credit?' · '+s.credit:'')+(s.link&&!s.file?' · Play para anexar áudio':'')
+ $('avatar').hidden=!s.photo;if(s.photo)$('avatar').src=s.photo
+ $('line').style.fontSize=s.font?s.font+'%':''
+ $('round').textContent=duel?'Duelo • '+(duel.first?'2/2':'1/2'):'Duelo'
+}
+function adjust(){
+ let s=current
+ box('Preparar apresentação',`<label>Cantor<input maxlength=45 id=person placeholder="Nome no palco"></label><label>Foto opcional<input type=file accept="image/*" id=pic></label>
+ <label>Nome da faixa<input id=songtitle></label>
+ <label>Playback autorizado do aparelho<input type=file id=attach accept="audio/*,video/mp4"></label>
+ <p id=source></p><label>Tom em semitons • <b id=kval></b><input type=range min=-6 max=6 step=1 id=transpose></label>
+ <p>−2 desce um tom, +2 sobe um tom. A voz-guia acompanha a mudança. É necessário um arquivo local.</p>
+ <label>Duração do relógio externo em segundos<input type=number min=5 id=dur></label>
+ <label>Atraso da letra em segundos (negativo adianta)<input id=lag type=number step=.1></label>
+ <label>Velocidade da letra em %<input type=number id=scale min=50 max=200></label>
+ <label>Contagem em segundos<select id=seconds><option>0</option><option>3</option><option>5</option><option>10</option></select></label>
+ <label>Posição na fila<input type=number min=1 id=idx></label>
+ <p id=warning></p><button class=primary id=keep>Aplicar e preparar do início</button>`)
+ $('source').textContent=s.file?s.file.name:'Sem arquivo local. O link sozinho não permite alterar o áudio.'
+ for(let [k,v] of Object.entries({person:s.person||'',songtitle:s.title,transpose:s.key||0,dur:s.duration,lag:s.lag||0,scale:s.scale||100,seconds:delay,idx:tracks.indexOf(s)+1}))$(k).value=v
+ $('dur').disabled=!!s.file
+ ;($('transpose').oninput=()=>$('kval').textContent=$('transpose').value)()
+ $('keep').onclick=async e=>{
+ let btn=e.target,f=$('attach').files[0],photo=$('pic').files[0],key=+$('transpose').value
+ if(key&&!f&&!s.file){$('warning').textContent='Anexe um playback para mudar o tom.';return}
+ let updates={key,person:$('person').value.trim(),title:$('songtitle').value.trim()||s.title,lag:+$('lag').value,scale:Math.min(200,Math.max(50,+$('scale').value||100)),seconds:+$('seconds').value,duration:s.file?s.duration:Math.max(5,+$('dur').value),fixed:true}
+ let index=Math.max(0,Math.min(tracks.length-1,Math.floor(+$('idx').value)-1))
+ btn.disabled=true
+ try{if(photo){let image=await createImageBitmap(photo),c=document.createElement('canvas');c.width=c.height=128;let w=Math.min(image.width,image.height);c.getContext('2d').drawImage(image,(image.width-w)/2,(image.height-w)/2,w,w,0,0,128,128);updates.photo=c.toDataURL('image/jpeg',.85);image.close()}
+ if(f){let m=new Audio(),u=URL.createObjectURL(f);updates.duration=await new Promise((ok,no)=>{m.onloadedmetadata=()=>isFinite(m.duration)?ok(m.duration):no();m.onerror=no;m.src=u});Object.assign(updates,{file:f,url:u,kind:'Arquivo local'})}
+ if(!btn.isConnected||!$('modal').open)return
+ if(f&&s.url)URL.revokeObjectURL(s.url)
+ Object.assign(s,updates);tracks.splice(tracks.indexOf(s),1);tracks.splice(index,0,s);$('modal').close();select(s);saveAll()
+ }catch{btn.disabled=false;$('warning').textContent='Confira o formato do áudio ou da imagem.'}}
+}
+// Dois atrasos complementares com janelas de Hann. O relógio do áudio segue a 1x.
+let input,fx=[],lfo=[],lastKey=0
+function tune(k){
+ if(!input&&!k)return
+ ctx??=new AudioContext();ctx.resume().catch(()=>{})
+ if(!input)input=ctx.createMediaElementSource(a)
+ if(lastKey===k&&fx.length)return
+ input.disconnect();for(let n of lfo)n.stop();for(let n of fx)n.disconnect();fx=[];lfo=[];lastKey=k
+ if(!k){input.connect(ctx.destination);return}
+ let speed=2**(k/12),span=.065,len=Math.round(ctx.sampleRate*span/Math.abs(1-speed)),when=ctx.currentTime+.02
+ for(let j=0;j<2;j++){
+ let d=ctx.createDelay(.2),gain=ctx.createGain();gain.gain.value=0;input.connect(d).connect(gain).connect(ctx.destination);fx.push(d,gain)
+ for(let [param,fn] of [[d.delayTime,x=>.002+span*(k>0?1-x:x)],[gain.gain,x=>.5-.5*Math.cos(x*2*Math.PI)]]){
+ let b=ctx.createBuffer(1,len,ctx.sampleRate),data=b.getChannelData(0)
+ for(let i=0;i<len;i++)data[i]=fn((i/len+j*.5)%1)
+ let src=ctx.createBufferSource();src.buffer=b;src.loop=true;src.connect(param);src.start(when);lfo.push(src);fx.push(src)
+ }}
+}
+function graph(){
+ let c=$('plot'),g=c.getContext('2d'),i=Math.floor(pos*10),start=i-60
+ g.clearRect(0,0,800,108);g.lineWidth=1;g.strokeStyle='#39344b'
+ for(let j=1;j<5;j++){g.beginPath();g.moveTo(0,j*22);g.lineTo(800,j*22);g.stroke()}
+ let mid=target(i)??detected??(low+high)/2
+ for(let [color,read] of [['#b699ff',target],['#55e2cc',j=>voices.get(j)]]){
+ g.strokeStyle=color;g.lineWidth=4;g.beginPath();let on=false
+ for(let x=0;x<81;x++){let n=read(start+x);if(n==null){on=false;continue}let y=54-(n-mid)*3.4;on?g.lineTo(x*10,y):g.moveTo(x*10,y);on=true}g.stroke()}
+ g.fillStyle='#ffffff66';g.fillRect(600,0,2,108)
+}
+function timing(){
+ let starts=[],hits=[],limit=Math.floor(pos*10)
+ for(let i=0;i<=limit;i++){
+ if(target(i)!=null&&target(i-1)==null)starts.push(i)
+ if(voices.get(i)!=null&&voices.get(i-1)==null)hits.push(i)}
+ if(!starts.length)return null
+ let total=0;for(let i of starts){let best=hits.reduce((a,b)=>Math.abs(b-i)<Math.abs(a-i)?b:a,Infinity)
+ if(isFinite(best)&&Math.abs(best-i)<=5){total+=Math.min(100,120-20*Math.abs(best-i));hits.splice(hits.indexOf(best),1)}}
+ return Math.round(total/starts.length)
+}
+function endShow(){rendered=null;
+ let pitchScore=samples.size?Math.round(live/samples.size):null,rhythm=current.guide?timing():null,stars=votes.size?[...votes.values()].reduce((a,b)=>a+b,0)*20/votes.size:null
+ let points=pitchScore==null?null:Math.round((7*pitchScore+(rhythm==null?0:2*rhythm)+(stars??0))/(7+(rhythm==null?0:2)+(stars==null?0:1)))
+ let result={name:current.person||'Visitante',title:current.title,points,guide:!!current.guide,key:current.key||0,photo:current.photo}
+ let detail=[pitchScore==null?'Sem avaliação vocal':(current.guide?'Afinação ':'Faixa ')+pitchScore,rhythm==null?'':'Entradas '+rhythm,stars==null?'':'Plateia '+Math.round(stars)].filter(Boolean).join(' · ')
+ if(points!=null&&!skipped&&samples.size>=10){logbook.unshift(result);logbook=logbook.slice(0,100);saveAll()
+ if(duel){
+ if(!duel.first){duel.first=result;detail+=' • Agora é a vez de '+duel.second;$('again').hidden=false}
+ else{let one=duel.first;detail+=' • '+one.name+' '+one.points+' × '+points+' '+result.name+' • '+(one.points===points?'Empate':(one.points>points?one.name:result.name)+' venceu');duel=null;$('again').hidden=true}
+ }}else detail+=' • Fora do ranking'
+ $('line').textContent=points==null?'Fim da faixa':result.name+' • '+points+'/100';$('next').textContent=detail
+ $('words').animate?.([{transform:'scale(.85)',opacity:.15},{transform:'scale(1)',opacity:1}],{duration:650})
+ for(let j=0;j<12;j++)setTimeout(()=>{if(finished)float(j%5,true)},j*120)
+ panel()
+}
+$('again').onclick=()=>{if(duel?.first){current.person=duel.second;current.photo=null;select(current);$('again').hidden=true}}
+$('round').onclick=()=>{
+ if(duel){duel=null;$('again').hidden=true;panel();return say('Duelo encerrado')}
+ box('Duelo em duas rodadas','<p>Uma faixa, duas pessoas. Use o mesmo microfone, guia e tom. Cada pessoa deve cantar até o final sem pular.</p><label>Primeiro cantor<input id=p1 maxlength=45></label><label>Segundo cantor<input id=p2 maxlength=45></label><button class=primary id=startD>Preparar primeira rodada</button>')
+ $('p1').value=current.person||'';$('startD').onclick=()=>{if(!$('p1').value.trim()||!$('p2').value.trim())return;duel={second:$('p2').value.trim()};current.person=$('p1').value.trim();$('modal').close();select(current)}}
+$('ranking').onclick=()=>{
+ box('Ranking da noite','<p>Até 100 apresentações recentes deste navegador. Compare pessoas do mesmo modo.</p><div id=leaders></div><button id=cleanRank>Limpar ranking</button>')
+ for(let guide of [true,false]){
+ let h=document.createElement('h3');h.textContent=guide?'Com guia':'Faixa vocal';$('leaders').append(h)
+ logbook.filter(r=>r.guide===guide).sort((a,b)=>b.points-a.points).forEach((r,i)=>{let p=document.createElement('p');p.textContent=(i+1)+'. '+r.name+' • '+r.points+' / 100 — '+r.title+' (tom '+r.key+')';$('leaders').append(p)})}
+ $('cleanRank').onclick=()=>{if(confirm('Apagar o ranking deste navegador?')){logbook=[];saveAll();$('modal').close()}}}
+$('prepare').onclick=$('who').onclick=adjust;$('find').onclick=searchBox
+$('approve').onclick=()=>{if(!current.raw)return searchBox();current.review=false;refresh(current);say('Letra conferida')}
+$('timer').addEventListener('click',()=>{current.seconds=delay;saveAll()})
+for(let [id,n] of [['earlier',-.5],['later',.5]])$(id).onclick=()=>{current.lag=Math.round(((current.lag||0)+n)*100)/100;panel();if(tracking){let i=$('pickLine').value;syncOptions();$('pickLine').value=i}if(!finished)draw();saveAll()}
+$('retry').onclick=()=>{let todo=tracks.filter(s=>s.id&&!s.raw);if(!todo.length)return say('Não há links sem letra.');for(let s of todo)auto(s);say('Buscando letras de '+todo.length+' faixa(s)…')}
+$('stage').addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)$('stage').classList.remove('big')})
+
+const reactions=['❤️','👏','🔥','😍','🎉']
+function float(i,decor=false){if(!reactions[i])return;let e=document.createElement('div');e.className='float';e.textContent=reactions[i];e.style.left=5+Math.random()*85+'%';$('screen').append(e);setTimeout(()=>e.remove(),2500);if(!decor)$('total').textContent=Number($('total').textContent)+1}
+let lan,cloud={},lastEvent=0
+function token(){return Array.from(crypto.getRandomValues(new Uint8Array(12)),x=>x.toString(16).padStart(2,'0')).join('')}
+let voter=token()
+if(guest){try{voter=localStorage.palcoVoter||voter;localStorage.palcoVoter=voter}catch{}}
+function receive(msg,control=false){
+ if(typeof msg!=='string')return
+ if(control){
+ if($('modal').open)return
+ if(['play','prev','skip','mute','lower','raise','key'].includes(msg))$(msg).click()
+ return}
+ if(/^[0-4]$/.test(msg))float(+msg)
+ if(/^v[1-5][a-f0-9]{24}$/.test(msg)&&state==='playing'&&votes.size<1000){votes.set(msg.slice(2),+msg[1]);$('rating').textContent=votes.size+' voto(s)'}
+}
+async function send(msg){
+ if(!guest)return receive(msg)
+ try{if(cloud[guest]){let status=await cloud[guest].send({type:'broadcast',event:'palco',payload:{msg}});if(status!=='ok')throw Error()}
+ else{let r=await fetch('/reagir/'+guest+'/'+msg,{method:'POST'});if(!r.ok)throw Error()}
+ say('Enviado!')}catch{say('Sem conexão ou muitas tentativas. Aguarde.')}}
+function button(id,t,fn){let b=document.createElement('button');b.textContent=t;b.onclick=fn;$(id).append(b)}
+reactions.forEach((r,i)=>button('emotes',r,()=>send(String(i))))
+if(guest){
+ document.querySelector('main').hidden=true;document.querySelector('nav').hidden=true;$('join').hidden=false
+ if(remote){$('join').innerHTML='<h2>Controle do palco</h2><p>Inicie a primeira faixa no aparelho principal.</p><div id=keys></div>'
+ for(let [k,t] of Object.entries({play:'Reproduzir / pausar',prev:'Anterior',skip:'Próxima',mute:'Silenciar / ouvir',lower:'− Meio tom',raise:'+ Meio tom',key:'Tom original'}))button('keys',t,()=>send(k))}
+ else{$('join').append($('emotes'));$('join').insertAdjacentHTML('beforeend','<p>Vote durante a música • de 1 a 5 estrelas</p><div id=stars></div>');for(let j=1;j<=5;j++)button('stars',j+' ★',()=>send('v'+j+voter))}
+}
+if(!guest&&['localhost','127.0.0.1'].includes(location.hostname)){
+ fetch('/sala').then(r=>r.json()).then(data=>{lan=data;let events=new EventSource('/eventos/'+data.key)
+ events.onmessage=e=>receive(e.data.replace(/^c:/,''),e.data.startsWith('c:'));events.onerror=()=>$('hint').textContent='Reconectando…';events.onopen=()=>$('hint').textContent='Sala ativa • votos durante a música.'}).catch(()=>{})}
+async function online(){
+ if(location.protocol!=='https:')return
+ try{let cfg=await fetch('/palco-config.json').then(r=>r.json());if(!cfg.url||!cfg.publicKey)return
+ let script=document.createElement('script');script.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2'
+ await new Promise((ok,no)=>{script.onload=ok;script.onerror=no;document.head.append(script)})
+ let sb=window.supabase.createClient(cfg.url,cfg.publicKey,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}}),key=room||token(),cmd=remote||token()
+ for(let id of guest?[guest]:[key,cmd]){
+ let ch=sb.channel('palco-'+id,{config:{broadcast:{ack:true}}})
+ if(!guest)ch.on('broadcast',{event:'palco'},e=>receive(e.payload?.msg,id===cmd))
+ ch.subscribe(status=>{if(status==='SUBSCRIBED'){cloud[id]=ch
+ if(!guest&&cloud[key]&&cloud[cmd]){lan={urls:[location.origin+'/?sala='+key],cmd,online:true};$('hint').textContent='Sala online • QR disponível.'}}
+ else if(['CHANNEL_ERROR','TIMED_OUT','CLOSED'].includes(status)){delete cloud[id];if(!guest){lan=null;$('hint').textContent='Sala desconectada.'}}})}
+ }catch{}}
+online()
+function invite(control){
+ if(!lan?.urls?.length)return box('Abrir sala','<p>Para receber reações ou usar o controle, rode Iniciar.cmd do pacote Palco-2.zip no PC com Node.js. Abra http://localhost:8787 e conecte os celulares ao mesmo Wi-Fi. Para internet, configure a versão online conforme o guia.</p>')
+ box(control?'Controle do apresentador':'Entre na plateia','<p>'+(control?'Mantenha este código privado. Quem tiver o link pode controlar a sessão.':'Escaneie para reagir e votar durante a apresentação.')+(lan.online?'':' Use o mesmo Wi-Fi do palco.')+'</p><div id=qr></div><select id=addresses></select>')
+ for(let u of lan.urls){let url=control?u.split('?')[0]+'?controle='+lan.cmd:u;$('addresses').add(new Option(url,url))}
+ ;($('addresses').onchange=()=>{let q=new QR(-1,1);q.addData($('addresses').value);q.make();let n=q.getModuleCount(),d='';for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(q.isDark(y,x))d+='M'+x+' '+y+'h1v1h-1z';$('qr').innerHTML='<svg style="background:white" viewBox="-4 -4 '+(n+8)+' '+(n+8)+'" shape-rendering="crispEdges"><path fill="black" d="'+d+'"/></svg>'})()}
+$('invite').onclick=()=>invite(false);$('remote').onclick=()=>invite(true)
+tracks.forEach(s=>s.demo=true)
+select(tracks[0]);restore()
+
+</script></html>
