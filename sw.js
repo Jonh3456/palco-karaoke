@@ -1,4 +1,4 @@
-const version='palco-shell-321a'
+const version='palco-shell-322a'
 const assets=['./','./index.html','./manifest.webmanifest','./192.png','./512.png','./180.png','./maskable.png']
 self.oninstall=e=>e.waitUntil(caches.open(version).then(c=>c.addAll(assets)))
 self.onactivate=e=>e.waitUntil((async()=>{for(const name of await caches.keys())if(name.startsWith('palco-shell-')&&name!==version)await caches.delete(name);await clients.claim()})())
