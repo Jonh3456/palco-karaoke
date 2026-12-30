@@ -1,29 +1,20 @@
-# Palco 2.3
+# Palco 3.1 • Instalação e áudio
 
-## Publicar no GitHub e na Vercel
+## Atualizar a publicação
 
-1. Extraia o ZIP. No [GitHub](https://github.com/new), crie um repositório privado, por exemplo palco-karaoke. Use “uploading an existing file” ou “Add file” → “Upload files”.
-2. Envie o conteúdo extraído, preservando a pasta api. Na raiz devem aparecer index.html, api/busca.js (dentro de api), palco-config.json e vercel.json. Não envie o arquivo ZIP, seus playbacks, fotos ou backups. Confirme em “Commit changes”.
-3. Na [Vercel](https://vercel.com/new), importe o repositório. Selecione Other, diretório raiz ./ e deixe os comandos de build e instalação sem personalização. Clique em Deploy.
-4. Abra o endereço HTTPS definitivo no celular ou no PC. Autorize o microfone. Use sempre o mesmo domínio para preservar a biblioteca local. Um repositório privado não torna automaticamente privado o site publicado.
-5. Para atualizar, substitua os arquivos no mesmo repositório. Confira o resultado do deploy antes do evento.
+1. No Palco atual, use Biblioteca → Exportar backup para guardar uma cópia das faixas locais.
+2. Extraia o ZIP. Envie o conteúdo da pasta ao mesmo repositório GitHub, na raiz do projeto da Vercel. Mantenha api/busca.js dentro de api. Substitua as versões antigas. O palco-config.json já contém a configuração pública enviada. Se a configuração da produção mudou, mantenha a de produção.
+3. Confirme a alteração e aguarde a publicação da Vercel. Não é necessário alterar o SQL nem instalar dependências. Use o mesmo domínio HTTPS. Abra a página inicial do palco, sem o link de convidado ou do controle.
+4. Procure a versão 3.1 e toque em Instalar. O botão também mostra instruções quando o navegador não oferece a janela de instalação.
+   - Android • Chrome → menu → Adicionar à tela inicial ou Instalar aplicativo.
+   - iPhone ou iPad • Safari → Compartilhar → Adicionar à Tela de Início. Ative Abrir como App se disponível.
+   - PC • Chrome ou Edge → ícone de instalação na barra de endereço ou opção de instalação no menu.
 
-A interface não exige pacotes npm. A função api/busca.js consulta metadados do YouTube e textos do LRCLIB. O player usa arquivos locais autorizados. O servidor da rede local fica separado da publicação.
+Para validar, abra pelo ícone, confira a biblioteca e teste um playback. Se necessário, entre na nuvem ou importe o backup uma única vez. O armazenamento pode ser separado entre navegadores e entre o site e o aplicativo instalado. Após o primeiro acesso online e o carregamento do cache, a interface e os arquivos disponíveis no armazenamento local podem funcionar offline. Busca, nuvem e sala online precisam de conexão. Em uma atualização, feche as janelas antigas e abra novamente com internet.
 
-## Biblioteca
+## Testar o som
 
-As faixas são adicionadas à biblioteca automaticamente. Salve as alterações feitas no editor de letras e aplique os ajustes. As marcações e os botões de tom salvam automaticamente. Aguarde “Salvo neste navegador”. O X da fila não apaga a música da biblioteca. Para removê-la definitivamente, retire da fila e escolha Biblioteca → Excluir.
-
-Áudios, fotos, letras, guias analisadas e ajustes ficam no navegador. Para migrar do PC para o celular ou do HTML para a Vercel, abra Biblioteca → Exportar backup, transfira o arquivo .palco e use Biblioteca → Importar backup no destino. Importe somente backups próprios. Cada importação adiciona cópias. O backup não inclui o ranking. Os arquivos podem ser grandes. A limpeza dos dados do navegador pode apagar a biblioteca. Faça backup antes de mudanças.
-
-Se já usava o servidor anterior, execute a nova versão local com o mesmo endereço e perfil para recuperar a fila antiga e então exportar. Um HTML aberto diretamente pode ter armazenamento isolado por arquivo. Mantenha a versão anterior até conferir a migração.
-
-## QR Code pela internet (opcional)
-
-Preencha url e publicKey no arquivo palco-config.json com a URL do projeto e chave publicável do Supabase. Nunca use chaves secretas. Habilite Realtime com canais públicos para este protótipo. O sistema usa Broadcast para reações, votos e controle, sem sincronizar arquivos. Mantenha o QR de controle em privado. A sala muda ao recarregar a página.
-
-## Microfone e tom
-
-O processamento de afinação tenta usar um Web Worker, com alternativa no próprio navegador. Deixe a aba visível. Se o áudio for suspenso, toque na tela. Para perda física da entrada, reconecte e reative o microfone. O indicador retém a nota por até 140 ms para reduzir oscilações visuais. A avaliação usa a leitura original.
-
-Os botões − e + alteram meio tom por toque em playback local. Toque no valor para retornar ao original. O indicador mostra tons e o controle de Ajustes mostra semitons. Faixa de −3 a +3 tons. O processamento pode produzir artefatos.
+- Escolha uma música com áudio no aparelho. O visor entre − e + mostra o tom estimado e o deslocamento. C significa Dó maior e Am significa Lá menor. Se aparecer D♭ após subir meio tom de C, o ajuste está funcionando. Toque no centro para voltar ao original.
+- O analisador usa amostras do arquivo decodificado, até 80 MB, e estima uma tonalidade predominante. Não lê o som de links externos. Modulações, percussão, afinações alternativas e tons relativos podem confundir a estimativa. Um ponto de interrogação indica incerteza ou falta de informação. Para corrigir, use Ajustes → Tom original do arquivo. O ajuste manual é salvo com a faixa. A detecção não altera a reprodução.
+- Playback permite arrastar de 0 a 100% ou tocar em − e + para mudar 5 pontos percentuais. O nível é salvo neste navegador. O volume das reações continua sendo uma porcentagem do nível do playback. O botão de som silencia o conjunto.
+- A abertura pelo arquivo index.html no gerenciador de arquivos não instala o app. Abra pela URL HTTPS da Vercel.
