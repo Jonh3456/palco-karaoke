@@ -8,6 +8,6 @@ module.exports=async function(req,res){
  const r=await fetch(url,{signal:AbortSignal.timeout(8500),headers:{'User-Agent':'Palco-Karaoke/2.0 (personal desktop app)'}})
  if(!r.ok){res.statusCode=r.status;return res.end('{}')}
  const data=await r.json()
- res.end(JSON.stringify(id?{title:data.title}:data.slice(0,12).map(({trackName,artistName,duration,plainLyrics,syncedLyrics})=>({trackName,artistName,duration,plainLyrics,syncedLyrics}))))
+ res.end(JSON.stringify(id?{title:data.title,channel:data.author_name}:data.slice(0,12).map(({trackName,artistName,duration,plainLyrics,syncedLyrics})=>({trackName,artistName,duration,plainLyrics,syncedLyrics}))))
  }catch{res.statusCode=502;res.end('{}')}
 }
