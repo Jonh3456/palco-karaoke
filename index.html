@@ -3724,8 +3724,8 @@ select(tracks[0]);restore()
 /* ===== Palco Jogos: Quiz do Milhão e Forca ===== */
 /* =====================================================================
    PALCO • JOGOS  (módulo independente)
-   - Quiz do Milhão (perguntas originais no formato do programa)
-   - Forca (a plateia digita letras no celular), com dicas do apresentador
+   - Quiz do Milhão: 176 perguntas originais + suas próprias perguntas
+   - Forca: palavras do app + suas próprias palavras, com dicas
    - Painel do administrador (celular separado) para ver a resposta em privado
    Usa a mesma sala (?sala=…) em um canal próprio. Não altera o karaokê.
    ===================================================================== */
@@ -3741,7 +3741,7 @@ const ADMTOK=(QS.get('pjadmin')||'').toLowerCase().replace(/[^a-z0-9]/g,'').slic
 const MODE=QS.get('pjmode')||(ADMTOK.length>=12?'admin':ROOM?'phone':REMOTE?'none':'host')
 if(MODE==='none')return
 const FORCE_LOCAL=QS.get('pjlocal')==='1'
-const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}}
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}}}
 
 /* ---------- utilidades ---------- */
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
@@ -3753,9 +3753,10 @@ const brl=n=>n>=1e6?'R$ 1 milhão':'R$ '+Number(n||0).toLocaleString('pt-BR')
 const cleanName=s=>String(s||'').replace(/[\u0000-\u001f<>]/g,'').replace(/\s+/g,' ').trim().slice(0,20)
 const cleanText=(s,n)=>String(s||'').replace(/[\u0000-\u001f<>]/g,' ').replace(/\s+/g,' ').trim().slice(0,n)
 const norm=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase()
+const keyOfText=s=>norm(s).replace(/[^A-Z0-9]/g,'')
 const LET='ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('')
 
-/* ---------- banco de perguntas (originais; 16 níveis) ----------
+/* ---------- banco de perguntas (originais; 16 níveis, 5 + 6 por nível) ----------
    formato: [nível, pergunta, CORRETA, errada, errada, errada]  (as alternativas são embaralhadas) */
 const DEFAULT_BANK=[
 [1,'Qual é a capital do Brasil?','Brasília','Rio de Janeiro','São Paulo','Salvador'],
@@ -3839,7 +3840,6 @@ const DEFAULT_BANK=[
 [16,'Em que ano foi fundada a cidade de São Paulo?','1554','1500','1532','1565'],
 [16,'Qual constante matemática é aproximadamente igual a 2,718?','Número de Euler (e)','Pi','Razão áurea','Raiz de 2']
 ]
-/* ---------- 6 perguntas extras por nível (somam 11 por nível; dificuldade crescente) ---------- */
 const EXTRA_BANK=[
 [1,'Qual animal faz "miau"?','Gato','Cachorro','Vaca','Pato'],
 [1,'Qual é a cor do céu em um dia sem nuvens?','Azul','Verde','Vermelho','Preto'],
@@ -3938,7 +3938,7 @@ const EXTRA_BANK=[
 [16,'Como se chama o maior vulcão do Sistema Solar, localizado em Marte?','Monte Olimpo','Mauna Loa','Monte Everest','Krakatoa'],
 [16,'Qual cidade foi a capital do Império Otomano até 1923?','Istambul','Ancara','Bagdá','Damasco']
 ]
-
+const BASE_BANK=DEFAULT_BANK.concat(EXTRA_BANK)
 /* [categoria, palavra, frase-pista] */
 const FORCA=[
 ['Fruta','ABACAXI','Tem uma coroa de folhas e a casca cheia de "olhos".'],
@@ -3972,42 +3972,304 @@ const FORCA=[
 ['Karaokê','PLAYBACK','O acompanhamento instrumental, sem a voz principal.'],
 ['Karaokê','SERTANEJO','Estilo musical brasileiro de duplas, muito pedido em karaokês.']
 ]
+
+/* ---------- cadastro do apresentador: perguntas e palavras próprias ----------
+   Perguntas:  nível;pergunta;CORRETA;errada;errada;errada
+   Palavras:   categoria;PALAVRA;pista (a pista é opcional)                      */
+const CQ='pj-cq',CW='pj-cw'
+function rowOk(r){return Array.isArray(r)&&r.length===6&&Number.isInteger(r[0])&&r[0]>=1&&r[0]<=16&&r.slice(1).every(x=>typeof x==='string'&&x.trim())}
+;(function migrate(){ // versões antigas guardavam a lista inteira em 'pj-bank'
+  const old=LS.get('pj-bank',null)
+  if(Array.isArray(old)&&old.length&&LS.get(CQ,null)==null){
+    const known=new Set(BASE_BANK.map(r=>keyOfText(r[1])))
+    LS.set(CQ,old.filter(rowOk).filter(r=>!known.has(keyOfText(r[1]))))
+  }
+  if(old!=null){try{localStorage.removeItem('pj-bank')}catch{}}
+})()
+const getCustomQ=()=>{const c=LS.get(CQ,[]);return Array.isArray(c)?c.filter(rowOk):[]}
+const getCustomW=()=>{const c=LS.get(CW,[]);return Array.isArray(c)?c.filter(r=>Array.isArray(r)&&r.length===3&&typeof r[1]==='string'&&r[1]):[]}
+function cleanRow(lv,q,c,a,b,d){
+  lv=Number(lv);q=cleanText(q,300);const alts=[c,a,b,d].map(x=>cleanText(x,90))
+  if(!Number.isInteger(lv)||lv<1||lv>16)return {err:'O nível deve ser de 1 a 16.'}
+  if(!q)return {err:'Digite a pergunta.'}
+  if(alts.some(x=>!x))return {err:'Preencha a resposta certa e as 3 alternativas erradas.'}
+  if(new Set(alts.map(x=>x.toLowerCase())).size<4)return {err:'As 4 alternativas precisam ser diferentes.'}
+  return {row:[lv,q,...alts]}
+}
+
+/* ---------- leitura de arquivos Word (.docx), sem bibliotecas externas ----------
+   Um .docx é um zip; lemos word/document.xml (parágrafos e tabelas) direto no navegador. */
+const u16=(d,o)=>d[o]|d[o+1]<<8
+const u32=(d,o)=>(d[o]|d[o+1]<<8|d[o+2]<<16|d[o+3]<<24)>>>0
+async function unzipEntry(buf,name){
+  const d=new Uint8Array(buf)
+  if(d.length<30||d[0]!==0x50||d[1]!==0x4b)throw new Error('notzip')
+  let e=-1
+  for(let i=d.length-22;i>=Math.max(0,d.length-22-65557);i--){if(u32(d,i)===0x06054b50){e=i;break}}
+  if(e<0)throw new Error('notzip')
+  const n=u16(d,e+10);let p=u32(d,e+16)
+  for(let k=0;k<n;k++){
+    if(u32(d,p)!==0x02014b50)break
+    const method=u16(d,p+10),csize=u32(d,p+20),usize=u32(d,p+24),nl=u16(d,p+28),el=u16(d,p+30),cl=u16(d,p+32),lo=u32(d,p+42)
+    const nm=new TextDecoder().decode(d.subarray(p+46,p+46+nl))
+    if(nm===name){
+      if(usize>80e6)throw new Error('big')
+      const s=lo+30+u16(d,lo+26)+u16(d,lo+28),raw=d.subarray(s,s+csize)
+      if(method===0)return raw
+      if(method!==8)throw new Error('method')
+      if(typeof DecompressionStream==='undefined')throw new Error('nods')
+      const ds=new Blob([raw]).stream().pipeThrough(new DecompressionStream('deflate-raw'))
+      return new Uint8Array(await new Response(ds).arrayBuffer())
+    }
+    p+=46+nl+el+cl
+  }
+  throw new Error('noentry')
+}
+const WNS='http://schemas.openxmlformats.org/wordprocessingml/2006/main'
+function paraInfo(p){
+  const out=['']
+  ;(function walk(n){
+    for(const c of n.childNodes){
+      if(c.nodeType!==1)continue
+      const t=c.localName
+      if(t==='t')out[out.length-1]+=c.textContent
+      else if(t==='tab')out[out.length-1]+=' '
+      else if(t==='noBreakHyphen')out[out.length-1]+='-'
+      else if(t==='br'||t==='cr'){if(c.getAttributeNS(WNS,'type')!=='page')out.push('')}
+      else if(t==='pPr'||t==='Fallback'||t==='del'||t==='instrText')continue
+      else walk(c)
+    }
+  })(p)
+  const lines=out.map(s=>s.replace(/[\u00a0\u2007\u202f]/g,' ').replace(/\s+/g,' ').trim()).filter(Boolean)
+  let list=false,ilvl=0
+  const pPr=[...p.childNodes].find(c=>c.localName==='pPr')
+  if(pPr){
+    const num=[...pPr.childNodes].find(c=>c.localName==='numPr')
+    if(num){const id=[...num.childNodes].find(c=>c.localName==='numId');const il=[...num.childNodes].find(c=>c.localName==='ilvl')
+      if(!id||id.getAttributeNS(WNS,'val')!=='0'){list=true;ilvl=il?+il.getAttributeNS(WNS,'val')||0:0}}
+    const st=[...pPr.childNodes].find(c=>c.localName==='pStyle')
+    if(st&&/list|lista/i.test(st.getAttributeNS(WNS,'val')||''))list=true
+  }
+  return {t:'p',lines,list,ilvl}
+}
+async function readDocx(buf){
+  let xml
+  try{xml=new TextDecoder('utf-8').decode(await unzipEntry(buf,'word/document.xml'))}
+  catch(e){
+    const m={notzip:'Esse arquivo não parece ser um .docx. No Word, use Arquivo > Salvar como > Documento do Word (.docx).',
+      noentry:'Não encontrei o texto do documento dentro do arquivo. Salve de novo como .docx.',
+      nods:'Este navegador não consegue abrir .docx. Salve o Word como "Texto simples (.txt)" e use a lista de texto.',
+      big:'O documento é grande demais (limite de 80 MB de texto).',method:'Esse .docx usa uma compressão que não consigo abrir. Salve de novo pelo Word.'}
+    throw new Error(m[e.message]||'Não foi possível abrir o arquivo.')
+  }
+  const doc=new DOMParser().parseFromString(xml,'application/xml')
+  if(doc.getElementsByTagName('parsererror').length)throw new Error('O texto do documento está corrompido.')
+  const body=doc.getElementsByTagNameNS(WNS,'body')[0]
+  if(!body)throw new Error('O documento está vazio.')
+  const items=[]
+  ;(function add(parent){
+    for(const c of parent.children){
+      const t=c.localName
+      if(t==='p')items.push(paraInfo(c))
+      else if(t==='tbl'){
+        for(const tr of c.children){
+          if(tr.localName!=='tr')continue
+          const cells=[...tr.children].filter(x=>x.localName==='tc').map(tc=>{const ps=[...tc.getElementsByTagNameNS(WNS,'p')];return ps.map(p=>paraInfo(p).lines.join(' ')).filter(Boolean).join(' ').trim()})
+          if(cells.some(Boolean))items.push({t:'tr',cells})
+        }
+      }
+      else if(t==='sdt'){const sc=[...c.children].find(x=>x.localName==='sdtContent');if(sc)add(sc)}
+    }
+  })(body)
+  return items
+}
+/* Interpreta o conteúdo do Word como perguntas. Aceita 3 jeitos (podem ser misturados):
+   1) blocos:  Nível: 5 / Pergunta: ... / A) ... B) ... C) ... D) ... / Resposta: B
+   2) linhas:  nível;pergunta;CORRETA;errada;errada;errada
+   3) tabela:  Nível | Pergunta | Certa | Errada | Errada | Errada   (ou sem a coluna Nível, após uma linha "Nível: N") */
+function docQuestions(items){
+  const rows=[],problems=[]
+  const LV=/^n[ií]vel\s*[:\-–]?\s*(\d{1,2})\s*(?:[-–—:(\[].*)?$/i
+  const ANS=/^(?:resposta(?:\s+correta)?|gabarito|alternativa\s+correta|correta|certa|resp\.?)\s*[:\-–=]\s*(.+)$/i
+  const QST=/^(?:pergunta|quest[aã]o)\s*\d*\s*[:.)\-–]\s*(.*)$/i
+  const OPT=/^\(?([A-Da-d])\s*[).:\-–]\s*(.+)$/
+  const NUMQ=/^\d{1,3}\s*[.)\-–]\s+(.+)$/
+  const stripNum=s=>s.replace(/^\d{1,3}\s*[.)\-–]\s+/,'')
+  const mark=s=>{let ok=false;s=s.replace(/^\*+\s*/,()=>{ok=true;return ''}).replace(/\s*\*+$/,()=>{ok=true;return ''}).replace(/\s*[\(\[](?:correta|certa|resposta correta)[\)\]]\s*$/i,()=>{ok=true;return ''}).replace(/\s*[✓✔]\s*$/,()=>{ok=true;return ''});return {s:s.trim(),ok}}
+  const prob=(w,why)=>problems.push({w:String(w).slice(0,70),why})
+  let lvl=null,blk=null,count=0,badLv=null
+  const newBlk=q=>({lv:lvl,bad:lvl==null?badLv:null,q:q||'',opts:[],ans:null,star:-1,answered:false,k:++count})
+  function addOpt(b,text){const k=mark(text);if(k.ok&&b.star<0)b.star=b.opts.length;b.opts.push(k.s)}
+  function finish(b){
+    const w=b.q||('Pergunta nº '+b.k)
+    if(!b.q&&!b.opts.length)return
+    if(b.lv==null)return prob(w,b.bad?'o nível informado ("'+b.bad.slice(0,20)+'") não está entre 1 e 16':'sem nível (coloque uma linha "Nível: N" antes das perguntas)')
+    if(b.opts.length!==4)return prob(w,'tem '+b.opts.length+' alternativa(s); são necessárias 4')
+    let c=b.star
+    if(c<0&&b.ans!=null){
+      const m=b.ans.match(/^\(?([A-Da-d])\s*(?:[).:\-–]|$)/)
+      if(m)c=m[1].toUpperCase().charCodeAt(0)-65
+      else{const k=keyOfText(b.ans);c=b.opts.findIndex(o=>keyOfText(o)===k);if(c<0)c=b.opts.findIndex(o=>k&&keyOfText(o).startsWith(k))}
+      if(c<0)return prob(w,'a resposta "'+b.ans.slice(0,30)+'" não bate com nenhuma alternativa')
+    }
+    if(c<0)return prob(w,'sem resposta indicada (use "Resposta: B" ou marque a certa com *)')
+    const others=b.opts.filter((_,i)=>i!==c),r=cleanRow(b.lv,b.q,b.opts[c],others[0],others[1],others[2])
+    if(r.err)return prob(w,r.err.toLowerCase().replace(/\.$/,''))
+    rows.push(r.row)
+  }
+  const close=()=>{if(blk){finish(blk);blk=null}}
+  const canon=s=>{const p=s.split(s.includes(';')?';':'|').map(x=>x.trim()),r=cleanRow(p[0],p[1],p[2],p[3],p[4],p[5]);if(r.row)rows.push(r.row);else prob(p[1]||s,r.err.toLowerCase().replace(/\.$/,''))}
+  for(const it of items){
+    if(it.t==='tr'){
+      close();const c=it.cells
+      if(/n[ií]vel|pergunta/i.test(c[0]||''))continue
+      if(c.length>=6&&/^\d{1,2}$/.test(c[0])){const r=cleanRow(c[0],c[1],c[2],c[3],c[4],c[5]);if(r.row)rows.push(r.row);else prob(c[1],r.err.toLowerCase().replace(/\.$/,''))}
+      else if(c.length>=5&&lvl!=null){const r=cleanRow(lvl,c[0],c[1],c[2],c[3],c[4]);if(r.row)rows.push(r.row);else prob(c[0],r.err.toLowerCase().replace(/\.$/,''))}
+      else prob(c.filter(Boolean).join(' | '),'linha de tabela fora do formato (6 colunas: nível, pergunta, certa e 3 erradas)')
+      continue
+    }
+    for(const s of it.lines){
+      if(s.startsWith('#'))continue
+      let m
+      if((m=s.match(LV))){close();lvl=+m[1];badLv=null;if(lvl<1||lvl>16){badLv=s;lvl=null}continue}
+      if(/^\d{1,2}\s*[;|]/.test(s)&&s.split(/[;|]/).length>=6){close();canon(s);continue}
+      if(blk&&(m=s.match(ANS))){blk.ans=m[1].trim();blk.answered=true;continue}
+      if((m=s.match(QST))){close();blk=newBlk(m[1].trim());continue}
+      if(blk){
+        const k=mark(s),o=k.s.match(OPT)
+        if(o&&blk.q&&blk.opts.length<4&&o[1].toUpperCase().charCodeAt(0)-65===blk.opts.length){addOpt(blk,(k.ok?'*':'')+o[2]);continue}
+        if(blk.answered)close()
+        else if(!blk.opts.length&&(!blk.q||!(it.list||/[?:.!…]\s*$/.test(blk.q)))){blk.q+=(blk.q?' ':'')+stripNum(s);continue}
+        else if(blk.opts.length<4&&(it.list||!NUMQ.test(s))){addOpt(blk,s);continue}
+        else close()
+      }
+      blk=newBlk(stripNum(s))
+    }
+  }
+  close()
+  return {rows,problems}
+}
+/* palavras da Forca a partir do Word: cada parágrafo vira uma linha; cada linha de tabela vira "a;b;c" */
+function docWordsText(items){
+  const out=[]
+  for(const it of items){
+    if(it.t==='tr'){const c=it.cells.filter(Boolean);if(c.length)out.push(c.join(';'))}
+    else it.lines.forEach(s=>out.push(s))
+  }
+  return out.join('\n')
+}
+/* gera um .docx simples (zip sem compressão) para o modelo */
+const CRCT=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})()
+const crc32=d=>{let c=0xFFFFFFFF;for(let i=0;i<d.length;i++)c=CRCT[(c^d[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0}
+function zipStore(files){
+  const enc=new TextEncoder(),parts=[],central=[];let off=0
+  for(const [name,text] of files){
+    const nb=enc.encode(name),data=enc.encode(text),crc=crc32(data)
+    const lh=new Uint8Array(30+nb.length),dv=new DataView(lh.buffer)
+    dv.setUint32(0,0x04034b50,true);dv.setUint16(4,20,true);dv.setUint16(6,0x0800,true);dv.setUint16(12,0x21,true)
+    dv.setUint32(14,crc,true);dv.setUint32(18,data.length,true);dv.setUint32(22,data.length,true);dv.setUint16(26,nb.length,true);lh.set(nb,30)
+    const ch=new Uint8Array(46+nb.length),cv=new DataView(ch.buffer)
+    cv.setUint32(0,0x02014b50,true);cv.setUint16(4,20,true);cv.setUint16(6,20,true);cv.setUint16(8,0x0800,true);cv.setUint16(14,0x21,true)
+    cv.setUint32(16,crc,true);cv.setUint32(20,data.length,true);cv.setUint32(24,data.length,true);cv.setUint16(28,nb.length,true);cv.setUint32(42,off,true);ch.set(nb,46)
+    parts.push(lh,data);central.push(ch);off+=lh.length+data.length
+  }
+  const csize=central.reduce((a,c)=>a+c.length,0),end=new Uint8Array(22),ev=new DataView(end.buffer)
+  ev.setUint32(0,0x06054b50,true);ev.setUint16(8,files.length,true);ev.setUint16(10,files.length,true);ev.setUint32(12,csize,true);ev.setUint32(16,off,true)
+  return new Blob([...parts,...central,end],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'})
+}
+function buildDocx(paras){ // paras: [[texto,'b'|'i'|'']]
+  const x=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+  const body=paras.map(([t,st])=>`<w:p><w:r>${st==='b'?'<w:rPr><w:b/></w:rPr>':st==='i'?'<w:rPr><w:i/><w:color w:val="777777"/></w:rPr>':''}<w:t xml:space="preserve">${x(t)}</w:t></w:r></w:p>`).join('')
+  return zipStore([
+    ['[Content_Types].xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>'],
+    ['_rels/.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>'],
+    ['word/document.xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="'+WNS+'"><w:body>'+body+'<w:sectPr><w:pgSz w:w="11906" w:h="16838"/></w:sectPr></w:body></w:document>']
+  ])
+}
+
 function parseBank(text){
   const ok=[],bad=[]
   String(text||'').split(/\r?\n/).forEach((line,i)=>{
-    line=line.trim(); if(!line||line.startsWith('#'))return
+    line=line.trim();if(!line||line.startsWith('#'))return
     const sep=line.includes(';')?';':line.includes('|')?'|':'\t'
     const p=line.split(sep).map(x=>x.trim())
-    const lv=+p[0]
-    if(p.length<6||!Number.isInteger(lv)||lv<1||lv>16||p.slice(1,6).some(x=>!x)||new Set(p.slice(2,6)).size<4){bad.push(i+1);return}
-    ok.push([lv,p[1].slice(0,300),p[2].slice(0,90),p[3].slice(0,90),p[4].slice(0,90),p[5].slice(0,90)])
+    if(i===0&&!/^\d/.test(p[0])&&/n[ií]vel/i.test(p[0]))return   // cabeçalho
+    const r=p.length>=6?cleanRow(p[0],p[1],p[2],p[3],p[4],p[5]):{err:1}
+    if(r.row)ok.push(r.row);else bad.push(i+1)
   })
   return {ok,bad}
 }
+function splitNewQ(rows){
+  const have=new Set(BASE_BANK.concat(getCustomQ()).map(r=>keyOfText(r[1])))
+  const fresh=[];let dup=0
+  for(const r of rows){const k=keyOfText(r[1]);if(have.has(k)){dup++;continue}have.add(k);fresh.push(r)}
+  return {fresh,dup}
+}
+const MAXQ=3000
+function addQuestions(rows){
+  const {fresh,dup}=splitNewQ(rows),cur=getCustomQ()
+  const room=Math.max(0,MAXQ-cur.length),take=fresh.slice(0,room)
+  if(take.length&&!LS.set(CQ,cur.concat(take)))return {added:0,dup,cut:0,failed:true}
+  return {added:take.length,dup,cut:fresh.length-take.length}
+}
 function getBank(){
-  const c=LS.get('pj-bank',null)
-  if(Array.isArray(c)&&c.length){
-    const good=c.filter(r=>Array.isArray(r)&&r.length===6&&Number.isInteger(r[0])&&r[0]>=1&&r[0]<=16)
-    const levels=new Set(good.map(r=>r[0]))
-    if(levels.size===16)return {rows:good,custom:true}
+  const mode=LS.get('pj-qmode','mix'),mine=getCustomQ()
+  let rows=BASE_BANK.concat(mine)
+  if(mode==='only'&&mine.length){
+    rows=[];for(let lv=1;lv<=16;lv++){const m=mine.filter(r=>r[0]===lv);rows.push(...(m.length?m:BASE_BANK.filter(r=>r[0]===lv)))}
   }
-  return {rows:DEFAULT_BANK.concat(EXTRA_BANK),custom:false}
+  return {rows,mode,mine,custom:mine.length>0}
 }
 function bankStats(){
   const b=getBank(),used=new Set(LS.get('pj-used',[]))
-  const per=Array.from({length:16},(_,i)=>{const rows=b.rows.filter(r=>r[0]===i+1);return {n:rows.length,u:rows.filter(r=>used.has(r[1])).length}})
+  const per=Array.from({length:16},(_,i)=>{const rows=b.rows.filter(r=>r[0]===i+1);return {n:rows.length,mine:b.mine.filter(r=>r[0]===i+1).length,u:rows.filter(r=>used.has(r[1])).length}})
   return {b,per}
 }
 function pickQuestion(level,avoid){
-  const rows=getBank().rows.filter(r=>r[0]===level)
+  const b=getBank(),rows=b.rows.filter(r=>r[0]===level),mineSet=new Set(b.mine.map(r=>r[1]))
   let used=new Set(LS.get('pj-used',[]))
   let pool=rows.filter(r=>!used.has(r[1])&&r[1]!==avoid)
   if(!pool.length){rows.forEach(r=>used.delete(r[1]));pool=rows.filter(r=>r[1]!==avoid)}
   if(!pool.length)pool=rows
+  if(b.mode==='first'){const m=pool.filter(r=>mineSet.has(r[1]));if(m.length)pool=m}
   const r=pool[Math.floor(Math.random()*pool.length)]
-  used.add(r[1]);LS.set('pj-used',[...used].slice(-400))
+  used.add(r[1]);LS.set('pj-used',[...used].slice(-4000))
   const opts=shuffle(r.slice(2,6))
   return {t:r[1],o:opts,c:opts.indexOf(r[2])}
+}
+/* palavras da Forca */
+function cleanWord(cat,word,clue){
+  const w=cleanText(word,28).toUpperCase(),n=norm(w)
+  if(!w)return {err:'Digite a palavra.'}
+  if(!/^[A-Z]+(?:[ -][A-Z]+)*$/.test(n))return {err:'Use só letras (pode ter espaço ou hífen entre palavras). Sem números ou símbolos.'}
+  const len=n.replace(/[^A-Z]/g,'').length
+  if(len<3||len>24)return {err:'A palavra precisa ter de 3 a 24 letras.'}
+  const k=cleanText(clue,120)
+  if(k&&keyOfText(k).includes(keyOfText(w)))return {err:'A pista não pode conter a própria palavra.'}
+  return {row:[cleanText(cat,24)||'Livre',w,k]}
+}
+function parseWords(text){
+  const ok=[],bad=[]
+  String(text||'').split(/\r?\n/).forEach((line,i)=>{
+    line=line.trim();if(!line||line.startsWith('#'))return
+    const sep=line.includes(';')?';':line.includes('|')?'|':line.includes('\t')?'\t':null
+    const p=sep?line.split(sep).map(x=>x.trim()):[line]
+    const r=p.length===1?cleanWord('',p[0],''):p.length===2?cleanWord(p[0],p[1],''):cleanWord(p[0],p[1],p.slice(2).join(' '))
+    if(r.row)ok.push(r.row);else bad.push(i+1)
+  })
+  return {ok,bad}
+}
+function addWords(rows){
+  const have=new Set(FORCA.concat(getCustomW()).map(r=>keyOfText(r[1])))
+  const cur=getCustomW(),fresh=[];let dup=0
+  for(const r of rows){const k=keyOfText(r[1]);if(have.has(k)){dup++;continue}have.add(k);fresh.push(r)}
+  LS.set(CW,cur.concat(fresh).slice(0,500))
+  return {added:fresh.length,dup}
+}
+function wordPool(){
+  const mode=LS.get('pj-wmode','mix'),mine=getCustomW()
+  const rows=mode==='only'&&mine.length?mine:FORCA.concat(mine)
+  return {rows,mode,mine}
 }
 
 /* ---------- sons (sintetizados; aproximam o clima de um programa de perguntas) ---------- */
@@ -4118,7 +4380,6 @@ async function openTransport(key,onMsg){
   bc.onmessage=e=>{try{onMsg(e.data)}catch(err){console.warn('[jogos]',err)}}
   return {kind:'local',send:p=>{try{bc.postMessage(p)}catch{}},close:()=>bc.close()}
 }
-
 /* ---------- estilo (dentro de Shadow DOM: não interfere no app) ---------- */
 const CSS=`
 :host{all:initial}
@@ -4217,6 +4478,36 @@ const CSS=`
 .peekbox b{font-size:26px;letter-spacing:.14em;color:var(--ok)}
 .hintrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .hintrow input{flex:1;min-width:180px}
+.bk{width:min(860px,100%)}
+.bk details{background:#0d0d0d;border-radius:6px;padding:10px 12px}
+.bk summary{cursor:pointer;font-weight:800;font-size:16px;padding:4px 0}
+.bk summary:focus-visible{outline:2px solid #fff}
+.bk .bktabs{display:flex;gap:14px;border-bottom:1px solid #333}
+.bk .form{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.bk .form label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mu)}
+.bk .form label:nth-child(1),.bk .form label:nth-child(2){grid-column:1/-1}
+.bk .form .gold{grid-column:1/-1;padding:12px}
+.bk .okf input{border-color:var(--ok)}
+.box.bk textarea{width:100%;min-height:0;font-family:inherit;font-size:15px}
+.bk .form.w label{grid-column:1/-1}
+.bk pre.ex{background:#000;border-radius:6px;padding:10px 12px;font:13px/1.5 ui-monospace,Consolas,monospace;color:#d8d8d8;white-space:pre-wrap;margin:6px 0}
+.bk .docsum{padding:10px 12px;border-radius:6px;background:#12391f;border-left:4px solid var(--ok);margin:8px 0;line-height:1.5;font-size:14px}
+.bk .docprob{background:#1b0b0d;margin:6px 0}
+.bk .docprob ul{list-style:none;display:flex;flex-direction:column;gap:5px;max-height:30vh;overflow:auto;margin:6px 0}
+.bk .docprob li{padding:6px 8px;background:#0d0d0d;border-radius:4px}
+.bk .docprob li b{display:block;font-size:13px;color:#fff;overflow-wrap:anywhere}
+.bk .docprob li small{display:block;color:#ff8a90;font-size:12px}
+.bk input[type=file]{max-width:100%}
+.bk code,.bk p,.bk summary{overflow-wrap:anywhere}
+.bk pre.ex{overflow-x:auto}
+.bk .mylist{list-style:none;display:flex;flex-direction:column;gap:6px;max-height:34vh;overflow:auto;margin:8px 0}
+.bk .mylist li{display:flex;gap:10px;align-items:center;padding:8px 10px;background:#181818;border-radius:6px}
+.bk .mylist li>div{flex:1;min-width:0}
+.bk .mylist b{display:block;font-size:14px;color:#fff;overflow-wrap:anywhere}
+.bk .mylist small{display:block;color:var(--mu);font-size:12px;margin-top:2px;overflow-wrap:anywhere}
+.bk .mylist .lv{min-width:28px;height:28px;border-radius:4px;background:var(--red);display:grid;place-items:center;font-weight:900;font-size:12px}
+.bk .mylist button{padding:6px 10px;font-size:12px}
+@media(max-width:700px){.bk .form{grid-template-columns:1fr}}
 .modal{position:fixed;inset:0;background:#000c;backdrop-filter:blur(4px);display:none;place-items:center;z-index:20;padding:16px}
 .modal.on{display:grid}
 .box{background:var(--card);border:1px solid #333;border-radius:8px;padding:18px;width:min(720px,100%);max-height:92vh;overflow:auto;display:flex;flex-direction:column;gap:10px}
@@ -4419,7 +4710,7 @@ function startHost(){
   const hiddenLetters=()=>[...new Set(F.nw.split('').filter(c=>/[A-Z]/.test(c)&&!F.used.includes(c)))]
   function fStart(){
     Snd.unlock()
-    let pool=FORCA.filter(w=>!F.seen.has(w[1]));if(!pool.length){F.seen.clear();pool=FORCA}
+    const all=wordPool().rows;let pool=all.filter(w=>!F.seen.has(w[1]));if(!pool.length){F.seen.clear();pool=all}
     const w=pool[Math.floor(Math.random()*pool.length)];F.seen.add(w[1])
     Object.assign(F,{ph:'play',round:F.round+1,word:w[1],nw:norm(w[1]),hint:w[0],clue:w[2]||'',hints:[],hintN:0,peek:false,used:[],wrong:[],errs:0,won:false});F.locked.clear()
     Snd.play('question');bcast();render()
@@ -4545,7 +4836,12 @@ function startHost(){
       if(t.id==='selDur'){M.dur=+t.value||45;LS.set('pj-dur',M.dur)}
       if(t.id==='selRule'){M.rule=t.value;LS.set('pj-rule',M.rule)}
       if(t.id==='peek'){M.peek=t.checked;render()}
-      if(t.id==='bankFile'&&t.files[0]){const r=new FileReader();r.onload=()=>{sh.getElementById('bankText').value=String(r.result).slice(0,400000)};r.readAsText(t.files[0])}
+      if((t.id==='qDoc'||t.id==='wDoc')&&t.files[0]){docLoad(t.files[0],t.id==='qDoc'?'q':'w');return}
+      if(t.id==='qMode'){LS.set('pj-qmode',t.value);bkSay('Salvo: '+t.options[t.selectedIndex].text,true)}
+      if(t.id==='wMode'){LS.set('pj-wmode',t.value);bkSay('Salvo: '+t.options[t.selectedIndex].text,true)}
+      if((t.id==='qFile'||t.id==='wFile')&&t.files[0]){const dest=t.id==='qFile'?'qList':'wList',f=t.files[0]
+        if(f.size>1500000){bkSay('Arquivo muito grande (máx. 1,5 MB).',false);return}
+        const r=new FileReader();r.onload=()=>{sh.getElementById(dest).value=String(r.result).slice(0,600000);bkSay('Arquivo carregado. Toque em "Adicionar lista".',true)};r.onerror=()=>bkSay('Não foi possível ler o arquivo.',false);r.readAsText(f,'utf-8')}
     })
     document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal?.classList.contains('on'))modal.classList.remove('on')})
     document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&openFlag&&hostEl)hostEl.style.display='block'})
@@ -4566,7 +4862,7 @@ function startHost(){
       <div class="row2"><button data-a="bank-x">Fechar</button></div></div>`
     modal.classList.add('on')
   }
-  function act(a){
+  function act(a,el){
     Snd.unlock()
     switch(a){
       case 'back':return close()
@@ -4577,11 +4873,26 @@ function startHost(){
       case 'fs':return document.fullscreenElement?document.exitFullscreen():hostEl.requestFullscreen?.()
       case 'adm':return openAdmin()
       case 'adm-copy':{const i=sh.getElementById('admLink');try{navigator.clipboard.writeText(i.value);toast('Link copiado')}catch{i.select();toast('Selecione e copie o link')}return}
-      case 'bank':return openBank()
+      case 'bank':return openBank(game==='f'?'w':'q')
       case 'bank-x':return modal.classList.remove('on')
-      case 'bank-ok':return applyBank()
-      case 'bank-draw':LS.set('pj-used',[]);openBank();return toast('Sorteio reiniciado: todas as perguntas voltaram a ficar disponíveis.')
-      case 'bank-reset':LS.set('pj-bank',null);LS.set('pj-used',[]);modal.classList.remove('on');return toast('Perguntas originais restauradas.')
+      case 'bk-tab-q':return openBank('q')
+      case 'bk-tab-w':return openBank('w')
+      case 'bk-q-add':return bkAddOne()
+      case 'bk-q-list':return bkAddList()
+      case 'bk-q-del':return bkDel(CQ,+el.dataset.i,'q')
+      case 'bk-q-clear':if(confirm('Apagar todas as suas perguntas?')){LS.set(CQ,[]);openBank('q');toast('Suas perguntas foram apagadas.')}return
+      case 'bk-q-draw':LS.set('pj-used',[]);openBank('q');return toast('Sorteio reiniciado: todas as perguntas voltaram a ficar disponíveis.')
+      case 'bk-q-export':return bkExport(getCustomQ().map(r=>r.join(';')).join('\n'),'minhas-perguntas.txt')
+      case 'bk-q-sample':return bkSample('q')
+      case 'bk-q-docmodel':return bkDocModel('q')
+      case 'bk-q-docadd':return bkDocAdd()
+      case 'bk-w-docmodel':return bkDocModel('w')
+      case 'bk-w-add':return bkAddWord()
+      case 'bk-w-list':return bkAddWords()
+      case 'bk-w-del':return bkDel(CW,+el.dataset.i,'w')
+      case 'bk-w-clear':if(confirm('Apagar todas as suas palavras?')){LS.set(CW,[]);openBank('w');toast('Suas palavras foram apagadas.')}return
+      case 'bk-w-export':return bkExport(getCustomW().map(r=>r.join(';')).join('\n'),'minhas-palavras.txt')
+      case 'bk-w-sample':return bkSample('w')
       case 'm-start':return mStart()
       case 'm-lock':return mLock()
       case 'm-reveal':return mReveal()
@@ -4598,26 +4909,188 @@ function startHost(){
       case 'quit':if(confirm('Encerrar esta partida e voltar ao lobby?')){mReset();F.ph='idle';F.round=0;F.hints=[];F.hintN=0;roster().forEach(p=>p.fp=0);bcast();render()}return
     }
   }
-  function openBank(){
-    const {b,per}=bankStats()
-    modal.innerHTML=`<div class="box pj" style="background:#181818"><h3>Perguntas do Quiz</h3>
-      <p>${b.custom?'Usando <b>suas perguntas</b>':'Usando as <b>perguntas originais</b> do app'} (${b.rows.length} no total, ${Math.min(...per.map(x=>x.n))} ou mais por nível). A dificuldade sobe a cada nível: <b>1–5 fácil</b>, <b>6–10 média</b>, <b>11–15 difícil</b> e <b>16 é a pergunta do milhão</b>.</p>
-      <p><b>Sorteio:</b> a cada partida o app escolhe 1 pergunta por nível, sem repetir as que já saíram (nem as de partidas anteriores) até esgotar as do nível. Quem pula recebe outra pergunta do mesmo nível.</p>
-      <p>Já sorteadas / total por nível: ${per.map((x,i)=>`${i+1}: ${x.u}/${x.n}`).join(' · ')}</p>
-      <div class="row2"><button data-a="bank-draw">Reiniciar sorteio (liberar todas de novo)</button></div>
-      <p>Para usar as suas, cole ou carregue um arquivo .txt/.csv, uma pergunta por linha:<br><code>nível;pergunta;CORRETA;errada;errada;errada</code> (nível de 1 a 16; separador <code>;</code> ou <code>|</code>). Precisa de ao menos 1 pergunta em cada um dos 16 níveis; quanto mais por nível, mais variedade. As alternativas são embaralhadas.</p>
-      <textarea id="bankText" placeholder="1;Qual é a capital do Brasil?;Brasília;Rio de Janeiro;São Paulo;Salvador">${b.custom?esc(b.rows.map(r=>r.join(';')).join('\n')):''}</textarea>
-      <input type="file" id="bankFile" accept=".txt,.csv,text/plain,text/csv">
-      <p id="bankMsg" style="color:#ff8a90"></p>
-      <div class="row2"><button class="gold" data-a="bank-ok">Aplicar</button><button data-a="bank-reset">Voltar às originais</button><button data-a="bank-x">Fechar</button></div></div>`
-    modal.classList.add('on')
+  let bkTab='q',bkMsg='',bkMsgOk=true
+  function bkSay(t,ok=true){bkMsg=t;bkMsgOk=ok;const e=sh.getElementById('bkMsg');if(e){e.textContent=t;e.style.color=ok?'#46d369':'#ff8a90'}}
+  function bkExport(text,name){
+    if(!text)return toast('Não há nada para exportar.')
+    try{const a=document.createElement('a');a.href=URL.createObjectURL(text instanceof Blob?text:new Blob([text],{type:'text/plain;charset=utf-8'}));a.download=name;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}catch{toast('Não foi possível baixar o arquivo.')}
   }
-  function applyBank(){
-    const txt=sh.getElementById('bankText').value,{ok,bad}=parseBank(txt),msg=sh.getElementById('bankMsg')
-    const lv=new Set(ok.map(r=>r[0]));const miss=[];for(let i=1;i<=16;i++)if(!lv.has(i))miss.push(i)
-    if(!ok.length)return msg.textContent='Nenhuma linha válida encontrada.'
-    if(miss.length)return msg.textContent='Faltam perguntas nos níveis: '+miss.join(', ')+'.'+(bad.length?' Linhas inválidas: '+bad.slice(0,8).join(', ')+'.':'')
-    LS.set('pj-bank',ok);LS.set('pj-used',[]);modal.classList.remove('on');toast(ok.length+' perguntas carregadas'+(bad.length?' ('+bad.length+' linha(s) ignorada(s))':'')+'.')
+  function bkDocModel(k){
+    const P=[]
+    const note=t=>P.push([t,'i']),b=t=>P.push([t,'b']),n=t=>P.push([t,''])
+    if(k==='q'){
+      note('# MODELO DE PERGUNTAS DO QUIZ. Linhas que começam com # são ignoradas: pode apagar ou deixar.')
+      note('# Escreva "Nível: N" (1 a 16) e, abaixo, as perguntas daquele nível. Níveis: 1–5 fácil, 6–10 média, 11–15 difícil, 16 pergunta do milhão.')
+      note('# Cada pergunta tem a linha "Pergunta:", as alternativas A) B) C) D) e a linha "Resposta:" com a letra certa.')
+      note('# Também vale uma tabela de 6 colunas (Nível, Pergunta, Certa, Errada, Errada, Errada) ou linhas no formato nível;pergunta;certa;errada;errada;errada.')
+      b('Nível: 1')
+      n('Pergunta: Qual é a capital da França?');n('A) Londres');n('B) Paris');n('C) Roma');n('D) Madri');n('Resposta: B')
+      n('Pergunta: Quantos dias tem uma semana?');n('A) 5');n('B) 6');n('C) 7');n('D) 8');n('Resposta: C')
+      b('Nível: 8')
+      n('Pergunta: Quem escreveu "Grande Sertão: Veredas"?');n('A) Graciliano Ramos');n('B) João Guimarães Rosa');n('C) Clarice Lispector');n('D) Machado de Assis');n('Resposta: B')
+      b('Nível: 16')
+      n('Pergunta: Qual é o maior planeta do Sistema Solar?');n('A) Saturno');n('B) Netuno');n('C) Júpiter');n('D) Urano');n('Resposta: C')
+    }else{
+      note('# MODELO DE PALAVRAS DA FORCA. Linhas que começam com # são ignoradas.')
+      note('# Uma palavra por linha: PALAVRA, ou categoria;PALAVRA, ou categoria;PALAVRA;pista. Só letras (3 a 24), com espaço ou hífen entre palavras.')
+      n('Fruta;JABUTICABA;Nasce direto no tronco da árvore')
+      n('Animal;CAPIVARA;Maior roedor do mundo')
+      n('Coral;PARTITURA;Folha com as notas da música')
+      n('SERTANEJO')
+    }
+    bkExport(buildDocx(P),k==='q'?'modelo-perguntas.docx':'modelo-palavras.docx')
+  }
+  /* leitura do Word */
+  let pendQ=null
+  async function docLoad(f,kind){
+    const prev=sh.getElementById(kind==='q'?'docPrev':'wDocMsg')
+    const say=(h,ok=false)=>{if(prev)prev.innerHTML='<p style="font-weight:700;color:'+(ok?'#46d369':'#ff8a90')+'">'+h+'</p>'}
+    pendQ=null
+    if(/\.doc$/i.test(f.name))return say('Arquivos .doc (Word antigo) não são lidos. No Word: Arquivo &gt; Salvar como &gt; Documento do Word (.docx).')
+    if(f.size>25e6)return say('Arquivo muito grande (máx. 25 MB).')
+    say('Lendo o documento…',true)
+    let items
+    try{items=await readDocx(await f.arrayBuffer())}catch(e){return say(esc(e.message||'Não foi possível abrir o arquivo.'))}
+    if(kind==='w'){
+      const txt=docWordsText(items),area=sh.getElementById('wList');if(area)area.value=txt.slice(0,600000)
+      const {ok,bad}=parseWords(txt);return say(ok.length?ok.length+' palavra(s) lidas do Word'+(bad.length?' ('+bad.length+' linha(s) inválidas serão ignoradas)':'')+'. Confira e toque em "Adicionar lista".':'Não encontrei palavras válidas no documento.',ok.length>0)
+    }
+    const res=docQuestions(items)
+    if(!res.rows.length&&!res.problems.length)return say('Não encontrei perguntas no documento. Veja o modelo: botão "Baixar modelo Word".')
+    pendQ=res
+    const {fresh,dup}=splitNewQ(res.rows)
+    const per=Array(16).fill(0);fresh.forEach(r=>per[r[0]-1]++)
+    const cur=getCustomQ().length,room=Math.max(0,MAXQ-cur)
+    let h=`<div class="docsum"><b>${res.rows.length}</b> pergunta(s) válida(s) encontrada(s): <b>${fresh.length}</b> nova(s)${dup?`, <b>${dup}</b> já existe(m) no banco`:''}${res.problems.length?`, <b style="color:#ff8a90">${res.problems.length}</b> com problema`:''}.`
+    h+=`<br><span class="mu">Novas por nível: ${per.map((n,i)=>(i+1)+': '+n).join(' · ')}</span>`
+    if(fresh.length>room)h+=`<br><b style="color:#f5c26b">O limite é de ${MAXQ} perguntas suas: só as primeiras ${room} caberão.</b>`
+    h+='</div>'
+    if(res.problems.length){
+      h+=`<details class="docprob"><summary>Ver os ${res.problems.length} problema(s)</summary><ul>${res.problems.slice(0,60).map(x=>`<li><b>${esc(x.w)}</b><small>${esc(x.why)}</small></li>`).join('')}</ul>${res.problems.length>60?`<p class="mu">…e mais ${res.problems.length-60}.</p>`:''}<p class="mu">Corrija no Word e carregue de novo, ou adicione só as válidas.</p></details>`
+    }
+    h+=fresh.length?`<div class="row2" style="justify-content:flex-start"><button class="gold" data-a="bk-q-docadd">Adicionar ${Math.min(fresh.length,room)} pergunta(s)</button></div>`:'<p class="mu">Nenhuma pergunta nova para adicionar.</p>'
+    if(prev)prev.innerHTML=h
+  }
+  function bkDocAdd(){
+    if(!pendQ||!pendQ.rows.length)return bkSay('Carregue um arquivo Word primeiro.',false)
+    const s=addQuestions(pendQ.rows),prob=pendQ.problems.length;pendQ=null
+    openBank('q')
+    if(s.failed)return bkSay('Não coube no armazenamento do navegador. Apague perguntas antigas ou importe menos.',false)
+    bkSay(s.added+' pergunta(s) do Word adicionada(s)'+(s.dup?', '+s.dup+' repetida(s) ignorada(s)':'')+(s.cut?', '+s.cut+' não coube(ram) no limite de '+MAXQ:'')+(prob?', '+prob+' com problema (não adicionadas)':'')+'.',s.added>0)
+  }
+  function bkSample(k){
+    const t=k==='q'?`# nível;pergunta;CORRETA;errada;errada;errada\n1;Qual é a capital do Brasil?;Brasília;Rio de Janeiro;São Paulo;Salvador\n8;Quem escreveu "Grande Sertão: Veredas"?;João Guimarães Rosa;Graciliano Ramos;Clarice Lispector;Machado de Assis\n16;Qual é o maior planeta do Sistema Solar?;Júpiter;Saturno;Netuno;Urano`:
+      `# categoria;PALAVRA;pista (opcional)\nFruta;JABUTICABA;Nasce no tronco da árvore\nAnimal;CAPIVARA;Maior roedor do mundo\nSERTANEJO\nCoral;PARTITURA;Folha com as notas da música`
+    bkExport(t,k==='q'?'modelo-perguntas.txt':'modelo-palavras.txt')
+  }
+  function bkAddOne(){
+    const v=id=>sh.getElementById(id)?.value||''
+    const r=cleanRow(v('qLv'),v('qT'),v('qC'),v('qA'),v('qB'),v('qD'))
+    if(r.err)return bkSay(r.err,false)
+    const s=addQuestions([r.row])
+    if(s.failed)return bkSay('Não coube no armazenamento do navegador.',false)
+    if(s.cut)return bkSay('Limite de '+MAXQ+' perguntas suas atingido. Apague algumas.',false)
+    if(!s.added)return bkSay('Essa pergunta já existe no banco.',false)
+    const keep=v('qLv');openBank('q');sh.getElementById('qLv').value=keep;bkSay('Pergunta adicionada ao nível '+r.row[0]+' ('+diffOf(r.row[0])+'). Pode cadastrar a próxima.')
+  }
+  function bkAddList(){
+    const txt=sh.getElementById('qList').value
+    if(!txt.trim())return bkSay('Cole a lista ou carregue um arquivo.',false)
+    const {ok,bad}=parseBank(txt)
+    if(!ok.length)return bkSay('Nenhuma linha válida. Formato: nível;pergunta;CORRETA;errada;errada;errada'+(bad.length?' (linhas com problema: '+bad.slice(0,10).join(', ')+')':''),false)
+    const s=addQuestions(ok);openBank('q')
+    if(s.failed)return bkSay('Não coube no armazenamento do navegador.',false)
+    bkSay(s.added+' pergunta(s) adicionada(s)'+(s.dup?', '+s.dup+' repetida(s) ignorada(s)':'')+(s.cut?', '+s.cut+' não coube(ram) no limite de '+MAXQ:'')+(bad.length?', '+bad.length+' linha(s) inválida(s) (linhas '+bad.slice(0,10).join(', ')+')':'')+'.',s.added>0)
+  }
+  function bkAddWord(){
+    const v=id=>sh.getElementById(id)?.value||''
+    const r=cleanWord(v('wCat'),v('wW'),v('wClue'))
+    if(r.err)return bkSay(r.err,false)
+    const s=addWords([r.row]);if(!s.added)return bkSay('Essa palavra já existe.',false)
+    openBank('w');bkSay('Palavra "'+r.row[1]+'" adicionada. Pode cadastrar a próxima.')
+  }
+  function bkAddWords(){
+    const txt=sh.getElementById('wList').value
+    if(!txt.trim())return bkSay('Cole a lista ou carregue um arquivo.',false)
+    const {ok,bad}=parseWords(txt)
+    if(!ok.length)return bkSay('Nenhuma linha válida.'+(bad.length?' Linhas com problema: '+bad.slice(0,10).join(', ')+'.':''),false)
+    const s=addWords(ok);openBank('w')
+    bkSay(s.added+' palavra(s) adicionada(s)'+(s.dup?', '+s.dup+' repetida(s) ignorada(s)':'')+(bad.length?', '+bad.length+' linha(s) inválida(s) (linhas '+bad.slice(0,10).join(', ')+')':'')+'.',s.added>0)
+  }
+  function bkDel(key,i,tab){
+    const cur=key===CQ?getCustomQ():getCustomW();if(!Number.isInteger(i)||i<0||i>=cur.length)return
+    cur.splice(i,1);LS.set(key,cur);openBank(tab)
+  }
+  function openBank(tab){
+    if(tab)bkTab=tab
+    const keepMsg=bkMsg
+    modal.innerHTML=`<div class="box pj bk" style="background:#181818"><div class="hd"><h3>Meu conteúdo</h3><span style="flex:1"></span><button data-a="bank-x">Fechar</button></div>
+      <div class="bktabs"><button class="tab ${bkTab==='q'?'on':''}" data-a="bk-tab-q">Perguntas do Quiz</button><button class="tab ${bkTab==='w'?'on':''}" data-a="bk-tab-w">Palavras da Forca</button></div>
+      ${bkTab==='q'?bkQ():bkW()}<p id="bkMsg" role="status" style="font-weight:700;min-height:1.2em;color:${bkMsgOk?'#46d369':'#ff8a90'}">${esc(keepMsg)}</p></div>`
+    modal.classList.add('on');bkMsg=''
+  }
+  function bkQ(){
+    const {b,per}=bankStats(),mine=b.mine,mode=b.mode
+    return `<p>O Quiz usa <b>${BASE_BANK.length} perguntas do app</b> + <b>${mine.length} suas</b>. A dificuldade sobe a cada nível: <b>1–5 fácil</b>, <b>6–10 média</b>, <b>11–15 difícil</b>, <b>16 pergunta do milhão</b>.</p>
+      <div class="row2" style="justify-content:flex-start"><label class="mu">Quais perguntas usar
+        <select id="qMode"><option value="mix" ${mode==='mix'?'selected':''}>As do app + as minhas (misturadas)</option><option value="first" ${mode==='first'?'selected':''}>Minhas primeiro, depois as do app</option><option value="only" ${mode==='only'?'selected':''}>Só as minhas (onde houver)</option></select></label></div>
+      <details open class="docbox"><summary>Importar do Word (muitas perguntas de uma vez)</summary>
+        <p>Escolha um arquivo <b>.docx</b>. O app lê o documento, mostra um resumo e só adiciona depois que você confirmar. Cada pergunta pode estar assim:</p>
+        <pre class="ex">Nível: 5
+Pergunta: Qual é a moeda do Japão?
+A) Yuan
+B) Iene
+C) Won
+D) Rupia
+Resposta: B</pre>
+        <p>Dá para colocar várias perguntas sob um mesmo "Nível: N". Também são aceitas: tabela de 6 colunas (Nível, Pergunta, Certa, 3 erradas), linhas <code>nível;pergunta;certa;errada;errada;errada</code>, a certa marcada com * e alternativas em lista numerada do Word. Linhas com # são ignoradas.</p>
+        <input type="file" id="qDoc" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document">
+        <div id="docPrev" role="status"></div>
+        <div class="row2" style="justify-content:flex-start"><button data-a="bk-q-docmodel">Baixar modelo Word</button></div></details>
+      <details><summary>Adicionar uma pergunta</summary>
+        <div class="form">
+          <label>Nível <select id="qLv">${Array.from({length:16},(_,i)=>`<option value="${i+1}">${i+1} • ${diffOf(i+1)} • ${brl(LADDER[i])}</option>`).join('')}</select></label>
+          <label>Pergunta <textarea id="qT" maxlength="300" rows="2" placeholder="Ex.: Qual é a capital da França?"></textarea></label>
+          <label class="okf">Resposta CERTA <input id="qC" maxlength="90" placeholder="Paris"></label>
+          <label>Errada 1 <input id="qA" maxlength="90" placeholder="Londres"></label>
+          <label>Errada 2 <input id="qB" maxlength="90" placeholder="Roma"></label>
+          <label>Errada 3 <input id="qD" maxlength="90" placeholder="Madri"></label>
+          <button class="gold" data-a="bk-q-add">Adicionar pergunta</button>
+        </div></details>
+      <details><summary>Adicionar lista de perguntas (colar texto ou arquivo .txt/.csv)</summary>
+        <p>Uma por linha: <code>nível;pergunta;CORRETA;errada;errada;errada</code> (nível 1 a 16; separador <code>;</code> ou <code>|</code>). Linhas com <code>#</code> são ignoradas. As alternativas são embaralhadas; perguntas repetidas são ignoradas. Suas perguntas anteriores são mantidas.</p>
+        <textarea id="qList" rows="7" placeholder="1;Qual é a capital do Brasil?;Brasília;Rio de Janeiro;São Paulo;Salvador"></textarea>
+        <input type="file" id="qFile" accept=".txt,.csv,text/plain,text/csv">
+        <div class="row2" style="justify-content:flex-start"><button class="gold" data-a="bk-q-list">Adicionar lista</button><button data-a="bk-q-sample">Baixar modelo</button></div></details>
+      <details><summary>Já sorteadas por nível</summary><p>${per.map((x,i)=>`${i+1}: ${x.u}/${x.n}${x.mine?` (${x.mine} suas)`:''}`).join(' · ')}</p>
+        <p>O app não repete uma pergunta até esgotar as do nível.</p><button data-a="bk-q-draw">Reiniciar sorteio</button></details>
+      <details><summary>Minhas perguntas (${mine.length})</summary>
+        ${mine.length?`${mine.length>100?`<p class="mu">Mostrando as 100 últimas das ${mine.length}.</p>`:''}<ul class="mylist">${mine.map((r,i)=>[r,i]).slice(-100).reverse().map(([r,i])=>`<li><span class="lv">${r[0]}</span><div><b>${esc(r[1])}</b><small>Certa: ${esc(r[2])} • Erradas: ${esc(r[3])}, ${esc(r[4])}, ${esc(r[5])}</small></div><button data-a="bk-q-del" data-i="${i}" aria-label="Apagar pergunta">Apagar</button></li>`).join('')}</ul>
+        <div class="row2" style="justify-content:flex-start"><button data-a="bk-q-export">Baixar minhas perguntas</button><button class="red" data-a="bk-q-clear">Apagar todas</button></div>`:'<p class="mu">Você ainda não cadastrou perguntas.</p>'}</details>
+      <p class="mu" style="font-size:12px">As suas perguntas ficam salvas neste navegador (do computador do apresentador). Use "Baixar minhas perguntas" para guardar uma cópia.</p>`
+  }
+  function bkW(){
+    const {rows,mode,mine}=wordPool()
+    return `<p>A Forca usa <b>${FORCA.length} palavras do app</b> + <b>${mine.length} suas</b>.</p>
+      <div class="row2" style="justify-content:flex-start"><label class="mu">Quais palavras usar
+        <select id="wMode"><option value="mix" ${mode==='mix'?'selected':''}>As do app + as minhas (misturadas)</option><option value="only" ${mode==='only'?'selected':''}>Só as minhas</option></select></label></div>
+      <details open><summary>Adicionar uma palavra</summary>
+        <div class="form w">
+          <label>Categoria <input id="wCat" maxlength="24" placeholder="Ex.: Fruta, Música, Coral"></label>
+          <label class="okf">Palavra <input id="wW" maxlength="28" placeholder="Ex.: JABUTICABA"></label>
+          <label>Pista (opcional) <input id="wClue" maxlength="120" placeholder="Ex.: Nasce direto no tronco da árvore"></label>
+          <button class="gold" data-a="bk-w-add">Adicionar palavra</button>
+        </div>
+        <p class="mu" style="font-size:12px">Só letras, com espaço ou hífen entre palavras (3 a 24 letras). Acentos são aceitos. A pista é mostrada como a 1ª dica; sem pista, o app diz quantas letras a palavra tem.</p></details>
+      <details><summary>Adicionar lista de palavras (colar, texto ou Word)</summary>
+        <p>Uma por linha, em qualquer um destes formatos: <code>PALAVRA</code> ou <code>categoria;PALAVRA</code> ou <code>categoria;PALAVRA;pista</code>. Linhas com <code>#</code> são ignoradas.</p>
+        <p>Ou carregue um <b>Word (.docx)</b> com uma palavra por parágrafo (ou uma tabela): <input type="file" id="wDoc" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document"> <span id="wDocMsg"></span> <button data-a="bk-w-docmodel">Baixar modelo Word</button></p>
+        <textarea id="wList" rows="7" placeholder="Fruta;JABUTICABA;Nasce direto no tronco&#10;CAPIVARA&#10;Coral;PARTITURA"></textarea>
+        <input type="file" id="wFile" accept=".txt,.csv,text/plain,text/csv">
+        <div class="row2" style="justify-content:flex-start"><button class="gold" data-a="bk-w-list">Adicionar lista</button><button data-a="bk-w-sample">Baixar modelo</button></div></details>
+      <details><summary>Minhas palavras (${mine.length})</summary>
+        ${mine.length?`<ul class="mylist">${mine.map((r,i)=>`<li><span class="lv">${esc(r[0].slice(0,3))}</span><div><b>${esc(r[1])}</b><small>${esc(r[0])}${r[2]?' • Pista: '+esc(r[2]):' • sem pista'}</small></div><button data-a="bk-w-del" data-i="${i}" aria-label="Apagar palavra">Apagar</button></li>`).join('')}</ul>
+        <div class="row2" style="justify-content:flex-start"><button data-a="bk-w-export">Baixar minhas palavras</button><button class="red" data-a="bk-w-clear">Apagar todas</button></div>`:'<p class="mu">Você ainda não cadastrou palavras.</p>'}</details>`
   }
   const chipOf=p=>`<span class="chip ${p.st}">${({play:'jogando',stop:'parou',out:'eliminado',won:'MILIONÁRIO'})[p.st]||''}</span>`
   function standings(){
@@ -4669,7 +5142,7 @@ function startHost(){
   }
   function stageF(){
     const m=maskOf(),rk=F.wrong
-    if(F.ph==='idle')return `<div class="panel stage"><div class="big">Forca</div><p class="center mu">A plateia digita as letras no celular. Cada letra certa vale 10 pontos por ocorrência; quem chuta a palavra certa leva um bônus. Você pode dar dicas e ver a resposta em privado.</p>
+    if(F.ph==='idle')return `<div class="panel stage"><div class="big">Forca</div><p class="center mu">A plateia digita as letras no celular. Cada letra certa vale 10 pontos por ocorrência; quem chuta a palavra certa leva um bônus. Você pode dar dicas e ver a resposta em privado. Em <b>Meu conteúdo</b> você cadastra suas próprias palavras.</p>
       <div class="chips">${roster().map(p=>`<span>${esc(p.name)}</span>`).join('')||'<span style="background:none" class="mu">Aguardando jogadores (QR da plateia → “Entrar no jogo”)…</span>'}</div>
       <div class="row2"><button class="gold" style="font-size:20px;padding:16px 34px" data-a="f-start">Começar (${players.size})</button></div></div>`
     const playing=F.ph==='play'
@@ -4690,7 +5163,7 @@ function startHost(){
     app.innerHTML=`<div class="bar"><span class="logo">Palco</span><button class="back" data-a="back">◀ Palco</button>
       <button class="tab ${game==='m'?'on':''}" data-a="g-m">Quiz do Milhão</button><button class="tab ${game==='f'?'on':''}" data-a="g-f">Forca</button><span class="sp"></span>
       <span class="conn">${kind==='online'?'<b>● sala online</b>':kind==='local'?'<b class="off">● teste local (só esta aba)</b>':'<b class="off">● conectando…</b>'} · ${players.size} jogador(es)</span>
-      <button data-a="snd">Som: ${Snd.on?'ligado':'desligado'}</button><button data-a="qr">QR plateia</button><button data-a="adm">Painel do admin</button><button data-a="fs">Tela cheia</button><button data-a="bank">Perguntas</button></div>
+      <button data-a="snd">Som: ${Snd.on?'ligado':'desligado'}</button><button data-a="qr">QR plateia</button><button data-a="adm">Painel do admin</button><button data-a="fs">Tela cheia</button><button data-a="bank">Meu conteúdo</button></div>
       <div class="main">${game==='m'?stageM():stageF()}<aside class="side">${game==='m'?`<div class="panel"><b>Prêmios</b>${ladderHtml()}</div>`:''}<div class="panel"><b>Ranking</b>${standings()}</div></aside></div>`
     if(aid){const e=sh.getElementById(aid);if(e){e.focus();try{e.setSelectionRange(sel,sel)}catch{}}}
   }
