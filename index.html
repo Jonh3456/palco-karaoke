@@ -3748,6 +3748,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const rid=(n=10)=>Array.from(crypto.getRandomValues(new Uint8Array(n)),x=>'abcdefghijklmnopqrstuvwxyz0123456789'[x%36]).join('')
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 const LADDER=[1000,2000,3000,4000,5000,10000,20000,30000,40000,50000,100000,200000,300000,400000,500000,1000000]
+const diffOf=n=>n<=5?'Fácil':n<=10?'Média':n<=15?'Difícil':'Pergunta do milhão'
 const brl=n=>n>=1e6?'R$ 1 milhão':'R$ '+Number(n||0).toLocaleString('pt-BR')
 const cleanName=s=>String(s||'').replace(/[\u0000-\u001f<>]/g,'').replace(/\s+/g,' ').trim().slice(0,20)
 const cleanText=(s,n)=>String(s||'').replace(/[\u0000-\u001f<>]/g,' ').replace(/\s+/g,' ').trim().slice(0,n)
@@ -3838,6 +3839,106 @@ const DEFAULT_BANK=[
 [16,'Em que ano foi fundada a cidade de São Paulo?','1554','1500','1532','1565'],
 [16,'Qual constante matemática é aproximadamente igual a 2,718?','Número de Euler (e)','Pi','Razão áurea','Raiz de 2']
 ]
+/* ---------- 6 perguntas extras por nível (somam 11 por nível; dificuldade crescente) ---------- */
+const EXTRA_BANK=[
+[1,'Qual animal faz "miau"?','Gato','Cachorro','Vaca','Pato'],
+[1,'Qual é a cor do céu em um dia sem nuvens?','Azul','Verde','Vermelho','Preto'],
+[1,'Quantas rodas tem uma bicicleta?','2','3','4','1'],
+[1,'Qual fruta é amarela, alongada e muito comum no café da manhã?','Banana','Maçã','Uva','Melancia'],
+[1,'Qual é o primeiro mês do ano?','Janeiro','Fevereiro','Dezembro','Março'],
+[1,'Qual órgão do corpo usamos para enxergar?','Olhos','Orelhas','Nariz','Boca'],
+[2,'Qual é o resultado de 7 x 8?','56','54','63','48'],
+[2,'Qual é a capital de Minas Gerais?','Belo Horizonte','Uberlândia','Ouro Preto','Juiz de Fora'],
+[2,'Qual é o animal terrestre mais alto do mundo?','Girafa','Elefante','Avestruz','Camelo'],
+[2,'Misturando vermelho e branco, obtém-se qual cor?','Rosa','Roxo','Laranja','Cinza'],
+[2,'Em qual estação do ano as folhas costumam cair das árvores em países de clima temperado?','Outono','Primavera','Verão','Inverno'],
+[2,'Quantos lados tem um hexágono?','6','5','7','8'],
+[3,'Qual é a capital do estado de São Paulo?','São Paulo','Campinas','Santos','Ribeirão Preto'],
+[3,'Qual é o maior animal do planeta?','Baleia-azul','Elefante-africano','Tubarão-branco','Girafa'],
+[3,'Quem escreveu "O Pequeno Príncipe"?','Antoine de Saint-Exupéry','Júlio Verne','Charles Perrault','Hans Christian Andersen'],
+[3,'Qual é o satélite natural da Terra?','Lua','Fobos','Europa','Titã'],
+[3,'Quantos segundos tem um minuto?','60','100','30','90'],
+[3,'Em que país fica a Torre Eiffel?','França','Itália','Espanha','Inglaterra'],
+[4,'Qual é a capital da Itália?','Roma','Milão','Veneza','Nápoles'],
+[4,'Qual é o maior estado do Brasil em área?','Amazonas','Pará','Mato Grosso','Minas Gerais'],
+[4,'Como se chama o processo pelo qual as plantas produzem seu alimento usando a luz do sol?','Fotossíntese','Respiração','Digestão','Fermentação'],
+[4,'Qual navegador comandou a frota que chegou ao Brasil em 1500?','Pedro Álvares Cabral','Cristóvão Colombo','Américo Vespúcio','Vasco da Gama'],
+[4,'Qual é o maior continente do mundo em área?','Ásia','África','América','Europa'],
+[4,'Qual é o ponto cardeal oposto ao Norte?','Sul','Leste','Oeste','Nordeste'],
+[5,'Qual é a capital de Portugal?','Lisboa','Porto','Coimbra','Faro'],
+[5,'Qual é o único planeta do Sistema Solar conhecido por abrigar vida?','Terra','Marte','Vênus','Mercúrio'],
+[5,'Quem foi o primeiro ser humano a pisar na Lua?','Neil Armstrong','Buzz Aldrin','Yuri Gagarin','Michael Collins'],
+[5,'Qual é o maior órgão do corpo humano?','Pele','Fígado','Intestino','Pulmão'],
+[5,'Em qual continente fica o Egito?','África','Ásia','Europa','Oceania'],
+[5,'Qual rio atravessa a cidade de Londres?','Tâmisa','Sena','Reno','Tejo'],
+[6,'Qual é a capital do Chile?','Santiago','Valparaíso','Lima','Montevidéu'],
+[6,'Qual presidente brasileiro inaugurou Brasília, em 1960?','Juscelino Kubitschek','Getúlio Vargas','Jânio Quadros','Eurico Gaspar Dutra'],
+[6,'Qual é o símbolo químico do sódio?','Na','So','S','Sd'],
+[6,'Qual é o maior bioma brasileiro em área?','Amazônia','Cerrado','Mata Atlântica','Caatinga'],
+[6,'Quantos lados tem um octógono?','8','6','10','12'],
+[6,'Qual escritor criou o personagem Sherlock Holmes?','Arthur Conan Doyle','Agatha Christie','Edgar Allan Poe','Charles Dickens'],
+[7,'Qual é a capital do Peru?','Lima','Cusco','Quito','Bogotá'],
+[7,'Qual cientista formulou a lei da gravitação universal?','Isaac Newton','Albert Einstein','Galileu Galilei','Nikola Tesla'],
+[7,'A invenção da escrita marca o fim de qual período da história?','Pré-História','Idade Média','Idade Moderna','Idade Contemporânea'],
+[7,'Qual é a moeda oficial do Reino Unido?','Libra esterlina','Euro','Dólar','Franco'],
+[7,'Qual compositor brasileiro escreveu "Garota de Ipanema" com Vinicius de Moraes?','Tom Jobim','Chico Buarque','Caetano Veloso','Gilberto Gil'],
+[7,'Qual é o menor estado brasileiro em área?','Sergipe','Alagoas','Espírito Santo','Rio de Janeiro'],
+[8,'Qual é a capital da Suíça?','Berna','Zurique','Genebra','Basileia'],
+[8,'Qual camada da atmosfera filtra grande parte dos raios ultravioleta do Sol?','Camada de ozônio','Ionosfera','Exosfera','Magnetosfera'],
+[8,'Quem escreveu "Capitães da Areia"?','Jorge Amado','Graciliano Ramos','José Lins do Rego','Rubem Fonseca'],
+[8,'Qual é o símbolo químico do potássio?','K','P','Po','Pt'],
+[8,'Qual foi a capital do Brasil antes de Brasília?','Rio de Janeiro','Salvador','São Paulo','Belo Horizonte'],
+[8,'Qual é a velocidade aproximada da luz no vácuo?','300 mil km/s','30 mil km/s','3 milhões de km/s','150 mil km/s'],
+[9,'Qual é a capital da Tailândia?','Bangcoc','Phuket','Hanói','Manila'],
+[9,'Qual artista barroco mineiro é conhecido pelos Profetas de Congonhas?','Aleijadinho','Mestre Valentim','Candido Portinari','Di Cavalcanti'],
+[9,'Qual vitamina é essencial para a coagulação do sangue?','Vitamina K','Vitamina B12','Vitamina E','Vitamina C'],
+[9,'Em que ano começou a Primeira Guerra Mundial?','1914','1917','1905','1918'],
+[9,'Qual é a capital do Marrocos?','Rabat','Casablanca','Marrakech','Fez'],
+[9,'Qual cientista descobriu a radioatividade natural, em 1896?','Henri Becquerel','Marie Curie','Ernest Rutherford','Wilhelm Röntgen'],
+[10,'Quem liderou a Revolução Russa de 1917 e chefiou o primeiro governo soviético?','Vladimir Lênin','Josef Stálin','Leon Trótski','Nicolau II'],
+[10,'Qual é a capital da Nigéria?','Abuja','Lagos','Nairóbi','Acra'],
+[10,'Qual é o menor país da América do Sul em área?','Suriname','Uruguai','Guiana','Paraguai'],
+[10,'Quem escreveu "Memórias de um Sargento de Milícias"?','Manuel Antônio de Almeida','José de Alencar','Joaquim Manuel de Macedo','Bernardo Guimarães'],
+[10,'Qual era o nome do navio em que Charles Darwin viajou a partir de 1831?','HMS Beagle','Mayflower','Santa Maria','Endeavour'],
+[10,'Quem pintou "A Noite Estrelada"?','Vincent van Gogh','Claude Monet','Paul Cézanne','Edvard Munch'],
+[11,'Qual é a capital do Quênia?','Nairóbi','Mombaça','Adis Abeba','Kampala'],
+[11,'Qual poeta brasileiro escreveu "A Rosa do Povo"?','Carlos Drummond de Andrade','Manuel Bandeira','Cecília Meireles','Vinicius de Moraes'],
+[11,'Quem foi o primeiro imperador do Brasil?','Dom Pedro I','Dom Pedro II','Dom João VI','Dom Miguel'],
+[11,'Qual elemento químico tem número atômico 6?','Carbono','Nitrogênio','Oxigênio','Boro'],
+[11,'Qual organela celular é conhecida como a "usina de energia" da célula?','Mitocôndria','Ribossomo','Lisossomo','Complexo de Golgi'],
+[11,'Qual guerra terminou em 1865 nos Estados Unidos?','Guerra de Secessão','Guerra da Independência','Guerra de 1812','Guerra Hispano-Americana'],
+[12,'Quem liderou a Revolução Cubana, vitoriosa em 1959?','Fidel Castro','Che Guevara','Fulgencio Batista','Raúl Castro'],
+[12,'Qual é a capital do Paquistão?','Islamabad','Carachi','Lahore','Rawalpindi'],
+[12,'Qual cientista brasileiro descreveu a doença que leva seu nome, transmitida pelo "barbeiro"?','Carlos Chagas','Oswaldo Cruz','Vital Brazil','Adolfo Lutz'],
+[12,'Qual foi o primeiro satélite artificial lançado ao espaço, em 1957?','Sputnik 1','Explorer 1','Vostok 1','Apollo 11'],
+[12,'Qual tratado encerrou formalmente a Primeira Guerra Mundial com a Alemanha, em 1919?','Tratado de Versalhes','Tratado de Viena','Tratado de Utrecht','Tratado de Westfália'],
+[12,'Qual é o rio mais extenso da Europa?','Volga','Danúbio','Reno','Sena'],
+[13,'Quem escreveu "Ensaio sobre a Cegueira"?','José Saramago','Fernando Pessoa','Eça de Queirós','António Lobo Antunes'],
+[13,'Qual é a capital da Etiópia?','Adis Abeba','Nairóbi','Cartum','Mogadíscio'],
+[13,'Qual cientista propôs a teoria da evolução por seleção natural?','Charles Darwin','Gregor Mendel','Louis Pasteur','Jean-Baptiste Lamarck'],
+[13,'Em que ano ocorreu a Queda da Bastilha, marco da Revolução Francesa?','1789','1776','1799','1815'],
+[13,'Qual é o elemento químico mais abundante na crosta terrestre, em massa?','Oxigênio','Silício','Alumínio','Ferro'],
+[13,'Quem foi eleito presidente do Brasil em 1989, na primeira eleição direta após o regime militar?','Fernando Collor de Mello','Tancredo Neves','José Sarney','Luiz Inácio Lula da Silva'],
+[14,'Qual é a capital do Uzbequistão?','Tashkent','Samarcanda','Bucara','Astana'],
+[14,'Qual físico escreveu o livro "Uma Breve História do Tempo"?','Stephen Hawking','Carl Sagan','Richard Feynman','Brian Greene'],
+[14,'Qual cidade foi a capital do Império Inca?','Cusco','Machu Picchu','Lima','Quito'],
+[14,'Quem desenvolveu a primeira vacina, contra a varíola, em 1796?','Edward Jenner','Louis Pasteur','Robert Koch','Alexander Fleming'],
+[14,'Qual escritor irlandês escreveu "Ulisses"?','James Joyce','Oscar Wilde','Samuel Beckett','W. B. Yeats'],
+[14,'Quem foi eleito presidente da África do Sul em 1994, na primeira eleição após o fim do apartheid?','Nelson Mandela','Desmond Tutu','Thabo Mbeki','F. W. de Klerk'],
+[15,'Qual é a capital do Butão?','Timphu','Catmandu','Daca','Colombo'],
+[15,'Qual pintor espanhol criou "As Meninas", de 1656?','Diego Velázquez','Francisco de Goya','El Greco','Murillo'],
+[15,'Qual filósofo grego foi mestre de Alexandre, o Grande?','Aristóteles','Platão','Sócrates','Epicuro'],
+[15,'Quem foi o último imperador da China, destituído em 1912?','Puyi','Kangxi','Guangxu','Qianlong'],
+[15,'Em que ano a ONU adotou a Declaração Universal dos Direitos Humanos?','1948','1945','1950','1936'],
+[15,'Qual cientista observou as quatro maiores luas de Júpiter com um telescópio, em 1610?','Galileu Galilei','Johannes Kepler','Isaac Newton','Christiaan Huygens'],
+[16,'Qual é o elemento químico de número atômico 79?','Ouro','Prata','Platina','Mercúrio'],
+[16,'Quem escreveu "A Hora da Estrela"?','Clarice Lispector','Rachel de Queiroz','Cecília Meireles','Lygia Fagundes Telles'],
+[16,'Qual batalha, em 1815, encerrou o domínio de Napoleão Bonaparte?','Batalha de Waterloo','Batalha de Austerlitz','Batalha de Trafalgar','Batalha de Leipzig'],
+[16,'Qual matemático publicou, em 1995, a demonstração completa do Último Teorema de Fermat?','Andrew Wiles','Grigori Perelman','Terence Tao','Pierre de Fermat'],
+[16,'Como se chama o maior vulcão do Sistema Solar, localizado em Marte?','Monte Olimpo','Mauna Loa','Monte Everest','Krakatoa'],
+[16,'Qual cidade foi a capital do Império Otomano até 1923?','Istambul','Ancara','Bagdá','Damasco']
+]
+
 /* [categoria, palavra, frase-pista] */
 const FORCA=[
 ['Fruta','ABACAXI','Tem uma coroa de folhas e a casca cheia de "olhos".'],
@@ -3890,7 +3991,12 @@ function getBank(){
     const levels=new Set(good.map(r=>r[0]))
     if(levels.size===16)return {rows:good,custom:true}
   }
-  return {rows:DEFAULT_BANK,custom:false}
+  return {rows:DEFAULT_BANK.concat(EXTRA_BANK),custom:false}
+}
+function bankStats(){
+  const b=getBank(),used=new Set(LS.get('pj-used',[]))
+  const per=Array.from({length:16},(_,i)=>{const rows=b.rows.filter(r=>r[0]===i+1);return {n:rows.length,u:rows.filter(r=>used.has(r[1])).length}})
+  return {b,per}
 }
 function pickQuestion(level,avoid){
   const rows=getBank().rows.filter(r=>r[0]===level)
@@ -4058,6 +4164,12 @@ const CSS=`
 .opt.dim{opacity:.35}
 .opt.peek:after{content:"gabarito";position:absolute;right:14px;top:-9px;background:var(--ok);color:#04210f;border-radius:10px;padding:1px 8px;font-size:11px;font-weight:900}
 @keyframes glow{50%{box-shadow:0 0 28px #46d369}}
+.opt.cut{opacity:.3;text-decoration:line-through}
+.banner{padding:12px 16px;border-radius:6px;background:var(--red);font-weight:800;font-size:clamp(15px,1.8vw,22px);text-align:center;animation:pop .3s}
+.cardsrow{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:520px;margin:8px auto 0}
+.cd{aspect-ratio:3/4;max-height:130px;display:grid;place-items:center;font-size:38px;font-weight:900;border-radius:8px;background:#232323;color:#8a8a8a;text-align:center}
+.cd small{display:block;font-size:11px;font-weight:700}
+.cd.me{background:#fff;color:#000;border:3px solid var(--red)}
 .vals{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
 .vals div{background:var(--card);border-radius:6px;padding:8px}
 .vals small{display:block;color:var(--mu);letter-spacing:.1em;font-size:11px;font-weight:800}
@@ -4177,7 +4289,7 @@ function adminToken(){
 function startHost(){
   let hostEl=null,sh=null,app=null,modal=null,toastEl=null,tr=null,admTr=null,key=null,openFlag=false,game='m',keyPoll=null,hintDraft=''
   const players=new Map()
-  const M={ph:'lobby',i:-1,q:null,sp:null,id:0,t0:0,dur:45,deadline:0,rule:'half',peek:false,revealing:false,lastSec:-1}
+  const M={ph:'lobby',i:-1,q:null,id:0,t0:0,dur:45,deadline:0,rule:'half',peek:false,revealing:false,lastSec:-1,elim:[],help:{cards:null,plates:null},note:null,noteT:0,skipAt:0}
   const F={ph:'idle',round:0,word:'',nw:'',hint:'',clue:'',hints:[],hintN:0,peek:false,used:[],wrong:[],errs:0,max:6,locked:new Set(),won:false,seen:new Set()}
   let tickT=null,bcT=0,introT=null
 
@@ -4196,7 +4308,7 @@ function startHost(){
   function send(p){if(tr)tr.send(p)}
   function me(p){
     if(!p||p.none)return send({t:'me',to:p.id,j:0})
-    send({t:'me',to:p.id,j:1,st:p.st||'play',pr:p.prize||0,a:p.ans,sp:p.sp?1:0,sk:p.skips,cd:p.cards,pl:p.plates,el:p.elim||[],fp:p.fp||0,lk:F.locked.has(p.id)?1:0,res:p.res||''})
+    send({t:'me',to:p.id,j:1,st:p.st||'play',pr:p.prize||0,a:p.ans,sk:p.skips,cd:p.cards,pl:p.plates,fp:p.fp||0,lk:F.locked.has(p.id)?1:0,res:p.res||''})
   }
   function snap(){
     const rk=ranking(),np=players.size
@@ -4205,8 +4317,9 @@ function startHost(){
       const rev=M.ph==='rev'||M.ph==='end'
       return {t:'st',g:'m',ph:M.ph,id:M.id,n:M.i,np,na:active().length,dur:M.dur,left:M.ph==='q'?left():0,rule:M.rule,
         q:M.q&&M.ph!=='lobby'&&M.ph!=='intro'&&M.ph!=='end'?{t:M.q.t,o:M.q.o}:null,
-        sp:M.sp&&M.ph!=='lobby'&&M.ph!=='intro'&&M.ph!=='end'?{t:M.sp.t,o:M.sp.o}:null,
-        c:rev&&M.q?M.q.c:null,sc:rev&&M.sp?M.sp.c:null,
+        c:rev&&M.q?M.q.c:null,el:M.elim,note:M.note||'',
+        cards:M.help.cards?{by:M.help.cards.by,x:M.help.cards.x,perm:M.help.cards.perm,n:M.help.cards.n}:null,
+        plates:M.help.plates?{by:M.help.plates.by,pct:M.help.plates.pct,n:M.help.plates.n}:null,
         pl:rk.map(p=>[p.id,p.st,p.prize||0,rev?(p.res||''):'']),top:rk.slice(0,8).map(p=>[p.name,p.prize||0,p.st])}
     }
     return {t:'st',g:'f',ph:F.ph,id:F.round,np,hint:F.hint,mask:maskOf(),used:F.used,wrong:F.wrong,errs:F.errs,max:F.max,won:F.won,hints:F.hints.map(h=>h.t),
@@ -4218,7 +4331,7 @@ function startHost(){
     if(game==='m'){
       const show=M.q&&['q','lock','rev'].includes(M.ph)
       return {t:'adm',g:'m',ph:M.ph,n:M.i+1,np:players.size,left:M.ph==='q'?left():0,
-        q:show?{t:M.q.t,o:M.q.o,c:M.q.c}:null,sp:show&&M.sp?{t:M.sp.t,o:M.sp.o,c:M.sp.c}:null}
+        q:show?{t:M.q.t,o:M.q.o,c:M.q.c}:null}
     }
     return {t:'adm',g:'f',ph:F.ph,np:players.size,word:F.ph==='idle'?null:F.word,cat:F.hint,clue:F.clue,hints:F.hints.map(h=>h.t),hintN:F.hintN,errs:F.errs,max:F.max,canHint:F.ph==='play'}
   }
@@ -4241,12 +4354,12 @@ function startHost(){
 
   /* ----- Quiz do Milhão ----- */
   function mReset(){
-    roster().forEach(p=>Object.assign(p,{st:'play',prize:0,tt:0,skips:3,cards:1,plates:1,ans:null,sp:false,elim:[],res:''}))
-    Object.assign(M,{ph:'lobby',i:-1,q:null,sp:null,revealing:false});Snd.stopLoop()
+    roster().forEach(p=>Object.assign(p,{st:'play',prize:0,tt:0,skips:3,cards:1,plates:1,ans:null,res:''}))
+    Object.assign(M,{ph:'lobby',i:-1,q:null,revealing:false,elim:[],help:{cards:null,plates:null},note:null});Snd.stopLoop()
   }
   function mStart(){
     if(!players.size)return toast('Aguardando jogadores entrarem pelo celular.')
-    Snd.unlock();roster().forEach(p=>Object.assign(p,{st:'play',prize:0,tt:0,skips:3,cards:1,plates:1,ans:null,sp:false,elim:[],res:''}))
+    Snd.unlock();roster().forEach(p=>Object.assign(p,{st:'play',prize:0,tt:0,skips:3,cards:1,plates:1,ans:null,res:''}))
     M.i=-1;M.ph='intro';Snd.play('intro');bcast();render()
     clearTimeout(introT);introT=setTimeout(mNext,Snd.on?2600:700)
   }
@@ -4254,12 +4367,17 @@ function startHost(){
     if(!openFlag||game!=='m')return
     if(!active().length||M.i>=15)return mEnd()
     M.i++;M.id++
-    M.q=pickQuestion(M.i+1);M.sp=pickQuestion(M.i+1,M.q.t)
-    roster().forEach(p=>{p.ans=null;p.sp=false;p.elim=[];p.res='';p.at=0})
+    M.q=pickQuestion(M.i+1)
+    roster().forEach(p=>{p.ans=null;p.res='';p.at=0})
+    M.elim=[];M.help={cards:null,plates:null};M.note=null;clearTimeout(M.noteT)
     M.ph='q';M.t0=Date.now();M.deadline=M.t0+M.dur*1000;M.lastSec=-1;M.revealing=false
     Snd.play('question')
     Snd.loop(()=>{if(!openFlag||M.ph!=='q')return null;const l=left();Snd.play('beat',l<10);return l<10?560:l<20?800:1000})
     bcast();render()
+  }
+  function setNote(t){
+    M.note=t;clearTimeout(M.noteT)
+    M.noteT=setTimeout(()=>{M.note=null;if(openFlag){bcast();render()}},5000)
   }
   function mLock(){
     if(M.ph!=='q')return
@@ -4275,7 +4393,7 @@ function startHost(){
     const i=M.i;let anyOk=false,million=false
     for(const p of active()){
       if(p.ans==null){p.st='stop';p.res='timeout';continue}
-      const right=p.ans===(p.sp?M.sp.c:M.q.c)
+      const right=p.ans===M.q.c
       if(right){anyOk=true;p.res='ok';p.tt+=Math.max(0,((p.at||M.deadline)-M.t0)/1000);p.prize=LADDER[i];if(i===15){p.st='won';million=true}}
       else{p.res='bad';p.st='out';p.prize=(i===15||M.rule==='zero')?0:Math.floor(p.prize/2)}
     }
@@ -4360,34 +4478,44 @@ function startHost(){
     if(m.t==='leave'){players.delete(id);render();bcastSoon();return}
     if(game==='m'){
       if(M.ph!=='q'||p.st!=='play')return me(p)
+      if(m.qid!=null&&m.qid!==M.id)return me(p)   // mensagem de uma pergunta que já foi trocada
       if(m.t==='ans'){
-        const o=m.o;if(!Number.isInteger(o)||o<0||o>3||p.elim.includes(o)||!!m.sp!==p.sp)return me(p)
+        const o=m.o;if(!Number.isInteger(o)||o<0||o>3||M.elim.includes(o))return me(p)
         p.ans=o;p.at=now;me(p);render();maybeAutoLock()
       }else if(m.t==='stop'){p.st='stop';p.res='stop';Snd.play('stop');me(p);render();maybeAutoLock()}
       else if(m.t==='skip'){
-        if(p.skips>0&&!p.sp){
-          p.sp=true;p.skips--;p.ans=null;p.elim=[]
-          /* a pergunta reserva ganha o relógio inteiro de novo (vale para a sala toda) */
-          M.deadline=Date.now()+M.dur*1000;M.lastSec=-1
-          Snd.play('skip');toast(p.name+' pulou a pergunta • relógio reiniciado');bcast()
-        }
-        me(p);render()
+        if(p.skips<=0||now-M.skipAt<1500)return me(p)
+        M.skipAt=now;p.skips--
+        /* devolve ajudas já usadas nesta pergunta (a pergunta vai mudar) */
+        for(const k of ['cards','plates']){const h=M.help[k];if(h){const o=players.get(h.id);if(o)o[k]++}}
+        M.q=pickQuestion(M.i+1,M.q.t);M.id++
+        roster().forEach(x=>{x.ans=null;x.at=0})
+        M.elim=[];M.help={cards:null,plates:null}
+        M.t0=Date.now();M.deadline=M.t0+M.dur*1000;M.lastSec=-1
+        setNote(p.name+' pulou a pergunta • nova pergunta, relógio reiniciado')
+        Snd.play('skip');bcast();roster().forEach(me);render()
       }
       else if(m.t==='help'){
-        if(p.sp)return me(p)
-        if(m.k==='cards'&&p.cards>0){
+        if(m.k==='cards'){
+          if(p.cards<=0)return me(p)
+          if(M.help.cards)return send({t:'pv',to:id,k:'cards',busy:1})
           const x=m.x;if(!Number.isInteger(x)||x<0||x>3)return me(p)
           const perm=shuffle([0,1,2,3]),k=perm[x]   // 4 cartas viradas: valores 0, 1, 2 e 3 embaralhados
           p.cards--
-          const wrong=[0,1,2,3].filter(o=>o!==M.q.c);p.elim=shuffle(wrong).slice(0,k)
-          if(p.ans!=null&&p.elim.includes(p.ans))p.ans=null
-          Snd.play('card');me(p);send({t:'pv',to:id,k:'cards',n:k,x,perm});render()
-        }else if(m.k==='plates'&&p.plates>0){
-          const others=active().filter(o=>o.id!==id&&o.ans!=null&&!o.sp)
-          if(others.length<3){send({t:'pv',to:id,k:'plates',ok:0,n:others.length});return}
+          const wrong=[0,1,2,3].filter(o=>o!==M.q.c);M.elim=shuffle(wrong).slice(0,k)
+          roster().forEach(o=>{if(o.ans!=null&&M.elim.includes(o.ans))o.ans=null})
+          M.help.cards={id,by:p.name,x,perm,n:k}
+          setNote(p.name+' virou a carta '+(x+1)+': '+(k?k+' alternativa(s) eliminada(s)':'nenhuma alternativa eliminada'))
+          Snd.play('card');bcast();roster().forEach(me);render()
+        }else if(m.k==='plates'){
+          if(p.plates<=0)return me(p)
+          if(M.help.plates)return send({t:'pv',to:id,k:'plates',busy:1})
+          const others=active().filter(o=>o.id!==id&&o.ans!=null)
+          if(others.length<2)return send({t:'pv',to:id,k:'plates',ok:0,n:others.length})
           p.plates--;const c=[0,0,0,0];others.forEach(o=>c[o.ans]++)
-          const pct=c.map(v=>Math.round(v*100/others.length));Snd.play('plates')
-          me(p);send({t:'pv',to:id,k:'plates',ok:1,pct,n:others.length})
+          M.help.plates={id,by:p.name,n:others.length,pct:c.map(v=>Math.round(v*100/others.length))}
+          setNote(p.name+' pediu as placas da plateia')
+          Snd.play('plates');bcast();me(p);render()
         }
       }
     }else{
@@ -4452,6 +4580,7 @@ function startHost(){
       case 'bank':return openBank()
       case 'bank-x':return modal.classList.remove('on')
       case 'bank-ok':return applyBank()
+      case 'bank-draw':LS.set('pj-used',[]);openBank();return toast('Sorteio reiniciado: todas as perguntas voltaram a ficar disponíveis.')
       case 'bank-reset':LS.set('pj-bank',null);LS.set('pj-used',[]);modal.classList.remove('on');return toast('Perguntas originais restauradas.')
       case 'm-start':return mStart()
       case 'm-lock':return mLock()
@@ -4470,14 +4599,17 @@ function startHost(){
     }
   }
   function openBank(){
-    const b=getBank(),cnt=Array.from({length:16},(_,i)=>b.rows.filter(r=>r[0]===i+1).length)
+    const {b,per}=bankStats()
     modal.innerHTML=`<div class="box pj" style="background:#181818"><h3>Perguntas do Quiz</h3>
-      <p>${b.custom?'Usando <b>suas perguntas</b>':'Usando as <b>perguntas originais</b> do app'} (${b.rows.length} no total). Cole ou carregue um arquivo .txt/.csv, uma pergunta por linha:<br><code>nível;pergunta;CORRETA;errada;errada;errada</code> (nível de 1 a 16; separador <code>;</code> ou <code>|</code>). É preciso ter ao menos 1 pergunta em cada um dos 16 níveis. As alternativas são embaralhadas.</p>
-      <p>Por nível: ${cnt.map((n,i)=>`${i+1}:${n}`).join(' · ')}</p>
+      <p>${b.custom?'Usando <b>suas perguntas</b>':'Usando as <b>perguntas originais</b> do app'} (${b.rows.length} no total, ${Math.min(...per.map(x=>x.n))} ou mais por nível). A dificuldade sobe a cada nível: <b>1–5 fácil</b>, <b>6–10 média</b>, <b>11–15 difícil</b> e <b>16 é a pergunta do milhão</b>.</p>
+      <p><b>Sorteio:</b> a cada partida o app escolhe 1 pergunta por nível, sem repetir as que já saíram (nem as de partidas anteriores) até esgotar as do nível. Quem pula recebe outra pergunta do mesmo nível.</p>
+      <p>Já sorteadas / total por nível: ${per.map((x,i)=>`${i+1}: ${x.u}/${x.n}`).join(' · ')}</p>
+      <div class="row2"><button data-a="bank-draw">Reiniciar sorteio (liberar todas de novo)</button></div>
+      <p>Para usar as suas, cole ou carregue um arquivo .txt/.csv, uma pergunta por linha:<br><code>nível;pergunta;CORRETA;errada;errada;errada</code> (nível de 1 a 16; separador <code>;</code> ou <code>|</code>). Precisa de ao menos 1 pergunta em cada um dos 16 níveis; quanto mais por nível, mais variedade. As alternativas são embaralhadas.</p>
       <textarea id="bankText" placeholder="1;Qual é a capital do Brasil?;Brasília;Rio de Janeiro;São Paulo;Salvador">${b.custom?esc(b.rows.map(r=>r.join(';')).join('\n')):''}</textarea>
       <input type="file" id="bankFile" accept=".txt,.csv,text/plain,text/csv">
       <p id="bankMsg" style="color:#ff8a90"></p>
-      <div class="row2"><button class="gold" data-a="bank-ok">Aplicar</button><button data-a="bank-reset">Restaurar originais</button><button data-a="bank-x">Fechar</button></div></div>`
+      <div class="row2"><button class="gold" data-a="bank-ok">Aplicar</button><button data-a="bank-reset">Voltar às originais</button><button data-a="bank-x">Fechar</button></div></div>`
     modal.classList.add('on')
   }
   function applyBank(){
@@ -4507,7 +4639,7 @@ function startHost(){
         <div class="row2"><label class="mu">Tempo por pergunta <select id="selDur">${[30,45,60,90].map(s=>`<option value="${s}" ${s===M.dur?'selected':''}>${s} s</option>`).join('')}</select></label>
         <label class="mu">Se errar <select id="selRule"><option value="half" ${M.rule==='half'?'selected':''}>leva metade do acumulado (como na TV)</option><option value="zero" ${M.rule==='zero'?'selected':''}>perde tudo</option></select></label></div>
         <div class="row2"><button class="gold" style="font-size:20px;padding:16px 34px" data-a="m-start" ${M.ph==='intro'?'disabled':''}>Iniciar jogo (${players.size})</button></div>
-        <p class="center mu" style="font-size:12px">Parar mantém o prêmio. Errar leva metade do acumulado; a pergunta de R$ 1 milhão é tudo ou nada. Ajudas por jogador: 3 pulos (o relógio recomeça), 1 jogada de cartas e 1 placa.</p></div>`
+        <p class="center mu" style="font-size:12px">Parar mantém o prêmio. Errar leva metade do acumulado; a pergunta de R$ 1 milhão é tudo ou nada. Ajudas por jogador: 3 pulos (troca a pergunta para todos e reinicia o relógio), 1 jogada de cartas e 1 placa. Cartas e placas valem uma vez por pergunta para a sala toda.</p></div>`
     }
     if(M.ph==='end'){
       const rk=ranking(),t=rk.slice(0,3)
@@ -4515,19 +4647,23 @@ function startHost(){
         <div class="podium">${[1,0,2].filter(i=>t[i]).map(i=>`<div class="p${i+1}"><span style="font-size:26px;font-weight:900">${i+1}º</span><b>${esc(t[i].name)}</b><small>${brl(t[i].prize)}</small></div>`).join('')}</div>
         <div class="row2"><button class="gold" data-a="m-again">Jogar de novo (mesmos jogadores)</button><button data-a="m-clear">Limpar jogadores</button></div></div>`
     }
-    const q=M.q,a=active(),answered=a.filter(p=>p.ans!=null).length,l=left(),skipped=a.filter(p=>p.sp).length
-    const cnt=[0,0,0,0];roster().forEach(p=>{if(p.ans!=null&&!p.sp)cnt[p.ans]++})
+    const q=M.q,a=active(),answered=a.filter(p=>p.ans!=null).length,l=left()
+    const cnt=[0,0,0,0];roster().forEach(p=>{if(p.ans!=null)cnt[p.ans]++})
     const opts=q.o.map((t,k)=>{
-      let c='opt';if(M.ph==='rev')c+=k===q.c?' ok':' dim';if(M.peek&&k===q.c&&M.ph!=='rev')c+=' peek'
-      return `<div class="${c}"><i>${'ABCD'[k]}</i><span>${esc(t)}</span>${M.ph==='rev'&&cnt[k]?`<em>${cnt[k]}</em>`:''}</div>`
+      let c='opt';if(M.ph==='rev')c+=k===q.c?' ok':' dim';else if(M.elim.includes(k))c+=' cut';if(M.peek&&k===q.c&&M.ph!=='rev')c+=' peek'
+      const pl=M.help.plates&&M.ph!=='rev'?`<em>${M.help.plates.pct[k]}%</em>`:''
+      return `<div class="${c}"><i>${'ABCD'[k]}</i><span>${esc(t)}</span>${M.ph==='rev'&&cnt[k]?`<em>${cnt[k]}</em>`:pl}</div>`
     }).join('')
     const parar=M.i>0?LADDER[M.i-1]:0,errar=(M.i===15||M.rule==='zero')?0:Math.floor(parar/2)
     const label={q:'Respondendo',lock:M.revealing?'Revelando…':'Respostas travadas',rev:'Resposta'}[M.ph]
     const ctrl=M.ph==='q'?`<button class="gold" data-a="m-lock">Travar agora</button>`:M.ph==='lock'?`<button class="gold" data-a="m-reveal" ${M.revealing?'disabled':''}>Revelar resposta</button>`:
       (active().length&&M.i<15?`<button class="gold" data-a="m-next">Próxima pergunta</button>`:`<button class="gold" data-a="m-end">Resultado final</button>`)
-    return `<div class="stage"><div class="panel"><div class="hd"><span class="ph">Pergunta ${n} de 16 • vale ${brl(LADDER[M.i])}</span><span class="mu">${label}${M.ph==='q'?` • ${answered}/${a.length} responderam${skipped?` • ${skipped} na pergunta reserva`:''}`:''}</span>
+    return `<div class="stage"><div class="panel"><div class="hd"><span class="ph">Pergunta ${n} de 16 • ${diffOf(n)} • vale ${brl(LADDER[M.i])}</span><span class="mu">${label}${M.ph==='q'?` • ${answered}/${a.length} responderam`:''}</span>
       ${M.ph==='q'?`<div class="clock ${l<=10?'low':''}" id="clock">${Math.ceil(l)}</div>`:''}</div></div>
+      ${M.note?`<div class="banner">${esc(M.note)}</div>`:''}
       <div class="qbox">${esc(q.t)}</div><div class="opts">${opts}</div>
+      ${M.help.cards&&M.ph!=='rev'?`<div class="panel"><b>Cartas • ${esc(M.help.cards.by)} escolheu a carta ${M.help.cards.x+1}</b><div class="cardsrow">${M.help.cards.perm.map((v,x)=>`<div class="cd ${x===M.help.cards.x?'me':''}"><span>${v}</span>${x===M.help.cards.x?'<small>escolhida</small>':''}</div>`).join('')}</div><p class="mu center" style="font-size:13px;margin-top:6px">${M.help.cards.n?M.help.cards.n+' alternativa(s) errada(s) eliminada(s) para todos.':'Nenhuma alternativa foi eliminada.'}</p></div>`:''}
+      ${M.help.plates&&M.ph!=='rev'?`<div class="panel"><b>Placas da plateia • pedido por ${esc(M.help.plates.by)}</b><p class="mu" style="font-size:13px">Votos de ${M.help.plates.n} jogador(es): ${M.help.plates.pct.map((v,k)=>'ABCD'[k]+' '+v+'%').join(' · ')}</p></div>`:''}
       <div class="vals"><div><small>ACERTAR</small><b>${brl(LADDER[M.i])}</b></div><div><small>PARAR</small><b>${brl(parar)}</b></div><div><small>ERRAR</small><b>${brl(errar)}</b></div></div>
       <div class="ctrl">${ctrl}<label><input type="checkbox" id="peek" ${M.peek?'checked':''}> Ver gabarito (só aqui)</label><span style="flex:1"></span><button data-a="quit">Encerrar partida</button></div></div>`
   }
@@ -4634,7 +4770,7 @@ function startHost(){
 function startPhone(){
   const ID=myIdentity()
   let hostEl,sh,body,pill,tr=null,S=null,hideKey='',DL=0,armed=0,armSkip=0,pv=null,pending=null,connTry=0,wordDraft='',nameDraft='',cardOpen=false,cardBusy=false
-  let ME={j:0,st:'play',pr:0,a:null,sp:0,sk:3,cd:1,pl:1,el:[],fp:0,lk:0,res:''}
+  let ME={j:0,st:'play',pr:0,a:null,sk:3,cd:1,pl:1,fp:0,lk:0,res:''}
   let lastId=-1,lastG='',fbKey=''
 
   function mk(){
@@ -4674,7 +4810,7 @@ function startPhone(){
       S=m
       if(m.g==='off'){hideKey='';show();return}
       if(m.id!==lastId||m.g!==lastG){
-        if(lastId!==-1){ME.a=null;ME.sp=0;ME.el=[];ME.lk=0;ME.res='';pv=null;armed=0;armSkip=0;wordDraft='';cardOpen=false;cardBusy=false}
+        if(lastId!==-1){ME.a=null;ME.lk=0;ME.res='';pv=null;armed=0;armSkip=0;wordDraft='';cardOpen=false;cardBusy=false;clearTimeout(pending?.t);pending=null}
         lastId=m.id;lastG=m.g
       }
       if(m.ph==='q')DL=performance.now()+(m.left||0)*1000   // pular pergunta reinicia o relógio: chega num novo estado
@@ -4685,9 +4821,8 @@ function startPhone(){
       show()
     }else if(m.t==='me'&&m.to===ID.id){
       ME=Object.assign(ME,{j:m.j})
-      if(m.j){ME.st=m.st||'play';ME.pr=m.pr||0;ME.a=m.a??null;ME.sp=m.sp||0;ME.sk=m.sk??3;ME.cd=m.cd??1;ME.pl=m.pl??1;ME.el=m.el||[];ME.fp=m.fp||0;ME.lk=m.lk||0;ME.res=m.res||''}
+      if(m.j){ME.st=m.st||'play';ME.pr=m.pr||0;ME.a=m.a??null;ME.sk=m.sk??3;ME.cd=m.cd??1;ME.pl=m.pl??1;ME.fp=m.fp||0;ME.lk=m.lk||0;ME.res=m.res||''}
       if(m.need==='name')pv={k:'name'}
-      if(ME.sp)armSkip=0
       if(pending&&ME.a===pending.o){clearTimeout(pending.t);pending=null}
       if(visible())render()
     }else if(m.t==='pv'&&m.to===ID.id){
@@ -4711,24 +4846,24 @@ function startPhone(){
     if(a==='leave'){send({t:'leave'});ME.j=0;render();return}
     if(a==='ans'){
       if(ME.st!=='play'||!S||S.ph!=='q')return
-      const o=+el.dataset.o;if(ME.el.includes(o))return
-      ME.a=o;Snd.play('tap');send({t:'ans',o,sp:ME.sp?1:0});render()
-      clearTimeout(pending?.t);pending={o,t:setTimeout(()=>{if(ME.a===o)send({t:'ans',o,sp:ME.sp?1:0})},1600)}
+      const o=+el.dataset.o,qid=S.id;if((S.el||[]).includes(o))return
+      ME.a=o;Snd.play('tap');send({t:'ans',o,qid});render()
+      clearTimeout(pending?.t);pending={o,t:setTimeout(()=>{if(ME.a===o&&S&&S.id===qid)send({t:'ans',o,qid})},1600)}
       return
     }
     if(a==='stop'){
       if(!armed||Date.now()-armed>3500){armed=Date.now();armSkip=0;render();setTimeout(()=>{if(armed&&Date.now()-armed>=3400){armed=0;render()}},3500);return}
-      armed=0;send({t:'stop'});return
+      armed=0;send({t:'stop',qid:S.id});return
     }
     if(a==='skip'){
-      if(!(ME.sk>0&&!ME.sp))return
+      if(!(ME.sk>0))return
       if(!armSkip||Date.now()-armSkip>3500){armSkip=Date.now();armed=0;render();setTimeout(()=>{if(armSkip&&Date.now()-armSkip>=3400){armSkip=0;render()}},3500);return}
-      armSkip=0;cardOpen=false;pv=null;send({t:'skip'});return
+      armSkip=0;cardOpen=false;pv=null;send({t:'skip',qid:S.id});return
     }
-    if(a==='cards'){if(ME.cd>0&&!ME.sp){cardOpen=true;pv=null;armed=0;armSkip=0;render()}return}
+    if(a==='cards'){if(ME.cd>0&&!S.cards){cardOpen=true;pv=null;armed=0;armSkip=0;render()}return}
     if(a==='card-x'){cardOpen=false;render();return}
-    if(a==='card'){if(cardBusy||!(ME.cd>0))return;cardBusy=true;send({t:'help',k:'cards',x:+el.dataset.x});render();setTimeout(()=>{cardBusy=false;if(visible())render()},2500);return}
-    if(a==='plates'){send({t:'help',k:'plates'});return}
+    if(a==='card'){if(cardBusy||!(ME.cd>0))return;cardBusy=true;send({t:'help',k:'cards',x:+el.dataset.x,qid:S.id});render();setTimeout(()=>{cardBusy=false;if(visible())render()},2500);return}
+    if(a==='plates'){send({t:'help',k:'plates',qid:S.id});return}
     if(a==='let'){send({t:'let',c:el.dataset.c});Snd.play('tap');return}
     if(a==='word'){const w=wordDraft.trim();if(w.length<2)return;send({t:'word',w});wordDraft='';render();return}
   }
@@ -4748,28 +4883,34 @@ function startPhone(){
       <button class="gold" style="padding:16px;font-size:18px" data-a="join">Entrar no jogo${curName()?' como '+esc(curName()):''}</button>`
   }
   function helpsHtml(){
-    const canSkip=ME.sk>0&&!ME.sp,skipArmed=armSkip&&Date.now()-armSkip<3500,stopArmed=armed&&Date.now()-armed<3500
+    const canSkip=ME.sk>0,skipArmed=armSkip&&Date.now()-armSkip<3500,stopArmed=armed&&Date.now()-armed<3500
+    const cardsUsed=!!S.cards,platesUsed=!!S.plates
     let h=''
-    if(cardOpen&&ME.cd>0){
-      h+=`<div class="msg info"><b>Escolha uma carta</b><br>Ela esconde 0, 1, 2 ou 3 alternativas erradas, que serão cortadas.</div>
+    if(cardOpen&&ME.cd>0&&!cardsUsed){
+      return `<div class="msg info"><b>Escolha uma carta</b><br>Ela elimina 0, 1, 2 ou 3 alternativas erradas para todos.</div>
         <div class="cards">${[0,1,2,3].map(x=>`<button data-a="card" data-x="${x}" ${cardBusy?'disabled':''}>?</button>`).join('')}</div><button data-a="card-x" ${cardBusy?'disabled':''}>Cancelar</button>`
-      return h
     }
     h+=`<div class="helps"><button data-a="stop" class="${stopArmed?'armed':''}">${stopArmed?'Confirmar parada':'Parar'}</button>
       <button data-a="skip" class="${skipArmed?'armed':''}" ${canSkip?'':'disabled'}>${skipArmed?'Confirmar pulo':'Pular ('+ME.sk+')'}</button>
-      <button data-a="cards" ${ME.cd>0&&!ME.sp?'':'disabled'}>Cartas (${ME.cd})</button>
-      <button data-a="plates" style="grid-column:1/-1" ${ME.pl>0&&!ME.sp?'':'disabled'}>Placas da plateia (${ME.pl})</button></div>`
-    if(skipArmed)h+=`<div class="msg info">Pular troca a pergunta e <b>reinicia o relógio</b>. Toque de novo para confirmar.</div>`
-    if(pv?.k==='cards'){
-      const perm=Array.isArray(pv.perm)?pv.perm:[]
-      h+=`<div class="msg info">Carta ${pv.x+1}: <b>${pv.n}</b> alternativa(s) eliminada(s)${pv.n?' (cortadas abaixo).':'. Nenhuma foi cortada desta vez.'}</div>
-        <div class="cards">${perm.map((v,x)=>`<div class="c ${x===pv.x?'me':''}"><span>${v}${x===pv.x?'<small>sua carta</small>':''}</span></div>`).join('')}</div>`
+      <button data-a="cards" ${ME.cd>0&&!cardsUsed?'':'disabled'}>Cartas (${ME.cd})</button>
+      <button data-a="plates" style="grid-column:1/-1" ${ME.pl>0&&!platesUsed?'':'disabled'}>Placas da plateia (${ME.pl})</button></div>`
+    if(skipArmed)h+=`<div class="msg info">Pular troca a pergunta <b>para todos</b> e reinicia o relógio. Toque de novo para confirmar.</div>`
+    if(pv?.k==='cards'&&pv.busy)h+=`<div class="msg info">As cartas já foram usadas nesta pergunta.</div>`
+    if(pv?.k==='plates'&&pv.busy)h+=`<div class="msg info">As placas já foram usadas nesta pergunta.</div>`
+    if(pv?.k==='plates'&&pv.ok===0)h+=`<div class="msg info">Poucas respostas ainda (${pv.n}). Tente de novo em instantes.</div>`
+    return h
+  }
+  function sharedHelp(){
+    let h=''
+    if(S.cards){
+      h+=`<div class="msg info">Carta ${S.cards.x+1} (${esc(S.cards.by)}): <b>${S.cards.n}</b> alternativa(s) eliminada(s).</div>
+        <div class="cards">${S.cards.perm.map((v,x)=>`<div class="c ${x===S.cards.x?'me':''}"><span>${v}${x===S.cards.x?'<small>escolhida</small>':''}</span></div>`).join('')}</div>`
     }
-    if(pv?.k==='plates')h+=`<div class="msg info">${pv.ok?'Placas ('+pv.n+' respostas): '+pv.pct.map((v,i)=>'ABCD'[i]+' '+v+'%').join(' · '):'Poucas respostas ainda ('+pv.n+'). Tente de novo em instantes.'}</div>`
+    if(S.plates)h+=`<div class="msg info">Placas (${esc(S.plates.by)}, ${S.plates.n} votos): ${S.plates.pct.map((v,i)=>'ABCD'[i]+' '+v+'%').join(' · ')}</div>`
     return h
   }
   function renderM(){
-    const n=S.n,hdr=n>=0?`<div class="pinfo"><span>Pergunta <b>${n+1}/16</b> · vale <b>${brl(LADDER[n])}</b></span><span>Você: <b>${brl(ME.pr)}</b></span></div>`:''
+    const n=S.n,hdr=n>=0?`<div class="pinfo"><span>Pergunta <b>${n+1}/16</b> · ${diffOf(n+1)} · vale <b>${brl(LADDER[n])}</b></span><span>Você: <b>${brl(ME.pr)}</b></span></div>`:''
     let h=''
     if(S.ph==='lobby'||S.ph==='intro'){
       h=ME.j?`<div class="msg"><b>Você está no jogo!</b><br>${S.ph==='intro'?'Vai começar… boa sorte!':'Aguarde o apresentador iniciar.'}<br><span class="mu">${S.np} jogador(es)</span></div><button data-a="leave">Sair do jogo</button>`:joinBox()
@@ -4778,11 +4919,11 @@ function startPhone(){
       h=`<div class="msg ${ME.j&&ME.pr>0?'good':''}"><b>Fim de jogo!</b><br>${ME.j?`Você terminou com <b>${brl(ME.pr)}</b>${pos?` em ${pos}º lugar de ${S.pl.length}`:''}.`:'Obrigado por acompanhar!'}</div>
         <div class="panel"><b>Top 8</b><ul class="list" style="list-style:none;margin-top:6px">${(S.top||[]).map((r,i)=>`<li><span class="pos">${i+1}º</span><b>${esc(r[0])}</b><span>${brl(r[1])}</span></li>`).join('')}</ul></div>`
     }else if(S.q){
-      const useSp=ME.sp&&S.sp,q=useSp?S.sp:S.q,correct=useSp?S.sc:S.c,rev=S.ph==='rev',playing=ME.j&&ME.st==='play'
+      const q=S.q,correct=S.c,rev=S.ph==='rev',playing=ME.j&&ME.st==='play',elim=S.el||[]
       const opts=q.o.map((t,k)=>{
-        let c='popt';if(ME.el.includes(k))c+=' gone';
+        let c='popt';if(elim.includes(k)&&!rev)c+=' gone';
         if(rev){if(k===correct)c+=' ok';else if(ME.a===k&&ME.j)c+=' bad'}else if(ME.a===k&&ME.j)c+=' sel'
-        return `<button class="${c}" data-a="ans" data-o="${k}" ${!playing||S.ph!=='q'||ME.el.includes(k)?'disabled':''}><i>${'ABCD'[k]}</i><span>${esc(t)}</span></button>`
+        return `<button class="${c}" data-a="ans" data-o="${k}" ${!playing||S.ph!=='q'||elim.includes(k)?'disabled':''}><i>${'ABCD'[k]}</i><span>${esc(t)}</span></button>`
       }).join('')
       let note=''
       if(rev){
@@ -4791,9 +4932,9 @@ function startPhone(){
       }else if(S.ph==='lock')note=`<div class="msg">Respostas travadas… ${ME.a!=null&&ME.j?'sua resposta: <b>'+'ABCD'[ME.a]+'</b>. ':''}Aguarde a revelação!</div>`
       else if(!ME.j)note='<div class="msg">Partida em andamento. Entre na próxima partida.</div>'
       else if(ME.st!=='play')note=`<div class="msg">${ME.st==='stop'?'Você parou':ME.st==='out'?'Você foi eliminado':'Você terminou'} com <b>${brl(ME.pr)}</b>. Acompanhe pelo telão!</div>`
-      const timer=S.ph==='q'?`<div class="tbar"><i id="tb"></i></div><div class="pinfo"><span id="tt"></span><span>${useSp?'Pergunta reserva • relógio reiniciado':'Escolha a alternativa'}</span></div>`:''
+      const timer=S.ph==='q'?`<div class="tbar"><i id="tb"></i></div><div class="pinfo"><span id="tt"></span><span>Escolha a alternativa</span></div>`:''
       const helps=playing&&S.ph==='q'?helpsHtml():''
-      h=`${timer}<div class="pq">${esc(q.t)}</div><div class="popts">${opts}</div>${helps}${note}`
+      h=`${S.note?`<div class="msg badm"><b>${esc(S.note)}</b></div>`:''}${timer}<div class="pq">${esc(q.t)}</div><div class="popts">${opts}</div>${S.ph==='q'?sharedHelp():''}${helps}${note}`
     }else h='<div class="msg">Aguarde…</div>'
     return `${top('Quiz do Milhão')}<div class="pbody">${hdr}${h}</div>`
   }
@@ -4874,9 +5015,9 @@ function startAdmin(){
       if(!A.q)h=`<div class="msg">Quiz do Milhão • ${A.ph==='lobby'||A.ph==='intro'?'aguardando o início ('+A.np+' jogador(es)).':A.ph==='end'?'partida encerrada.':'aguardando a pergunta.'}</div>`
       else{
         const opt=(q,id)=>q.o.map((t,k)=>`<div class="aopt ${k===q.c?'ok':''}"><i>${'ABCD'[k]}</i><span>${esc(t)}${k===q.c?' <b>✓ resposta</b>':''}</span></div>`).join('')
-        h=`<div class="pinfo"><span>Pergunta <b>${A.n}/16</b></span><span id="adt"></span></div>
+        h=`<div class="pinfo"><span>Pergunta <b>${A.n}/16</b> · ${diffOf(A.n)}</span><span id="adt"></span></div>
           <div class="pq">${esc(A.q.t)}</div>${opt(A.q)}
-          ${A.sp?`<div class="msg info"><b>Pergunta reserva</b> (se alguém pular)</div><div class="pq" style="font-size:16px">${esc(A.sp.t)}</div>${opt(A.sp)}`:''}`
+`
       }
     }else{
       if(A.ph==='idle'||!A.word)h=`<div class="msg">Forca • aguardando a primeira palavra (${A.np} jogador(es)).</div>`
