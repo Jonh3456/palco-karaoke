@@ -3725,8 +3725,8 @@ select(tracks[0]);restore()
 /* =====================================================================
    PALCO • JOGOS  (módulo independente)
    - Quiz do Milhão (perguntas originais no formato do programa)
-   - Forca (a plateia digita letras no celular)
-   Entra no app com UMA linha (tag script apontando para ./jogos.js).
+   - Forca (a plateia digita letras no celular), com dicas do apresentador
+   - Painel do administrador (celular separado) para ver a resposta em privado
    Usa a mesma sala (?sala=…) em um canal próprio. Não altera o karaokê.
    ===================================================================== */
 (function(){
@@ -3737,7 +3737,8 @@ window.__palcoJogos=true
 const QS=new URLSearchParams(location.search)
 const ROOM=(QS.get('sala')||'').replace(/[^\w-]/g,'').slice(0,64)
 const REMOTE=!!QS.get('controle')
-const MODE=QS.get('pjmode')||(ROOM?'phone':REMOTE?'none':'host')
+const ADMTOK=(QS.get('pjadmin')||'').toLowerCase().replace(/[^a-z0-9]/g,'').slice(0,32)
+const MODE=QS.get('pjmode')||(ADMTOK.length>=12?'admin':ROOM?'phone':REMOTE?'none':'host')
 if(MODE==='none')return
 const FORCE_LOCAL=QS.get('pjlocal')==='1'
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}}
@@ -3749,6 +3750,7 @@ const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(M
 const LADDER=[1000,2000,3000,4000,5000,10000,20000,30000,40000,50000,100000,200000,300000,400000,500000,1000000]
 const brl=n=>n>=1e6?'R$ 1 milhão':'R$ '+Number(n||0).toLocaleString('pt-BR')
 const cleanName=s=>String(s||'').replace(/[\u0000-\u001f<>]/g,'').replace(/\s+/g,' ').trim().slice(0,20)
+const cleanText=(s,n)=>String(s||'').replace(/[\u0000-\u001f<>]/g,' ').replace(/\s+/g,' ').trim().slice(0,n)
 const norm=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase()
 const LET='ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('')
 
@@ -3836,13 +3838,38 @@ const DEFAULT_BANK=[
 [16,'Em que ano foi fundada a cidade de São Paulo?','1554','1500','1532','1565'],
 [16,'Qual constante matemática é aproximadamente igual a 2,718?','Número de Euler (e)','Pi','Razão áurea','Raiz de 2']
 ]
+/* [categoria, palavra, frase-pista] */
 const FORCA=[
-['Fruta','ABACAXI'],['Fruta','MELANCIA'],['Fruta','MORANGO'],['Fruta','CARAMBOLA'],['Fruta','GOIABA'],
-['Animal','CROCODILO'],['Animal','BORBOLETA'],['Animal','ORNITORRINCO'],['Animal','TARTARUGA'],['Animal','PAPAGAIO'],
-['País','ARGENTINA'],['País','AUSTRÁLIA'],['País','PORTUGAL'],['País','MOÇAMBIQUE'],['País','ALEMANHA'],
-['Objeto','GELADEIRA'],['Objeto','LIQUIDIFICADOR'],['Objeto','VENTILADOR'],['Objeto','GUARDA-ROUPA'],['Objeto','CAFETEIRA'],
-['Cidade brasileira','FLORIANÓPOLIS'],['Cidade brasileira','CURITIBA'],['Cidade brasileira','FORTALEZA'],['Cidade brasileira','MANAUS'],['Cidade brasileira','RESENDE'],
-['Karaokê','MICROFONE'],['Karaokê','REFRÃO'],['Karaokê','AFINAÇÃO'],['Karaokê','PLAYBACK'],['Karaokê','SERTANEJO']
+['Fruta','ABACAXI','Tem uma coroa de folhas e a casca cheia de "olhos".'],
+['Fruta','MELANCIA','Grande, verde por fora e vermelha por dentro, com sementes pretas.'],
+['Fruta','MORANGO','Pequena e vermelha, com sementinhas por fora. Combina com chantilly.'],
+['Fruta','CARAMBOLA','Ao cortar em fatias, o formato lembra uma estrela.'],
+['Fruta','GOIABA','Pode ter a polpa vermelha ou branca e dá nome a um doce em barra.'],
+['Animal','CROCODILO','Réptil de mandíbula forte que vive em rios e pântanos.'],
+['Animal','BORBOLETA','Nasce de uma lagarta e tem asas coloridas.'],
+['Animal','ORNITORRINCO','Mamífero que bota ovos e tem um bico parecido com o de um pato.'],
+['Animal','TARTARUGA','Carrega a casa nas costas e anda devagar.'],
+['Animal','PAPAGAIO','Ave colorida que consegue imitar a voz humana.'],
+['País','ARGENTINA','Vizinho do Brasil, famoso pelo tango e pelo Obelisco de Buenos Aires.'],
+['País','AUSTRÁLIA','País-continente onde vivem cangurus e coalas.'],
+['País','PORTUGAL','País europeu que fala português. A capital é Lisboa.'],
+['País','MOÇAMBIQUE','País africano de língua portuguesa, banhado pelo Oceano Índico.'],
+['País','ALEMANHA','País europeu cuja capital é Berlim.'],
+['Objeto','GELADEIRA','Eletrodoméstico que mantém os alimentos frios.'],
+['Objeto','LIQUIDIFICADOR','Usado para bater vitaminas e sucos.'],
+['Objeto','VENTILADOR','Aparelho com hélices que ajuda a refrescar no calor.'],
+['Objeto','GUARDA-ROUPA','Móvel do quarto onde ficam guardadas as roupas.'],
+['Objeto','CAFETEIRA','Aparelho que prepara a bebida preferida de quem acorda cedo.'],
+['Cidade brasileira','FLORIANÓPOLIS','Capital de Santa Catarina, conhecida como Ilha da Magia.'],
+['Cidade brasileira','CURITIBA','Capital do Paraná, famosa pelo Jardim Botânico.'],
+['Cidade brasileira','FORTALEZA','Capital do Ceará, com praias como a do Futuro.'],
+['Cidade brasileira','MANAUS','Capital do Amazonas, onde fica o Teatro Amazonas.'],
+['Cidade brasileira','RESENDE','Cidade fluminense do Vale do Paraíba, sede da Academia Militar das Agulhas Negras.'],
+['Karaokê','MICROFONE','Você segura para cantar e ser ouvido.'],
+['Karaokê','REFRÃO','A parte da música que se repete e todo mundo canta junto.'],
+['Karaokê','AFINAÇÃO','Cantar nas notas certas, sem desafinar.'],
+['Karaokê','PLAYBACK','O acompanhamento instrumental, sem a voz principal.'],
+['Karaokê','SERTANEJO','Estilo musical brasileiro de duplas, muito pedido em karaokês.']
 ]
 function parseBank(text){
   const ok=[],bad=[]
@@ -3936,13 +3963,14 @@ const Snd=(()=>{
     card(t){noise(t,.05,{g:.2,f:3000});noise(t+.09,.05,{g:.2,f:3500});tone(784,t+.18,.25,{type:'triangle',g:.18})},
     plates(t){[523,659,784].forEach((f,i)=>tone(f,t+i*.1,.18,{type:'triangle',g:.18}))},
     million(t){
-      for(let k=0;k<4;k++){const b=[N.C4,N.E4,N.G4,N.C5][k]*(k===3?1:1);brass(b,t+k*.22,.3,.1)}
-      [[N.C5,N.E5,N.G5],[N.D5,N.G5,N.B4*2],[N.C5,N.E5,N.G5*1,N.C6]].forEach((ch,i)=>ch.forEach(f=>brass(f,t+1+i*.8,.9,.07)))
+      for(let k=0;k<4;k++){const b=[N.C4,N.E4,N.G4,N.C5][k];brass(b,t+k*.22,.3,.1)}
+      [[N.C5,N.E5,N.G5],[N.D5,N.G5,N.B4*2],[N.C5,N.E5,N.G5,N.C6]].forEach((ch,i)=>ch.forEach(f=>brass(f,t+1+i*.8,.9,.07)))
       for(let i=0;i<12;i++)tone(1500+Math.random()*3000,t+1+i*.25,.2,{g:.05});applause(t+1,5.5,.16);noise(t+1,1,{g:.15,f:6000,type:'highpass'})
     },
     end(t){[N.G4,N.C5,N.E5,N.G5].forEach((f,i)=>brass(f,t+i*.16,.5,.08));applause(t+.4,2,.1)},
     letterOk(t){tone(784,t,.1,{type:'triangle',g:.2});tone(1047,t+.08,.2,{type:'triangle',g:.18})},
     letterBad(t){tone(180,t,.28,{type:'sawtooth',g:.14,lp:500,f2:120})},
+    hint(t){tone(988,t,.12,{type:'triangle',g:.16});tone(1319,t+.12,.2,{type:'triangle',g:.14})},
     hangWin(t){S.correct(t)},
     hangLose(t){S.wrong(t)}
   }
@@ -3950,10 +3978,11 @@ const Snd=(()=>{
     if(!on)return;const c=ensure();if(!c||!S[name])return
     try{S[name](c.currentTime+.02,arg)}catch{}
   }
-  function loop(fn,ms){stopLoop();loopFn=fn;(function go(){if(loopFn!==fn)return;const w=fn();if(w==null)return;loopT=setTimeout(go,w)})()}
+  function loop(fn){stopLoop();loopFn=fn;(function go(){if(loopFn!==fn)return;const w=fn();if(w==null)return;loopT=setTimeout(go,w)})()}
   function stopLoop(){clearTimeout(loopT);loopFn=null}
   return {
-    play,loop,stopLoop,unlock:ensure,_test(){const c=ensure();if(!c)return 'sem audio';const bad=[];for(const k of Object.keys(S)){try{S[k](c.currentTime+.01,true)}catch(e){bad.push(k+': '+e.message)}}return bad},
+    play,loop,stopLoop,unlock:ensure,
+    _test(){const c=ensure();if(!c)return 'sem audio';const bad=[];for(const k of Object.keys(S)){try{S[k](c.currentTime+.01,true)}catch(e){bad.push(k+': '+e.message)}}return bad},
     get on(){return on},
     set on(v){on=!!v;LS.set('pj-snd',on);if(!on)stopLoop()}
   }
@@ -3988,20 +4017,21 @@ async function openTransport(key,onMsg){
 const CSS=`
 :host{all:initial}
 *{box-sizing:border-box;margin:0;padding:0}
-.pj{--red:#e50914;--red2:#b20710;--acc:#ff5a63;--bg:#141414;--card:#181818;--card2:#232323;--line:#2f2f2f;--ok:#46d369;--bad:#e50914;--mu:#b3b3b3;--gold:#ff5a63;
+.pj{--red:#e50914;--red2:#b20710;--acc:#ff5a63;--bg:#141414;--card:#181818;--card2:#232323;--line:#2f2f2f;--ok:#46d369;--mu:#b3b3b3;
  font-family:"Helvetica Neue",Helvetica,Arial,system-ui,sans-serif;color:#fff;-webkit-font-smoothing:antialiased;
  background:radial-gradient(ellipse at 85% -10%,#e5091440 0,transparent 55%),radial-gradient(ellipse at 5% 110%,#5b1d8a50,transparent 60%),#141414;min-height:100%;width:100%}
 .pj button{font:inherit;color:inherit;cursor:pointer;border:0;background:#ffffff1a;border-radius:4px;padding:10px 16px;font-weight:700}
 .pj button:hover{background:#ffffff33}
 .pj button:disabled{opacity:.4;cursor:not-allowed}
 .pj button:focus-visible,.pj input:focus-visible,.pj select:focus-visible,.pj textarea:focus-visible{outline:2px solid #fff;outline-offset:2px}
-.pj .gold{background:var(--red);color:#fff;box-shadow:none}
+.pj .gold{background:var(--red);color:#fff}
 .pj .gold:hover{background:#f6121d}
 .pj .red{background:var(--red)}.pj .red:hover{background:#f6121d}
 .pj select,.pj input,.pj textarea{font:inherit;color:#fff;background:#0d0d0d;border:1px solid #4a4a4a;border-radius:4px;padding:9px 11px}
 .host{position:absolute;inset:0;overflow:auto;display:flex;flex-direction:column}
 .bar{display:flex;align-items:center;gap:8px;padding:10px 4%;background:linear-gradient(#000f,#000c);backdrop-filter:blur(8px);border-bottom:1px solid #222;flex-wrap:wrap;position:sticky;top:0;z-index:5}
 .bar .sp{flex:1}
+.bar button{padding:8px 12px;font-size:14px}
 .logo{font-weight:900;font-size:22px;letter-spacing:.06em;color:var(--red);text-transform:uppercase;margin-right:10px}
 .tab{background:transparent!important;border:0!important;color:#e5e5e5;border-radius:0!important;padding:8px 4px!important;font-weight:500!important;font-size:15px;border-bottom:3px solid transparent!important}
 .tab:hover{color:#b3b3b3}
@@ -4011,7 +4041,7 @@ const CSS=`
 .conn{font-size:12px;color:var(--mu)}.conn b{color:var(--ok)}.conn b.off{color:#f5c26b}
 .main{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:16px;padding:20px 4%;flex:1;align-items:start}
 .stage{display:flex;flex-direction:column;gap:14px;min-width:0}
-.panel{background:var(--card);border:0;border-radius:6px;padding:14px}
+.panel{background:var(--card);border-radius:6px;padding:14px}
 .panel>b{display:block;margin-bottom:8px;font-size:18px;color:#fff}
 .hd{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .hd .ph{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--acc);font-weight:800}
@@ -4020,7 +4050,7 @@ const CSS=`
 @keyframes pulse{to{transform:scale(1.08)}}
 .qbox{font-size:clamp(20px,2.6vw,36px);font-weight:800;line-height:1.25;padding:24px 28px;border-radius:6px;background:linear-gradient(135deg,#2a0a10,#181818 55%,#1d1030);border-left:6px solid var(--red);text-align:center;min-height:120px;display:grid;place-items:center;text-shadow:0 2px 12px #0008}
 .opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.opt{display:flex;align-items:center;gap:12px;padding:14px 18px;border-radius:6px;background:var(--card2);font-size:clamp(16px,1.7vw,24px);font-weight:700;min-height:62px;position:relative;border:2px solid transparent;transition:background .2s}
+.opt{display:flex;align-items:center;gap:12px;padding:14px 18px;border-radius:6px;background:var(--card2);font-size:clamp(16px,1.7vw,24px);font-weight:700;min-height:62px;position:relative;border:2px solid transparent}
 .opt i{font-style:normal;color:#fff;font-weight:900;min-width:30px;height:30px;border-radius:4px;background:var(--red);display:grid;place-items:center;font-size:16px}
 .opt em{margin-left:auto;font-style:normal;background:#000a;border-radius:20px;padding:2px 10px;font-size:14px}
 .opt.ok{border-color:var(--ok);background:#12391f;animation:glow .8s 3}
@@ -4067,15 +4097,26 @@ const CSS=`
 .used span{width:32px;height:32px;display:grid;place-items:center;border-radius:4px;background:#2a2a2a;font-weight:800;color:#777}
 .used span.bad{background:var(--red);color:#fff}.used span.ok{background:#1d6b35;color:#fff}
 .gallows{width:min(240px,60%);margin:0 auto;display:block}
+.hints{display:flex;flex-direction:column;gap:6px;margin-top:12px}
+.hints .h{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:6px;background:#0d0d0d;border-left:4px solid #f5c26b;font-size:16px;line-height:1.35;animation:pop .3s}
+.hints .h i{font-style:normal;color:#f5c26b;font-weight:900}
+.peekbox{display:flex;flex-direction:column;gap:4px;padding:12px 14px;border-radius:6px;background:#0d0d0d;border:2px dashed var(--ok)}
+.peekbox small{color:var(--mu);font-size:12px;line-height:1.4}
+.peekbox b{font-size:26px;letter-spacing:.14em;color:var(--ok)}
+.hintrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.hintrow input{flex:1;min-width:180px}
 .modal{position:fixed;inset:0;background:#000c;backdrop-filter:blur(4px);display:none;place-items:center;z-index:20;padding:16px}
 .modal.on{display:grid}
 .box{background:var(--card);border:1px solid #333;border-radius:8px;padding:18px;width:min(720px,100%);max-height:92vh;overflow:auto;display:flex;flex-direction:column;gap:10px}
 .box textarea{width:100%;min-height:200px;font-family:ui-monospace,Consolas,monospace;font-size:13px}
 .box h3{color:#fff;font-size:22px}.box p,.box li{font-size:13px;color:#cfcfcf;line-height:1.45}
 .box code{background:#000a;padding:1px 6px;border-radius:4px}
+.box .qrbox{width:min(220px,70%);margin:0 auto;background:#fff;padding:10px;border-radius:8px}
+.box .qrbox svg{width:100%;height:auto;display:block}
+.box .linkrow{display:flex;gap:8px}.box .linkrow input{flex:1;min-width:0;font-size:12px}
 .toast{font-family:system-ui,sans-serif;position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#fff;color:#000;font-weight:700;border-radius:6px;padding:10px 18px;z-index:30;display:none;max-width:92vw;text-align:center}
 @media(max-width:900px){.main{grid-template-columns:1fr;padding:14px 4%}.opts{grid-template-columns:1fr}.clock{font-size:32px;width:62px;height:62px}.logo{display:none}}
-/* celular da plateia */
+/* celular da plateia / painel do admin */
 .phone{position:absolute;inset:0;overflow:auto;display:flex;flex-direction:column;padding:0 0 18px}
 .ptop{display:flex;align-items:center;gap:8px;padding:10px 12px;background:#000;position:sticky;top:0;z-index:3;border-bottom:1px solid #222}
 .ptop b{flex:1;color:var(--red);font-size:16px;font-weight:900;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -4096,15 +4137,26 @@ const CSS=`
 .popt.gone{opacity:.25;text-decoration:line-through}
 .helps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .helps button{padding:10px 6px;font-size:13px}
+.helps button.armed{background:var(--red)}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.cards button{aspect-ratio:3/4;font-size:28px;font-weight:900;background:linear-gradient(135deg,#b20710,#5a0d12);border:2px solid #ffffff55;border-radius:8px}
+.cards .c{aspect-ratio:3/4;display:grid;place-items:center;font-size:30px;font-weight:900;border-radius:8px;background:#232323;color:#8a8a8a}
+.cards .c.me{background:#fff;color:#000;border:2px solid var(--red)}
+.cards .c small{display:block;font-size:11px;font-weight:700;margin-top:2px}
 .msg{padding:14px;border-radius:6px;background:var(--card2);text-align:center;font-size:16px;line-height:1.4}
 .msg b{color:#fff}
 .msg.good{background:#12391f;border-left:5px solid var(--ok)}.msg.badm{background:#4a0b10;border-left:5px solid var(--red)}
+.msg.info{border-left:5px solid #f5c26b}
 .kb{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
 .kb button{padding:11px 0;font-size:17px;border-radius:4px;background:var(--card2)}
 .kb button.used{opacity:.25}
 .wordin{display:flex;gap:8px}.wordin input{flex:1;text-transform:uppercase;font-size:16px;min-width:0}
 .pname{display:flex;flex-direction:column;gap:8px}
 .pname input{font-size:18px}
+.answer{font-size:clamp(28px,8vw,44px);font-weight:900;text-align:center;letter-spacing:.12em;color:var(--ok);padding:18px 10px;border-radius:6px;background:#0d0d0d;border:2px dashed var(--ok);word-break:break-word}
+.aopt{display:flex;gap:10px;align-items:center;padding:12px;border-radius:6px;background:var(--card2);font-size:16px}
+.aopt i{font-style:normal;font-weight:900;min-width:26px;height:26px;border-radius:4px;background:var(--red);display:grid;place-items:center;font-size:14px}
+.aopt.ok{background:#12391f;border:2px solid var(--ok)}.aopt.ok i{background:var(--ok);color:#04210f}
 `
 
 /* ---------- identidade ---------- */
@@ -4114,20 +4166,24 @@ function myIdentity(){
   if(!name)name=cleanName(QS.get('pjname')||LS.get('pj-name',''))
   return {id,name}
 }
+function adminToken(){
+  let t=LS.get('pj-admtok',null);if(!t||!/^[a-z0-9]{12,32}$/.test(t)){t=rid(16);LS.set('pj-admtok',t)}
+  return t
+}
 
 /* =====================================================================
    PALCO (host): tela "Jogos"
    ===================================================================== */
 function startHost(){
-  let hostEl=null,sh=null,app=null,modal=null,toastEl=null,tr=null,key=null,openFlag=false,game='m',keyPoll=null
+  let hostEl=null,sh=null,app=null,modal=null,toastEl=null,tr=null,admTr=null,key=null,openFlag=false,game='m',keyPoll=null,hintDraft=''
   const players=new Map()
   const M={ph:'lobby',i:-1,q:null,sp:null,id:0,t0:0,dur:45,deadline:0,rule:'half',peek:false,revealing:false,lastSec:-1}
-  const F={ph:'idle',round:0,word:'',nw:'',hint:'',used:[],wrong:[],errs:0,max:6,locked:new Set(),won:false,seen:new Set()}
+  const F={ph:'idle',round:0,word:'',nw:'',hint:'',clue:'',hints:[],hintN:0,peek:false,used:[],wrong:[],errs:0,max:6,locked:new Set(),won:false,seen:new Set()}
   let tickT=null,bcT=0,introT=null
 
   const roster=()=>[...players.values()]
   const active=()=>roster().filter(p=>p.st==='play')
-  const toast=t=>{if(!toastEl)return;toastEl.textContent=t;toastEl.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>toastEl.style.display='none',3000)}
+  const toast=t=>{if(!toastEl)return;toastEl.textContent=t;toastEl.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>toastEl.style.display='none',3200)}
 
   function ranking(){
     const r=roster()
@@ -4153,10 +4209,21 @@ function startHost(){
         c:rev&&M.q?M.q.c:null,sc:rev&&M.sp?M.sp.c:null,
         pl:rk.map(p=>[p.id,p.st,p.prize||0,rev?(p.res||''):'']),top:rk.slice(0,8).map(p=>[p.name,p.prize||0,p.st])}
     }
-    return {t:'st',g:'f',ph:F.ph,id:F.round,np,hint:F.hint,mask:maskOf(),used:F.used,wrong:F.wrong,errs:F.errs,max:F.max,won:F.won,
+    return {t:'st',g:'f',ph:F.ph,id:F.round,np,hint:F.hint,mask:maskOf(),used:F.used,wrong:F.wrong,errs:F.errs,max:F.max,won:F.won,hints:F.hints.map(h=>h.t),
       word:F.ph==='end'?F.word:null,pl:rk.map(p=>[p.id,p.fp||0]),top:rk.slice(0,8).map(p=>[p.name,p.fp||0])}
   }
-  function bcast(){send(snap())}
+  /* estado privado, enviado só pelo canal secreto do administrador */
+  function admSnap(){
+    if(!openFlag)return {t:'adm',g:'off'}
+    if(game==='m'){
+      const show=M.q&&['q','lock','rev'].includes(M.ph)
+      return {t:'adm',g:'m',ph:M.ph,n:M.i+1,np:players.size,left:M.ph==='q'?left():0,
+        q:show?{t:M.q.t,o:M.q.o,c:M.q.c}:null,sp:show&&M.sp?{t:M.sp.t,o:M.sp.o,c:M.sp.c}:null}
+    }
+    return {t:'adm',g:'f',ph:F.ph,np:players.size,word:F.ph==='idle'?null:F.word,cat:F.hint,clue:F.clue,hints:F.hints.map(h=>h.t),hintN:F.hintN,errs:F.errs,max:F.max,canHint:F.ph==='play'}
+  }
+  function admSend(){if(admTr)admTr.send(admSnap())}
+  function bcast(){send(snap());admSend()}
   function bcastSoon(){clearTimeout(bcT);bcT=setTimeout(bcast,350)}
 
   /* ----- jogadores ----- */
@@ -4194,7 +4261,7 @@ function startHost(){
     Snd.loop(()=>{if(!openFlag||M.ph!=='q')return null;const l=left();Snd.play('beat',l<10);return l<10?560:l<20?800:1000})
     bcast();render()
   }
-  function mLock(why){
+  function mLock(){
     if(M.ph!=='q')return
     M.ph='lock';Snd.stopLoop();Snd.play('lock');bcast();render()
   }
@@ -4209,7 +4276,7 @@ function startHost(){
     for(const p of active()){
       if(p.ans==null){p.st='stop';p.res='timeout';continue}
       const right=p.ans===(p.sp?M.sp.c:M.q.c)
-      if(right){anyOk=true;p.res='ok';p.tt+=Math.max(0,((p.at||M.deadline)-M.t0)/1000);const prev=p.prize;p.prize=LADDER[i];if(i===15){p.st='won';million=true}}
+      if(right){anyOk=true;p.res='ok';p.tt+=Math.max(0,((p.at||M.deadline)-M.t0)/1000);p.prize=LADDER[i];if(i===15){p.st='won';million=true}}
       else{p.res='bad';p.st='out';p.prize=(i===15||M.rule==='zero')?0:Math.floor(p.prize/2)}
     }
     M.ph='rev';bcast()
@@ -4222,25 +4289,45 @@ function startHost(){
   function maybeAutoLock(){
     const a=active();if(M.ph!=='q')return
     if(!a.length||a.every(p=>p.ans!=null)){
-      clearTimeout(maybeAutoLock.t);maybeAutoLock.t=setTimeout(()=>{if(M.ph==='q'&&active().every(p=>p.ans!=null))mLock('all')},a.length?2000:900)}
+      clearTimeout(maybeAutoLock.t);maybeAutoLock.t=setTimeout(()=>{if(M.ph==='q'&&active().every(p=>p.ans!=null))mLock()},a.length?2000:900)}
   }
 
   /* ----- Forca ----- */
   function maskOf(){
     if(!F.word)return []
     const used=new Set(F.used)
-    return [...F.word].map((ch,i)=>{const n=norm(ch);if(!/[A-Z]/.test(n))return ch;return (F.ph==='end'||used.has(n))?ch:'_'})
+    return [...F.word].map(ch=>{const n=norm(ch);if(!/[A-Z]/.test(n))return ch;return (F.ph==='end'||used.has(n))?ch:'_'})
   }
-  function hiddenCount(){return F.nw.split('').filter(c=>/[A-Z]/.test(c)&&!F.used.includes(c)).length}
+  const hiddenLetters=()=>[...new Set(F.nw.split('').filter(c=>/[A-Z]/.test(c)&&!F.used.includes(c)))]
   function fStart(){
     Snd.unlock()
     let pool=FORCA.filter(w=>!F.seen.has(w[1]));if(!pool.length){F.seen.clear();pool=FORCA}
     const w=pool[Math.floor(Math.random()*pool.length)];F.seen.add(w[1])
-    Object.assign(F,{ph:'play',round:F.round+1,word:w[1],nw:norm(w[1]),hint:w[0],used:[],wrong:[],errs:0,won:false});F.locked.clear()
+    Object.assign(F,{ph:'play',round:F.round+1,word:w[1],nw:norm(w[1]),hint:w[0],clue:w[2]||'',hints:[],hintN:0,peek:false,used:[],wrong:[],errs:0,won:false});F.locked.clear()
     Snd.play('question');bcast();render()
   }
   function fFinish(won){
     F.ph='end';F.won=won;Snd.play(won?'hangWin':'hangLose');bcast();render()
+  }
+  /* dica automática: 1) frase-pista  2) e 3) revelam uma letra */
+  function fHint(){
+    if(F.ph!=='play')return toast('Comece uma palavra primeiro.')
+    if(F.hints.length>=6)return toast('Limite de 6 dicas nesta rodada.')
+    if(F.hintN===0){F.hints.push({t:F.clue||('A palavra tem '+F.nw.replace(/[^A-Z]/g,'').length+' letras.')});F.hintN++}
+    else if(F.hintN<3){
+      const c=hiddenLetters()
+      if(c.length<=2)return toast('Restam poucas letras: sem mais dicas automáticas.')
+      const L=c[Math.floor(Math.random()*c.length)];F.used.push(L);F.hints.push({t:'Uma letra foi revelada: '+L});F.hintN++
+    }else return toast('Dicas automáticas esgotadas. Escreva uma dica própria.')
+    Snd.play('hint');bcast();render()
+  }
+  function fHintText(v){
+    const t=cleanText(v,120)
+    if(!t)return toast('Digite a dica.')
+    if(F.ph!=='play')return toast('Comece uma palavra primeiro.')
+    if(F.hints.length>=6)return toast('Limite de 6 dicas nesta rodada.')
+    if(norm(t).replace(/[^A-Z]/g,'').includes(F.nw.replace(/[^A-Z]/g,'')))return toast('Essa dica contém a resposta. Reescreva.')
+    F.hints.push({t});Snd.play('hint');hintDraft='';bcast();render()
   }
   function fLetter(p,c){
     if(F.ph!=='play'||!LET.includes(c))return
@@ -4249,7 +4336,7 @@ function startHost(){
     const occ=F.nw.split('').filter(x=>x===c).length
     if(occ){p.fp=(p.fp||0)+10*occ;Snd.play('letterOk')}
     else{F.wrong.push(c);F.errs++;Snd.play('letterBad')}
-    if(F.nw.split('').every(x=>!/[A-Z]/.test(x)||F.used.includes(x))){p.fp+=20;return fFinish(true)}
+    if(!hiddenLetters().length){p.fp+=20;return fFinish(true)}
     if(F.errs>=F.max)return fFinish(false)
     me(p);bcast();render()
   }
@@ -4257,7 +4344,7 @@ function startHost(){
     if(F.ph!=='play'||F.locked.has(p.id))return
     const g=norm(w).replace(/[^A-Z]/g,''),t=F.nw.replace(/[^A-Z]/g,'')
     if(!g)return
-    if(g===t){p.fp=(p.fp||0)+30+10*hiddenCount();F.used=[...new Set([...F.used,...F.nw.split('').filter(x=>/[A-Z]/.test(x))])];return fFinish(true)}
+    if(g===t){p.fp=(p.fp||0)+30+10*hiddenLetters().length;F.used=[...new Set([...F.used,...F.nw.split('').filter(x=>/[A-Z]/.test(x))])];return fFinish(true)}
     F.locked.add(p.id);p.fp=Math.max(0,(p.fp||0)-10);Snd.play('letterBad');me(p);bcast();render()
   }
 
@@ -4277,18 +4364,28 @@ function startHost(){
         const o=m.o;if(!Number.isInteger(o)||o<0||o>3||p.elim.includes(o)||!!m.sp!==p.sp)return me(p)
         p.ans=o;p.at=now;me(p);render();maybeAutoLock()
       }else if(m.t==='stop'){p.st='stop';p.res='stop';Snd.play('stop');me(p);render();maybeAutoLock()}
-      else if(m.t==='skip'){if(p.skips>0&&!p.sp){p.sp=true;p.skips--;p.ans=null;p.elim=[];Snd.play('skip')}me(p);render()}
+      else if(m.t==='skip'){
+        if(p.skips>0&&!p.sp){
+          p.sp=true;p.skips--;p.ans=null;p.elim=[]
+          /* a pergunta reserva ganha o relógio inteiro de novo (vale para a sala toda) */
+          M.deadline=Date.now()+M.dur*1000;M.lastSec=-1
+          Snd.play('skip');toast(p.name+' pulou a pergunta • relógio reiniciado');bcast()
+        }
+        me(p);render()
+      }
       else if(m.t==='help'){
         if(p.sp)return me(p)
         if(m.k==='cards'&&p.cards>0){
-          p.cards--;const k=[0,1,2,3][Math.floor(Math.random()*4)]
-          const wrong=[0,1,2,3].filter(x=>x!==M.q.c);p.elim=shuffle(wrong).slice(0,k)
+          const x=m.x;if(!Number.isInteger(x)||x<0||x>3)return me(p)
+          const perm=shuffle([0,1,2,3]),k=perm[x]   // 4 cartas viradas: valores 0, 1, 2 e 3 embaralhados
+          p.cards--
+          const wrong=[0,1,2,3].filter(o=>o!==M.q.c);p.elim=shuffle(wrong).slice(0,k)
           if(p.ans!=null&&p.elim.includes(p.ans))p.ans=null
-          Snd.play('card');me(p);send({t:'pv',to:id,k:'cards',n:k});render()
+          Snd.play('card');me(p);send({t:'pv',to:id,k:'cards',n:k,x,perm});render()
         }else if(m.k==='plates'&&p.plates>0){
-          const others=active().filter(x=>x.id!==id&&x.ans!=null&&!x.sp)
+          const others=active().filter(o=>o.id!==id&&o.ans!=null&&!o.sp)
           if(others.length<3){send({t:'pv',to:id,k:'plates',ok:0,n:others.length});return}
-          p.plates--;const c=[0,0,0,0];others.forEach(x=>c[x.ans]++)
+          p.plates--;const c=[0,0,0,0];others.forEach(o=>c[o.ans]++)
           const pct=c.map(v=>Math.round(v*100/others.length));Snd.play('plates')
           me(p);send({t:'pv',to:id,k:'plates',ok:1,pct,n:others.length})
         }
@@ -4298,6 +4395,12 @@ function startHost(){
       else if(m.t==='word'&&typeof m.w==='string')fWord(p,m.w.slice(0,40))
     }
   }
+  /* comandos do celular do administrador (canal secreto) */
+  function onAdm(m){
+    if(!openFlag||!m||typeof m!=='object')return
+    if(m.t==='a-hello')return admSend()
+    if(game==='f'){if(m.t==='a-hint')return fHint();if(m.t==='a-text'&&typeof m.v==='string')return fHintText(m.v)}
+  }
 
   /* ----- interface ----- */
   function mkRoot(){
@@ -4305,8 +4408,10 @@ function startHost(){
     document.body.append(hostEl);sh=hostEl.attachShadow({mode:'open'})
     sh.innerHTML='<style>'+CSS+'</style><div class="pj"><div class="host" id="app"></div></div><div class="pj" style="min-height:0;background:none"><div class="modal" id="modal"></div></div><div class="toast" id="toast" role="status"></div>'
     app=sh.getElementById('app');modal=sh.getElementById('modal');toastEl=sh.getElementById('toast')
-    ;['keydown','keyup','keypress'].forEach(ev=>sh.addEventListener(ev,e=>e.stopPropagation()))
+    ;['keydown','keyup','keypress'].forEach(ev=>sh.addEventListener(ev,e=>{if(e.key==='Escape'&&modal.classList.contains('on')){modal.classList.remove('on');e.preventDefault()}e.stopPropagation()}))
     sh.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled)act(b.dataset.a,b)})
+    sh.addEventListener('input',e=>{if(e.target.id==='hintTxt')hintDraft=e.target.value})
+    sh.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='hintTxt'){e.preventDefault();fHintText(hintDraft)}})
     sh.addEventListener('change',e=>{
       const t=e.target
       if(t.id==='selDur'){M.dur=+t.value||45;LS.set('pj-dur',M.dur)}
@@ -4317,6 +4422,22 @@ function startHost(){
     document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal?.classList.contains('on'))modal.classList.remove('on')})
     document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&openFlag&&hostEl)hostEl.style.display='block'})
   }
+  function adminUrl(){
+    const u=new URL(location.href);u.search='';u.hash=''
+    u.searchParams.set('sala',key||'admin');u.searchParams.set('pjadmin',adminToken())
+    return u.toString()
+  }
+  function openAdmin(){
+    const url=adminUrl()
+    let qr='';try{if(typeof qrMarkup==='function')qr=qrMarkup(url)}catch{}
+    modal.innerHTML=`<div class="box pj" style="background:#181818"><h3>Painel do administrador</h3>
+      <p>Abra este link no <b>seu celular</b> (não o do telão). Ele mostra a resposta da pergunta ou a palavra da Forca em privado e permite dar dicas, sem aparecer para os jogadores.</p>
+      ${qr?`<div class="qrbox">${qr}</div>`:''}
+      <div class="linkrow"><input id="admLink" readonly value="${esc(url)}" aria-label="Link do painel do administrador"><button data-a="adm-copy">Copiar</button></div>
+      <p>Guarde este link para você. Quem tiver o link vê as respostas.</p>
+      <div class="row2"><button data-a="bank-x">Fechar</button></div></div>`
+    modal.classList.add('on')
+  }
   function act(a){
     Snd.unlock()
     switch(a){
@@ -4326,13 +4447,14 @@ function startHost(){
       case 'snd':Snd.on=!Snd.on;if(Snd.on)Snd.play('join');return render()
       case 'qr':{const b=document.getElementById('qrStage')||document.getElementById('invite');if(b)b.click();else toast('Abra o QR da plateia pelo botão do palco.');return}
       case 'fs':return document.fullscreenElement?document.exitFullscreen():hostEl.requestFullscreen?.()
+      case 'adm':return openAdmin()
+      case 'adm-copy':{const i=sh.getElementById('admLink');try{navigator.clipboard.writeText(i.value);toast('Link copiado')}catch{i.select();toast('Selecione e copie o link')}return}
       case 'bank':return openBank()
       case 'bank-x':return modal.classList.remove('on')
       case 'bank-ok':return applyBank()
       case 'bank-reset':LS.set('pj-bank',null);LS.set('pj-used',[]);modal.classList.remove('on');return toast('Perguntas originais restauradas.')
-      case 'peek':return
       case 'm-start':return mStart()
-      case 'm-lock':return mLock('host')
+      case 'm-lock':return mLock()
       case 'm-reveal':return mReveal()
       case 'm-next':return mNext()
       case 'm-end':return mEnd()
@@ -4341,12 +4463,15 @@ function startHost(){
       case 'f-start':return fStart()
       case 'f-giveup':return F.ph==='play'&&fFinish(false)
       case 'f-clear':roster().forEach(p=>p.fp=0);F.ph='idle';F.round=0;bcast();return render()
-      case 'quit':if(confirm('Encerrar esta partida e voltar ao lobby?')){mReset();F.ph='idle';F.round=0;roster().forEach(p=>p.fp=0);bcast();render()}return
+      case 'f-hint':return fHint()
+      case 'f-hint-txt':return fHintText(hintDraft)
+      case 'f-peek':F.peek=!F.peek;return render()
+      case 'quit':if(confirm('Encerrar esta partida e voltar ao lobby?')){mReset();F.ph='idle';F.round=0;F.hints=[];F.hintN=0;roster().forEach(p=>p.fp=0);bcast();render()}return
     }
   }
   function openBank(){
     const b=getBank(),cnt=Array.from({length:16},(_,i)=>b.rows.filter(r=>r[0]===i+1).length)
-    modal.innerHTML=`<div class="box pj" style="background:#07123a"><h3>Perguntas do Quiz</h3>
+    modal.innerHTML=`<div class="box pj" style="background:#181818"><h3>Perguntas do Quiz</h3>
       <p>${b.custom?'Usando <b>suas perguntas</b>':'Usando as <b>perguntas originais</b> do app'} (${b.rows.length} no total). Cole ou carregue um arquivo .txt/.csv, uma pergunta por linha:<br><code>nível;pergunta;CORRETA;errada;errada;errada</code> (nível de 1 a 16; separador <code>;</code> ou <code>|</code>). É preciso ter ao menos 1 pergunta em cada um dos 16 níveis. As alternativas são embaralhadas.</p>
       <p>Por nível: ${cnt.map((n,i)=>`${i+1}:${n}`).join(' · ')}</p>
       <textarea id="bankText" placeholder="1;Qual é a capital do Brasil?;Brasília;Rio de Janeiro;São Paulo;Salvador">${b.custom?esc(b.rows.map(r=>r.join(';')).join('\n')):''}</textarea>
@@ -4376,21 +4501,21 @@ function startHost(){
   function stageM(){
     const n=M.i+1
     if(M.ph==='lobby'||M.ph==='intro'){
-      return `<div class="panel stage"><div class="big">QUIZ DO MILHÃO</div>
+      return `<div class="panel stage"><div class="big">Quiz do Milhão</div>
         <p class="center mu">${M.ph==='intro'?'Boa sorte!':'Entre pelo celular: leia o QR da plateia e toque em “Entrar no jogo”.'}</p>
         <div class="chips">${roster().map(p=>`<span>${esc(p.name)}</span>`).join('')||'<span style="background:none" class="mu">Aguardando jogadores…</span>'}</div>
         <div class="row2"><label class="mu">Tempo por pergunta <select id="selDur">${[30,45,60,90].map(s=>`<option value="${s}" ${s===M.dur?'selected':''}>${s} s</option>`).join('')}</select></label>
         <label class="mu">Se errar <select id="selRule"><option value="half" ${M.rule==='half'?'selected':''}>leva metade do acumulado (como na TV)</option><option value="zero" ${M.rule==='zero'?'selected':''}>perde tudo</option></select></label></div>
         <div class="row2"><button class="gold" style="font-size:20px;padding:16px 34px" data-a="m-start" ${M.ph==='intro'?'disabled':''}>Iniciar jogo (${players.size})</button></div>
-        <p class="center mu" style="font-size:12px">Parar mantém o prêmio. Errar leva metade do acumulado; a pergunta de R$ 1 milhão é tudo ou nada. Ajudas por jogador: 3 pulos, 1 carta e 1 placa.</p></div>`
+        <p class="center mu" style="font-size:12px">Parar mantém o prêmio. Errar leva metade do acumulado; a pergunta de R$ 1 milhão é tudo ou nada. Ajudas por jogador: 3 pulos (o relógio recomeça), 1 jogada de cartas e 1 placa.</p></div>`
     }
     if(M.ph==='end'){
       const rk=ranking(),t=rk.slice(0,3)
-      return `<div class="panel stage"><div class="big">RESULTADO FINAL</div>
+      return `<div class="panel stage"><div class="big">Resultado final</div>
         <div class="podium">${[1,0,2].filter(i=>t[i]).map(i=>`<div class="p${i+1}"><span style="font-size:26px;font-weight:900">${i+1}º</span><b>${esc(t[i].name)}</b><small>${brl(t[i].prize)}</small></div>`).join('')}</div>
         <div class="row2"><button class="gold" data-a="m-again">Jogar de novo (mesmos jogadores)</button><button data-a="m-clear">Limpar jogadores</button></div></div>`
     }
-    const q=M.q,a=active(),answered=a.filter(p=>p.ans!=null).length,l=left()
+    const q=M.q,a=active(),answered=a.filter(p=>p.ans!=null).length,l=left(),skipped=a.filter(p=>p.sp).length
     const cnt=[0,0,0,0];roster().forEach(p=>{if(p.ans!=null&&!p.sp)cnt[p.ans]++})
     const opts=q.o.map((t,k)=>{
       let c='opt';if(M.ph==='rev')c+=k===q.c?' ok':' dim';if(M.peek&&k===q.c&&M.ph!=='rev')c+=' peek'
@@ -4400,7 +4525,7 @@ function startHost(){
     const label={q:'Respondendo',lock:M.revealing?'Revelando…':'Respostas travadas',rev:'Resposta'}[M.ph]
     const ctrl=M.ph==='q'?`<button class="gold" data-a="m-lock">Travar agora</button>`:M.ph==='lock'?`<button class="gold" data-a="m-reveal" ${M.revealing?'disabled':''}>Revelar resposta</button>`:
       (active().length&&M.i<15?`<button class="gold" data-a="m-next">Próxima pergunta</button>`:`<button class="gold" data-a="m-end">Resultado final</button>`)
-    return `<div class="stage"><div class="panel"><div class="hd"><span class="ph">Pergunta ${n} de 16 • vale ${brl(LADDER[M.i])}</span><span class="mu">${label}${M.ph==='q'?` • ${answered}/${a.length} responderam`:''}</span>
+    return `<div class="stage"><div class="panel"><div class="hd"><span class="ph">Pergunta ${n} de 16 • vale ${brl(LADDER[M.i])}</span><span class="mu">${label}${M.ph==='q'?` • ${answered}/${a.length} responderam${skipped?` • ${skipped} na pergunta reserva`:''}`:''}</span>
       ${M.ph==='q'?`<div class="clock ${l<=10?'low':''}" id="clock">${Math.ceil(l)}</div>`:''}</div></div>
       <div class="qbox">${esc(q.t)}</div><div class="opts">${opts}</div>
       <div class="vals"><div><small>ACERTAR</small><b>${brl(LADDER[M.i])}</b></div><div><small>PARAR</small><b>${brl(parar)}</b></div><div><small>ERRAR</small><b>${brl(errar)}</b></div></div>
@@ -4408,22 +4533,30 @@ function startHost(){
   }
   function stageF(){
     const m=maskOf(),rk=F.wrong
-    if(F.ph==='idle')return `<div class="panel stage"><div class="big">FORCA</div><p class="center mu">A plateia digita as letras no celular. Cada letra certa vale 10 pontos por ocorrência; quem chuta a palavra certa leva um bônus.</p>
+    if(F.ph==='idle')return `<div class="panel stage"><div class="big">Forca</div><p class="center mu">A plateia digita as letras no celular. Cada letra certa vale 10 pontos por ocorrência; quem chuta a palavra certa leva um bônus. Você pode dar dicas e ver a resposta em privado.</p>
       <div class="chips">${roster().map(p=>`<span>${esc(p.name)}</span>`).join('')||'<span style="background:none" class="mu">Aguardando jogadores (QR da plateia → “Entrar no jogo”)…</span>'}</div>
       <div class="row2"><button class="gold" style="font-size:20px;padding:16px 34px" data-a="f-start">Começar (${players.size})</button></div></div>`
+    const playing=F.ph==='play'
     return `<div class="stage"><div class="panel"><div class="hd"><span class="ph">Rodada ${F.round} • Dica: ${esc(F.hint)}</span><span class="mu">${F.ph==='end'?(F.won?'Acertaram!':'Enforcou…'):'Erros '+F.errs+'/'+F.max}</span></div></div>
-      <div class="panel">${gallows(F.errs)}<div class="word">${m.map(c=>c===' '?'<span class="gap"></span>':/[-]/.test(c)?`<span class="gap">-</span>`:`<span>${c==='_'?'':esc(c)}</span>`).join('')}</div>
-      <div class="used">${LET.map(c=>`<span class="${F.used.includes(c)?(rk.includes(c)?'bad':'ok'):''}" style="${F.used.includes(c)?'':''}">${c}</span>`).join('')}</div></div>
-      <div class="ctrl">${F.ph==='play'?'<button data-a="f-giveup">Revelar palavra</button>':'<button class="gold" data-a="f-start">Próxima palavra</button>'}<button data-a="f-clear">Zerar placar</button><span style="flex:1"></span><button data-a="quit">Encerrar partida</button></div></div>`
+      <div class="panel">${gallows(F.errs)}<div class="word">${m.map(c=>c===' '?'<span class="gap"></span>':c==='-'?`<span class="gap">-</span>`:`<span>${c==='_'?'':esc(c)}</span>`).join('')}</div>
+      <div class="used">${LET.map(c=>`<span class="${F.used.includes(c)?(rk.includes(c)?'bad':'ok'):''}">${c}</span>`).join('')}</div>
+      ${F.hints.length?`<div class="hints">${F.hints.map(h=>`<div class="h"><i>Dica</i><span>${esc(h.t)}</span></div>`).join('')}</div>`:''}</div>
+      ${F.peek?`<div class="peekbox"><small>RESPOSTA (só aqui) — se este telão estiver projetado, use o painel do administrador no seu celular</small><b>${esc(F.word)}</b></div>`:''}
+      ${playing?`<div class="panel"><b>Dicas para a plateia</b><div class="hintrow"><button class="gold" data-a="f-hint" ${F.hints.length>=6?'disabled':''}>Dar dica (${F.hints.length}/6)</button>
+        <input id="hintTxt" maxlength="120" placeholder="Ou escreva uma dica própria" value="${esc(hintDraft)}" aria-label="Dica própria"><button data-a="f-hint-txt">Enviar dica</button></div>
+        <p class="mu" style="font-size:12px;margin-top:8px">A 1ª dica automática é uma frase-pista. A 2ª e a 3ª revelam uma letra. Dicas próprias não podem conter a resposta.</p></div>`:''}
+      <div class="ctrl">${playing?'<button data-a="f-giveup">Revelar palavra</button>':'<button class="gold" data-a="f-start">Próxima palavra</button>'}<button data-a="f-peek" ${F.ph==='play'||F.ph==='end'?'':'disabled'}>${F.peek?'Esconder resposta':'Ver resposta (só aqui)'}</button><button data-a="f-clear">Zerar placar</button><span style="flex:1"></span><button data-a="quit">Encerrar partida</button></div></div>`
   }
   function render(){
     if(!openFlag||!app)return
     const kind=tr?.kind
+    const ae=sh.activeElement,aid=ae&&ae.id==='hintTxt'?'hintTxt':'',sel=aid?ae.selectionStart:0
     app.innerHTML=`<div class="bar"><span class="logo">Palco</span><button class="back" data-a="back">◀ Palco</button>
       <button class="tab ${game==='m'?'on':''}" data-a="g-m">Quiz do Milhão</button><button class="tab ${game==='f'?'on':''}" data-a="g-f">Forca</button><span class="sp"></span>
       <span class="conn">${kind==='online'?'<b>● sala online</b>':kind==='local'?'<b class="off">● teste local (só esta aba)</b>':'<b class="off">● conectando…</b>'} · ${players.size} jogador(es)</span>
-      <button data-a="snd">Som: ${Snd.on?'ligado':'desligado'}</button><button data-a="qr">QR plateia</button><button data-a="fs">Tela cheia</button><button data-a="bank">Perguntas</button></div>
+      <button data-a="snd">Som: ${Snd.on?'ligado':'desligado'}</button><button data-a="qr">QR plateia</button><button data-a="adm">Painel do admin</button><button data-a="fs">Tela cheia</button><button data-a="bank">Perguntas</button></div>
       <div class="main">${game==='m'?stageM():stageF()}<aside class="side">${game==='m'?`<div class="panel"><b>Prêmios</b>${ladderHtml()}</div>`:''}<div class="panel"><b>Ranking</b>${standings()}</div></aside></div>`
+    if(aid){const e=sh.getElementById(aid);if(e){e.focus();try{e.setSelectionRange(sel,sel)}catch{}}}
   }
   function tick(){
     if(!openFlag)return
@@ -4431,7 +4564,7 @@ function startHost(){
       const l=left(),c=sh.getElementById('clock')
       if(c){c.textContent=Math.ceil(l);c.classList.toggle('low',l<=10)}
       const s=Math.ceil(l);if(s!==M.lastSec){M.lastSec=s;if(s<=10&&s>0)Snd.play('tick')}
-      if(l<=0)mLock('time')
+      if(l<=0)mLock()
     }
   }
   function hostKey(){
@@ -4447,25 +4580,31 @@ function startHost(){
     try{tr=await openTransport(k,onMsg);key=k;render();bcast();return true}
     catch(e){tr=null;toast('Não foi possível abrir a sala de jogos. Verifique a conexão.');return false}
   }
+  async function connectAdm(){
+    if(admTr)return
+    try{admTr=await openTransport('adm-'+adminToken(),onAdm);admSend()}catch{admTr=null}
+  }
   function open(){
     if(!hostEl)mkRoot()
     try{if(typeof state!=='undefined'&&(state==='playing'||state==='count')&&typeof pause==='function')pause()}catch{}
     if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(()=>{})
     M.dur=LS.get('pj-dur',45);M.rule=LS.get('pj-rule','half')
     Snd.unlock();openFlag=true;hostEl.style.display='block';document.documentElement.style.overflow='hidden'
-    render();connect()
+    render();connect();connectAdm()
     clearInterval(tickT);tickT=setInterval(tick,250)
     clearInterval(keyPoll);keyPoll=setInterval(()=>{if(!tr||!key)connect()},2000)
   }
   function close(){
     if(game==='m'&&(M.ph==='q'||M.ph==='lock'||M.ph==='rev'||M.ph==='intro')||(game==='f'&&F.ph==='play')){
       if(!confirm('Voltar ao Palco encerra a partida em andamento. Continuar?'))return
-      mReset();F.ph='idle';F.round=0;roster().forEach(p=>p.fp=0)
+      mReset();F.ph='idle';F.round=0;F.hints=[];F.hintN=0;roster().forEach(p=>p.fp=0)
     }
-    send({t:'st',g:'off'});openFlag=false;Snd.stopLoop();clearInterval(tickT);clearInterval(keyPoll);clearTimeout(introT)
+    send({t:'st',g:'off'});if(admTr)admTr.send({t:'adm',g:'off'})
+    openFlag=false;Snd.stopLoop();clearInterval(tickT);clearInterval(keyPoll);clearTimeout(introT)
     if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})
     hostEl.style.display='none';document.documentElement.style.overflow=''
     if(tr){const t=tr;setTimeout(()=>t.close(),800);tr=null;key=null}
+    if(admTr){const t=admTr;setTimeout(()=>t.close(),800);admTr=null}
   }
   /* botão "Jogos" na tela do palco */
   let tries=0
@@ -4486,7 +4625,7 @@ function startHost(){
   if(!inject()){const iv=setInterval(()=>{tries++;if(inject())clearInterval(iv)},700)}
   let moQ=false
   new MutationObserver(()=>{if(moQ||document.getElementById('pj-open'))return;moQ=true;setTimeout(()=>{moQ=false;inject()},400)}).observe(document.body,{childList:true,subtree:true})
-  window.PalcoJogos={open,close,_debug:{M,F,players,Snd,get tr(){return tr},ranking}}
+  window.PalcoJogos={open,close,_debug:{M,F,players,Snd,get tr(){return tr},get admTr(){return admTr},ranking,adminUrl}}
 }
 
 /* =====================================================================
@@ -4494,7 +4633,7 @@ function startHost(){
    ===================================================================== */
 function startPhone(){
   const ID=myIdentity()
-  let hostEl,sh,body,pill,tr=null,S=null,hideKey='',DL=0,armed=0,pv=null,pending=null,connTry=0,wordDraft='',nameDraft=''
+  let hostEl,sh,body,pill,tr=null,S=null,hideKey='',DL=0,armed=0,armSkip=0,pv=null,pending=null,connTry=0,wordDraft='',nameDraft='',cardOpen=false,cardBusy=false
   let ME={j:0,st:'play',pr:0,a:null,sp:0,sk:3,cd:1,pl:1,el:[],fp:0,lk:0,res:''}
   let lastId=-1,lastG='',fbKey=''
 
@@ -4535,10 +4674,10 @@ function startPhone(){
       S=m
       if(m.g==='off'){hideKey='';show();return}
       if(m.id!==lastId||m.g!==lastG){
-        if(lastId!==-1){ME.a=null;ME.sp=0;ME.el=[];ME.lk=0;ME.res='';pv=null;armed=0;wordDraft=''}
+        if(lastId!==-1){ME.a=null;ME.sp=0;ME.el=[];ME.lk=0;ME.res='';pv=null;armed=0;armSkip=0;wordDraft='';cardOpen=false;cardBusy=false}
         lastId=m.id;lastG=m.g
       }
-      if(m.ph==='q')DL=performance.now()+(m.left||0)*1000
+      if(m.ph==='q')DL=performance.now()+(m.left||0)*1000   // pular pergunta reinicia o relógio: chega num novo estado
       const mine=m.pl&&m.pl.find(r=>r[0]===ID.id)
       if(mine){if(m.g==='m'){ME.st=mine[1];ME.pr=mine[2];ME.res=mine[3];ME.j=1}else{ME.fp=mine[1];ME.j=1}}
       if(m.g==='m'&&m.ph==='rev'&&mine&&fbKey!==keyOf(m)){fbKey=keyOf(m);feedback(mine[3])}
@@ -4548,10 +4687,12 @@ function startPhone(){
       ME=Object.assign(ME,{j:m.j})
       if(m.j){ME.st=m.st||'play';ME.pr=m.pr||0;ME.a=m.a??null;ME.sp=m.sp||0;ME.sk=m.sk??3;ME.cd=m.cd??1;ME.pl=m.pl??1;ME.el=m.el||[];ME.fp=m.fp||0;ME.lk=m.lk||0;ME.res=m.res||''}
       if(m.need==='name')pv={k:'name'}
+      if(ME.sp)armSkip=0
       if(pending&&ME.a===pending.o){clearTimeout(pending.t);pending=null}
       if(visible())render()
     }else if(m.t==='pv'&&m.to===ID.id){
-      pv=m;if(visible())render()
+      pv=m;if(m.k==='cards'){cardOpen=false;cardBusy=false}
+      if(visible())render()
     }
   }
   function feedback(res){
@@ -4576,11 +4717,18 @@ function startPhone(){
       return
     }
     if(a==='stop'){
-      if(!armed||Date.now()-armed>3500){armed=Date.now();render();setTimeout(()=>{if(armed&&Date.now()-armed>=3400){armed=0;render()}},3500);return}
+      if(!armed||Date.now()-armed>3500){armed=Date.now();armSkip=0;render();setTimeout(()=>{if(armed&&Date.now()-armed>=3400){armed=0;render()}},3500);return}
       armed=0;send({t:'stop'});return
     }
-    if(a==='skip'){if(ME.sk>0&&!ME.sp)send({t:'skip'});return}
-    if(a==='cards'||a==='plates'){send({t:'help',k:a});return}
+    if(a==='skip'){
+      if(!(ME.sk>0&&!ME.sp))return
+      if(!armSkip||Date.now()-armSkip>3500){armSkip=Date.now();armed=0;render();setTimeout(()=>{if(armSkip&&Date.now()-armSkip>=3400){armSkip=0;render()}},3500);return}
+      armSkip=0;cardOpen=false;pv=null;send({t:'skip'});return
+    }
+    if(a==='cards'){if(ME.cd>0&&!ME.sp){cardOpen=true;pv=null;armed=0;armSkip=0;render()}return}
+    if(a==='card-x'){cardOpen=false;render();return}
+    if(a==='card'){if(cardBusy||!(ME.cd>0))return;cardBusy=true;send({t:'help',k:'cards',x:+el.dataset.x});render();setTimeout(()=>{cardBusy=false;if(visible())render()},2500);return}
+    if(a==='plates'){send({t:'help',k:'plates'});return}
     if(a==='let'){send({t:'let',c:el.dataset.c});Snd.play('tap');return}
     if(a==='word'){const w=wordDraft.trim();if(w.length<2)return;send({t:'word',w});wordDraft='';render();return}
   }
@@ -4599,6 +4747,27 @@ function startPhone(){
       ${knownName()?'':`<div class="pname"><input id="nm" maxlength="20" placeholder="Seu nome ou apelido" value="${esc(nameDraft)}" autocomplete="nickname"></div>`}
       <button class="gold" style="padding:16px;font-size:18px" data-a="join">Entrar no jogo${curName()?' como '+esc(curName()):''}</button>`
   }
+  function helpsHtml(){
+    const canSkip=ME.sk>0&&!ME.sp,skipArmed=armSkip&&Date.now()-armSkip<3500,stopArmed=armed&&Date.now()-armed<3500
+    let h=''
+    if(cardOpen&&ME.cd>0){
+      h+=`<div class="msg info"><b>Escolha uma carta</b><br>Ela esconde 0, 1, 2 ou 3 alternativas erradas, que serão cortadas.</div>
+        <div class="cards">${[0,1,2,3].map(x=>`<button data-a="card" data-x="${x}" ${cardBusy?'disabled':''}>?</button>`).join('')}</div><button data-a="card-x" ${cardBusy?'disabled':''}>Cancelar</button>`
+      return h
+    }
+    h+=`<div class="helps"><button data-a="stop" class="${stopArmed?'armed':''}">${stopArmed?'Confirmar parada':'Parar'}</button>
+      <button data-a="skip" class="${skipArmed?'armed':''}" ${canSkip?'':'disabled'}>${skipArmed?'Confirmar pulo':'Pular ('+ME.sk+')'}</button>
+      <button data-a="cards" ${ME.cd>0&&!ME.sp?'':'disabled'}>Cartas (${ME.cd})</button>
+      <button data-a="plates" style="grid-column:1/-1" ${ME.pl>0&&!ME.sp?'':'disabled'}>Placas da plateia (${ME.pl})</button></div>`
+    if(skipArmed)h+=`<div class="msg info">Pular troca a pergunta e <b>reinicia o relógio</b>. Toque de novo para confirmar.</div>`
+    if(pv?.k==='cards'){
+      const perm=Array.isArray(pv.perm)?pv.perm:[]
+      h+=`<div class="msg info">Carta ${pv.x+1}: <b>${pv.n}</b> alternativa(s) eliminada(s)${pv.n?' (cortadas abaixo).':'. Nenhuma foi cortada desta vez.'}</div>
+        <div class="cards">${perm.map((v,x)=>`<div class="c ${x===pv.x?'me':''}"><span>${v}${x===pv.x?'<small>sua carta</small>':''}</span></div>`).join('')}</div>`
+    }
+    if(pv?.k==='plates')h+=`<div class="msg info">${pv.ok?'Placas ('+pv.n+' respostas): '+pv.pct.map((v,i)=>'ABCD'[i]+' '+v+'%').join(' · '):'Poucas respostas ainda ('+pv.n+'). Tente de novo em instantes.'}</div>`
+    return h
+  }
   function renderM(){
     const n=S.n,hdr=n>=0?`<div class="pinfo"><span>Pergunta <b>${n+1}/16</b> · vale <b>${brl(LADDER[n])}</b></span><span>Você: <b>${brl(ME.pr)}</b></span></div>`:''
     let h=''
@@ -4607,9 +4776,9 @@ function startPhone(){
     }else if(S.ph==='end'){
       const pos=S.pl?S.pl.findIndex(r=>r[0]===ID.id)+1:0
       h=`<div class="msg ${ME.j&&ME.pr>0?'good':''}"><b>Fim de jogo!</b><br>${ME.j?`Você terminou com <b>${brl(ME.pr)}</b>${pos?` em ${pos}º lugar de ${S.pl.length}`:''}.`:'Obrigado por acompanhar!'}</div>
-        <div class="panel"><b>Top 8</b><ul class="list" style="list-style:none;margin-top:6px">${(S.top||[]).map((r,i)=>`<li style="display:flex;gap:8px;padding:5px 8px;background:#0d0d0d;border-radius:4px"><span style="color:#ff5a63;width:26px">${i+1}º</span><b style="flex:1">${esc(r[0])}</b><span>${brl(r[1])}</span></li>`).join('')}</ul></div>`
+        <div class="panel"><b>Top 8</b><ul class="list" style="list-style:none;margin-top:6px">${(S.top||[]).map((r,i)=>`<li><span class="pos">${i+1}º</span><b>${esc(r[0])}</b><span>${brl(r[1])}</span></li>`).join('')}</ul></div>`
     }else if(S.q){
-      const q=ME.sp&&S.sp?S.sp:S.q,correct=ME.sp?S.sc:S.c,rev=S.ph==='rev',playing=ME.j&&ME.st==='play'
+      const useSp=ME.sp&&S.sp,q=useSp?S.sp:S.q,correct=useSp?S.sc:S.c,rev=S.ph==='rev',playing=ME.j&&ME.st==='play'
       const opts=q.o.map((t,k)=>{
         let c='popt';if(ME.el.includes(k))c+=' gone';
         if(rev){if(k===correct)c+=' ok';else if(ME.a===k&&ME.j)c+=' bad'}else if(ME.a===k&&ME.j)c+=' sel'
@@ -4622,15 +4791,8 @@ function startPhone(){
       }else if(S.ph==='lock')note=`<div class="msg">Respostas travadas… ${ME.a!=null&&ME.j?'sua resposta: <b>'+'ABCD'[ME.a]+'</b>. ':''}Aguarde a revelação!</div>`
       else if(!ME.j)note='<div class="msg">Partida em andamento. Entre na próxima partida.</div>'
       else if(ME.st!=='play')note=`<div class="msg">${ME.st==='stop'?'Você parou':ME.st==='out'?'Você foi eliminado':'Você terminou'} com <b>${brl(ME.pr)}</b>. Acompanhe pelo telão!</div>`
-      const timer=S.ph==='q'?`<div class="tbar"><i id="tb"></i></div><div class="pinfo"><span id="tt"></span><span>${ME.sp?'Pergunta reserva (pulou)':'Escolha a alternativa'}</span></div>`:''
-      let helps=''
-      if(playing&&S.ph==='q'){
-        const stopTxt=armed&&Date.now()-armed<3500?'Confirmar parada':'Parar'
-        helps=`<div class="helps"><button data-a="stop" ${armed?'class="red"':''}>${stopTxt}</button><button data-a="skip" ${ME.sk>0&&!ME.sp?'':'disabled'}>Pular (${ME.sk})</button><button data-a="cards" ${ME.cd>0&&!ME.sp?'':'disabled'}>Cartas (${ME.cd})</button><button data-a="plates" style="grid-column:1/-1" ${ME.pl>0&&!ME.sp?'':'disabled'}>Placas da plateia (${ME.pl})</button></div>`
-        if(pv?.k==='cards')helps+=`<div class="msg">${pv.n?`Carta ${pv.n}: ${pv.n} alternativa(s) eliminada(s).`:'Carta 0: nenhuma alternativa eliminada.'}</div>`
-        if(pv?.k==='plates')helps+=`<div class="msg">${pv.ok?'Placas ('+pv.n+' respostas): '+pv.pct.map((v,i)=>'ABCD'[i]+' '+v+'%').join(' · '):'Poucas respostas ainda ('+pv.n+'). Tente de novo em instantes.'}</div>`
-        if(pv?.k==='name')helps=''
-      }
+      const timer=S.ph==='q'?`<div class="tbar"><i id="tb"></i></div><div class="pinfo"><span id="tt"></span><span>${useSp?'Pergunta reserva • relógio reiniciado':'Escolha a alternativa'}</span></div>`:''
+      const helps=playing&&S.ph==='q'?helpsHtml():''
       h=`${timer}<div class="pq">${esc(q.t)}</div><div class="popts">${opts}</div>${helps}${note}`
     }else h='<div class="msg">Aguarde…</div>'
     return `${top('Quiz do Milhão')}<div class="pbody">${hdr}${h}</div>`
@@ -4641,16 +4803,18 @@ function startPhone(){
     if(S.ph==='idle'){h=joined?`<div class="msg"><b>Você está no jogo!</b><br>Aguarde a primeira palavra.<br><span class="mu">${S.np} jogador(es)</span></div><button data-a="leave">Sair do jogo</button>`:joinBox()}
     else{
       const mask=(S.mask||[]).map(c=>c==='_'?'_':c).join(' ')
-      const used=S.used||[],wrong=S.wrong||[]
+      const used=S.used||[]
       const end=S.ph==='end',can=joined&&S.ph==='play'
-      h=`<div class="pinfo"><span>Dica: <b>${esc(S.hint)}</b></span><span>Erros <b>${S.errs}/${S.max}</b> · Você: <b>${ME.fp||0} pts</b></span></div>
+      const hints=(S.hints||[]).map(t=>`<div class="msg info"><b>Dica:</b> ${esc(t)}</div>`).join('')
+      h=`<div class="pinfo"><span>Categoria: <b>${esc(S.hint)}</b></span><span>Erros <b>${S.errs}/${S.max}</b> · Você: <b>${ME.fp||0} pts</b></span></div>
         <div class="pq" style="letter-spacing:.18em;font-size:26px;word-break:break-all">${esc(mask)}</div>
+        ${hints}
         ${end?`<div class="msg ${S.won?'good':'badm'}"><b>${S.won?'Acertaram!':'Enforcou…'}</b> A palavra era <b>${esc(S.word||'')}</b>. Aguarde a próxima.</div>`:''}
         ${!joined?joinBox():''}
         ${joined&&!end?`<div class="kb">${LET.map(c=>`<button data-a="let" data-c="${c}" class="${used.includes(c)?'used':''}" ${used.includes(c)||!can?'disabled':''}>${c}</button>`).join('')}</div>
         <div class="wordin"><input id="wd" placeholder="Arrisque a palavra inteira" maxlength="40" autocomplete="off" autocapitalize="characters" value="${esc(wordDraft)}" ${ME.lk?'disabled':''}><button class="gold" data-a="word" ${ME.lk?'disabled':''}>Chutar</button></div>
         <p class="mu" style="font-size:12px;text-align:center">${ME.lk?'Você já chutou errado nesta rodada.':'Chute certo = bônus; chute errado = −10 pontos e você não pode chutar de novo.'}</p>`:''}
-        <div class="panel"><b>Placar</b><ul class="list" style="list-style:none;margin-top:6px">${(S.top||[]).map((r,i)=>`<li style="display:flex;gap:8px;padding:5px 8px;background:#0d0d0d;border-radius:4px"><span style="color:#ff5a63;width:26px">${i+1}º</span><b style="flex:1">${esc(r[0])}</b><span>${r[1]} pts</span></li>`).join('')}</ul></div>`
+        <div class="panel"><b>Placar</b><ul class="list" style="list-style:none;margin-top:6px">${(S.top||[]).map((r,i)=>`<li><span class="pos">${i+1}º</span><b>${esc(r[0])}</b><span>${r[1]} pts</span></li>`).join('')}</ul></div>`
     }
     return `${top('Forca')}<div class="pbody">${h}</div>`
   }
@@ -4667,9 +4831,77 @@ function startPhone(){
   window.PalcoJogos={_debug:{get S(){return S},get ME(){return ME},ID}}
 }
 
+/* =====================================================================
+   PAINEL DO ADMINISTRADOR (celular separado, canal secreto)
+   ===================================================================== */
+function startAdmin(){
+  let el,sh,body,tr=null,A=null,DL=0,connTry=0,txt=''
+  function mk(){
+    el=document.createElement('div');el.id='pj-admin';el.style.cssText='position:fixed;inset:0;z-index:2147483000;display:block'
+    document.body.append(el);sh=el.attachShadow({mode:'open'})
+    sh.innerHTML='<style>'+CSS+'</style><div class="pj"><div class="phone" id="ph"></div></div>'
+    body=sh.getElementById('ph')
+    ;['keydown','keyup','keypress'].forEach(ev=>sh.addEventListener(ev,e=>e.stopPropagation()))
+    sh.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return
+      if(b.dataset.a==='hint')send({t:'a-hint'})
+      if(b.dataset.a==='text'){const v=cleanText(txt,120);if(v){send({t:'a-text',v});txt='';render()}}})
+    sh.addEventListener('input',e=>{if(e.target.id==='tx')txt=e.target.value})
+    sh.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='tx'){e.preventDefault();const v=cleanText(txt,120);if(v){send({t:'a-text',v});txt='';render()}}})
+    setInterval(()=>{if(!A||A.g==='off')send({t:'a-hello'});tick()},3000)
+    setInterval(tick,300)
+    document.addEventListener('visibilitychange',()=>{if(!document.hidden)send({t:'a-hello'})})
+  }
+  const send=p=>{if(tr)tr.send(p)}
+  async function connect(){
+    try{tr=await openTransport('adm-'+ADMTOK,onMsg);connTry=0;send({t:'a-hello'});render()}
+    catch{tr=null;connTry++;setTimeout(connect,Math.min(15000,2000*connTry))}
+  }
+  function onMsg(m){
+    if(!m||m.t!=='adm')return
+    A=m;if(m.g==='m'&&m.ph==='q')DL=performance.now()+(m.left||0)*1000
+    render()
+  }
+  function tick(){
+    const t=sh&&sh.getElementById('adt');if(t&&A&&A.g==='m'&&A.ph==='q')t.textContent=Math.ceil(Math.max(0,(DL-performance.now())/1000))+' s'
+  }
+  function render(){
+    if(!body)return
+    const keep=sh.activeElement&&sh.activeElement.id==='tx',sel=keep?sh.activeElement.selectionStart:0
+    let h=''
+    if(!A||A.g==='off'){
+      h=`<div class="msg">${tr?'Aguardando o apresentador abrir a tela de <b>Jogos</b>…':'Conectando…'}</div>`
+    }else if(A.g==='m'){
+      if(!A.q)h=`<div class="msg">Quiz do Milhão • ${A.ph==='lobby'||A.ph==='intro'?'aguardando o início ('+A.np+' jogador(es)).':A.ph==='end'?'partida encerrada.':'aguardando a pergunta.'}</div>`
+      else{
+        const opt=(q,id)=>q.o.map((t,k)=>`<div class="aopt ${k===q.c?'ok':''}"><i>${'ABCD'[k]}</i><span>${esc(t)}${k===q.c?' <b>✓ resposta</b>':''}</span></div>`).join('')
+        h=`<div class="pinfo"><span>Pergunta <b>${A.n}/16</b></span><span id="adt"></span></div>
+          <div class="pq">${esc(A.q.t)}</div>${opt(A.q)}
+          ${A.sp?`<div class="msg info"><b>Pergunta reserva</b> (se alguém pular)</div><div class="pq" style="font-size:16px">${esc(A.sp.t)}</div>${opt(A.sp)}`:''}`
+      }
+    }else{
+      if(A.ph==='idle'||!A.word)h=`<div class="msg">Forca • aguardando a primeira palavra (${A.np} jogador(es)).</div>`
+      else h=`<div class="pinfo"><span>Categoria: <b>${esc(A.cat)}</b></span><span>Erros <b>${A.errs}/${A.max}</b></span></div>
+        <div class="answer">${esc(A.word)}</div>
+        <div class="msg info"><b>Pista pronta:</b> ${esc(A.clue||'—')}</div>
+        ${(A.hints||[]).map(t=>`<div class="msg"><b>Dica enviada:</b> ${esc(t)}</div>`).join('')}
+        ${A.ph==='play'?`<button class="gold" style="padding:16px;font-size:18px" data-a="hint" ${A.canHint?'':'disabled'}>Dar dica automática (${(A.hints||[]).length}/6)</button>
+        <div class="wordin"><input id="tx" maxlength="120" placeholder="Escreva uma dica própria" value="${esc(txt)}" style="text-transform:none"><button data-a="text">Enviar</button></div>
+        <p class="mu" style="font-size:12px;text-align:center">A 1ª dica é uma frase-pista; a 2ª e a 3ª revelam uma letra. Dicas próprias não podem conter a resposta.</p>`:'<div class="msg">Rodada encerrada.</div>'}`
+    }
+    const sc=body.scrollTop
+    body.innerHTML=`<div class="ptop"><b>Painel do administrador</b></div><div class="pbody">${h}<p class="mu" style="font-size:12px;text-align:center">Somente você vê esta tela. Não mostre aos jogadores.</p></div>`
+    body.scrollTop=sc
+    if(keep){const e=sh.getElementById('tx');if(e){e.focus();try{e.setSelectionRange(sel,sel)}catch{}}}
+    tick()
+  }
+  mk();render();connect()
+  window.PalcoJogos={_debug:{get A(){return A}}}
+}
+
 /* ---------- partida ---------- */
 function boot(){
-  if(MODE==='phone')startPhone()
+  if(MODE==='admin')startAdmin()
+  else if(MODE==='phone')startPhone()
   else startHost()
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot()
