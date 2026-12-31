@@ -4484,6 +4484,14 @@ const CSS=`
 .transition i{width:70%;height:4px;background:#ffcf63;animation:pjAdvance 2s linear both;transform-origin:left}
 @keyframes pjAdvance{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @media(prefers-reduced-motion:reduce){.transition i{animation:none}}
+.pj .modes{display:flex;width:min(100%,435px);align-self:center;gap:4px;border-radius:14px;padding:5px;background:#0d0d12;border:1px solid #49434f}
+.pj .modes button{flex:1;min-width:0;min-height:44px;font-size:clamp(13px,1.3vw,16px);padding:10px 5px;border-radius:10px;color:#ccc;background:transparent}
+.pj .modes button[aria-pressed=true]{color:#fff;background:#bc1423}
+.pj .modes button[data-mode=keep][aria-pressed=true]{background:#127454}
+.pj .modes button[aria-pressed=true]:before{content:'✓ ';font-weight:900}
+.pj .modeHelp{text-align:center;color:#e6e2ea;line-height:1.4;font-size:15px;margin-top:-5px}
+.pj .modes button:focus-visible{outline:2px solid #ffcb77}
+.pj .safeVals b{font-size:clamp(13px,1.4vw,20px);overflow-wrap:anywhere}
 :host{all:initial}
 *{box-sizing:border-box;margin:0;padding:0}
 .pj{--red:#e50914;--red2:#b20710;--acc:#ff5a63;--bg:#141414;--card:#181818;--card2:#232323;--line:#2f2f2f;--ok:#46d369;--mu:#b3b3b3;
@@ -4684,7 +4692,7 @@ function adminToken(){
 function startHost(){
   let hostEl=null,sh=null,app=null,modal=null,toastEl=null,tr=null,admTr=null,key=null,openFlag=false,game='m',keyPoll=null,hintDraft=''
   const players=new Map()
-  const M={ph:'lobby',i:-1,q:null,id:0,t0:0,dur:45,deadline:0,rule:'half',peek:false,revealing:false,lastSec:-1,elim:[],help:{cards:null,plates:null},note:null,noteT:0,skipAt:0}
+  const M={eliminate:LS.get('pj-eliminate',true),ph:'lobby',i:-1,q:null,id:0,t0:0,dur:45,deadline:0,rule:'half',peek:false,revealing:false,lastSec:-1,elim:[],help:{cards:null,plates:null},note:null,noteT:0,skipAt:0}
   const F={ph:'idle',round:0,word:'',nw:'',hint:'',clue:'',hints:[],hintN:0,peek:false,used:[],wrong:[],errs:0,max:6,locked:new Set(),won:false,seen:new Set(LS.get('pj-fseen',[]))}
   let tickT=null,bcT=0,introT=null,connecting=false
 
@@ -4858,12 +4866,12 @@ function startHost(){
     if(boardGame(game))return {...B,g:game,t:'st',np,pl:rk.map(p=>[p.id,0])}
     if(game==='m'){
       const rev=M.ph==='rev'||M.ph==='end'
-      return {t:'st',g:'m',ph:M.ph,id:M.id,n:M.i,np,na:active().length,dur:M.dur,left:M.ph==='q'?left():0,rule:M.rule,
+      return {t:'st',g:'m',ph:M.ph,id:M.id,n:M.i,np,na:active().length,dur:M.dur,left:M.ph==='q'?left():0,rule:M.rule,eliminate:M.eliminate,
         q:M.q&&M.ph!=='next'&&M.ph!=='lobby'&&M.ph!=='intro'&&M.ph!=='end'?{t:M.q.t,o:M.q.o}:null,
         c:rev&&M.q?M.q.c:null,el:M.elim,note:M.note||'',
         cards:M.help.cards?{by:M.help.cards.by,x:M.help.cards.x,perm:M.help.cards.perm,n:M.help.cards.n}:null,
         plates:M.help.plates?{by:M.help.plates.by,pct:M.help.plates.pct,n:M.help.plates.n}:null,
-        pl:rk.map(p=>[p.id,p.st,p.prize||0,rev?(p.res||''):'']),top:rk.slice(0,10).map(p=>[p.name,p.prize||0,p.st,p.hits||0])}
+        pl:rk.map(p=>[p.id,p.st,p.prize||0,rev?(p.res||''):'',p.hits||0]),top:rk.slice(0,10).map(p=>[p.name,p.prize||0,p.st,p.hits||0])}
     }
     return {t:'st',g:'f',ph:F.ph,id:F.round,np,hint:F.hint,mask:maskOf(),used:F.used,wrong:F.wrong,errs:F.errs,max:F.max,won:F.won,hints:F.hints.map(h=>h.t),
       word:F.ph==='end'?F.word:null,pl:rk.map(p=>[p.id,p.fp||0]),top:rk.slice(0,8).map(p=>[p.name,p.fp||0])}
@@ -4939,10 +4947,11 @@ function startHost(){
     if(M.ph!=='lock'||!openFlag)return
     const i=M.i;let anyOk=false,million=false
     for(const p of active()){
-      if(p.ans==null){p.st='stop';p.res='timeout';continue}
+      if(p.ans==null){if(M.eliminate)p.st='stop';else if(i===15)p.st='done';p.res='timeout';continue}
       const right=p.ans===M.q.c
-      if(right){p.hits++;anyOk=true;p.res='ok';p.tt+=Math.max(0,((p.at||M.deadline)-M.t0)/1000);p.prize=LADDER[i];if(i===15){p.st='won';million=true}}
-      else{p.res='bad';p.st='out';p.prize=(i===15||M.rule==='zero')?0:Math.floor(p.prize/2)}
+      if(right){p.hits++;anyOk=true;p.res='ok';p.tt+=Math.max(0,((p.at||M.deadline)-M.t0)/1000);p.prize=LADDER[p.hits-1];if(p.hits===16){p.st='won';million=true}}
+      else{p.res='bad';if(M.eliminate){p.st='out';p.prize=(i===15||M.rule==='zero')?0:Math.floor(p.prize/2)}}
+      if(!M.eliminate&&i===15&&p.st==='play')p.st='done'
     }
     M.ph='rev';bcast()
     Snd.play(million?'million':anyOk?'correct':'wrong')
@@ -5109,7 +5118,7 @@ function startHost(){
       if(t.id==='newpic')return addPhotos([...t.files]);if(t.dataset.seat!=null){picked=true;selections[+t.dataset.seat]=t.value}
       if(t.id==='quickBank')LS.set('pj-qmode',t.value)
       if(t.id==='selDur'){M.dur=+t.value||45;LS.set('pj-dur',M.dur)}
-      if(t.id==='selRule'){M.rule=t.value;LS.set('pj-rule',M.rule)}
+      if(t.id==='selRule'&&M.ph==='lobby'){M.rule=t.value;LS.set('pj-rule',M.rule);bcast()}
       if(t.id==='peek'){M.peek=t.checked;render()}
       if((t.id==='qDoc'||t.id==='wDoc')&&t.files[0]){docLoad(t.files[0],t.id==='qDoc'?'q':'w');return}
       if(t.id==='qMode'){LS.set('pj-qmode',t.value);render();bkSay('Salvo: '+t.options[t.selectedIndex].text,true)}
@@ -5189,6 +5198,11 @@ case 'snd':Snd.on=!Snd.on;if(Snd.on)Snd.play('join');return render()
       case 'bk-w-clear':if(confirm('Apagar todas as suas palavras?')){LS.set(CW,[]);openBank('w');toast('Suas palavras foram apagadas.')}return
       case 'bk-w-export':return bkExport(getCustomW().map(r=>r.join(';')).join('\n'),'minhas-palavras.txt')
       case 'bk-w-sample':return bkSample('w')
+      case 'quiz-mode':
+        if(M.ph!=='lobby'||game!=='m')return
+        M.eliminate=el.dataset.mode==='out'
+        LS.set('pj-eliminate',M.eliminate);bcast();render()
+        sh.querySelector('[data-mode="'+el.dataset.mode+'"]')?.focus({preventScroll:true});return
       case 'm-start':return mStart()
       case 'm-lock':return mLock()
       case 'm-reveal':return mReveal()
@@ -5398,7 +5412,7 @@ Resposta: B</pre>
         ${mine.length?`<ul class="mylist">${mine.map((r,i)=>`<li><span class="lv">${esc(r[0].slice(0,3))}</span><div><b>${esc(r[1])}</b><small>${esc(r[0])}${r[2]?' • Pista: '+esc(r[2]):' • sem pista'}</small></div><button data-a="bk-w-del" data-i="${i}" aria-label="Apagar palavra">Apagar</button></li>`).join('')}</ul>
         <div class="row2" style="justify-content:flex-start"><button data-a="bk-w-export">Baixar minhas palavras</button><button class="red" data-a="bk-w-clear">Apagar todas</button></div>`:'<p class="mu">Você ainda não cadastrou palavras.</p>'}</details>`
   }
-  const chipOf=p=>`<span class="chip ${p.st}">${({play:'jogando',stop:'parou',out:'eliminado',won:'MILIONÁRIO'})[p.st]||''}</span>`
+  const chipOf=p=>`<span class="chip ${p.st}">${({play:'jogando',stop:'parou',out:'eliminado',done:'concluiu',won:'MILIONÁRIO'})[p.st]||''}</span>`
   function standings(){
     if(boardGame(game))return '<ul class="list">'+(B.seats.length?B.seats:roster()).map((p,i)=>`<li><b>${esc(p.name)}</b>${B.seats.length?(game==='x'?(i?'Vermelhas':'Brancas'):game==='puzzle'?'Equipe':(p.score+' par(es)')):''}</li>`).join('')+'</ul>'
     const rk=ranking()
@@ -5406,6 +5420,7 @@ Resposta: B</pre>
     return '<ul class="list">'+rk.map((p,i)=>`<li><span class="pos">${i+1}º</span><b>${esc(p.name)}</b>${game==='m'?`<small>${p.hits||0} ✓ · ${brl(p.prize)}</small>${chipOf(p)}`:`<small>${p.fp||0} pts</small>`}</li>`).join('')+'</ul>'
   }
   function ladderHtml(){
+    if(!M.eliminate)return '<ol class="ladder">'+LADDER.map((v,i)=>`<li class="rung ${i===15?'mark':''} ${roster().some(p=>p.hits===i+1)?'cur':''}"><span>${i+1}</span><b>${brl(v)}</b></li>`).reverse().join('')+'</ol>'
     return '<ol class="ladder">'+LADDER.map((v,i)=>16-i).map(n=>{const i=n-1,v=LADDER[i];return `<li class="rung ${i===15||i===10||i===5?'mark':''} ${i===M.i&&M.ph!=='end'?'cur':''} ${i<M.i||(i===M.i&&M.ph==='rev'&&roster().some(p=>p.res==='ok'))?'done':''}"><span>${n}</span><b>${brl(v)}</b></li>`}).join('')+'</ol>'
   }
   const gallows=e=>`<svg class="gallows" viewBox="0 0 200 220" fill="none" stroke="#e50914" stroke-width="6" stroke-linecap="round"><path d="M20 210h120M50 210V20h90v30"/>${e>0?'<circle cx="140" cy="72" r="22" stroke="#fff"/>':''}${e>1?'<path d="M140 94v60" stroke="#fff"/>':''}${e>2?'<path d="M140 108l-28 30" stroke="#fff"/>':''}${e>3?'<path d="M140 108l28 30" stroke="#fff"/>':''}${e>4?'<path d="M140 154l-26 40" stroke="#fff"/>':''}${e>5?'<path d="M140 154l26 40" stroke="#fff"/>':''}</svg>`
@@ -5415,21 +5430,25 @@ Resposta: B</pre>
     if(M.ph==='lobby'||M.ph==='intro'){
       return `<div class="panel stage"><div class="big">Quiz do Milhão</div>
         <p class="center mu">${M.ph==='intro'?'Boa sorte!':'Jogue aqui ou reúna a turma pelo QR da plateia. Cada pessoa responde no próprio celular.'}</p>
-        ${M.ph==='lobby'?`<div class="row2"><input class="soloName" id="soloName" maxlength="20" aria-label="Nome para jogar sozinho" placeholder="Seu nome" value="${esc(soloName)}"><button data-a="solo" class="gold">Jogar sozinho</button></div>
+        ${M.ph==='lobby'?`<div class="modes" role="group" aria-label="Regra da partida">
+        <button data-a="quiz-mode" data-mode="out" aria-pressed="${M.eliminate}">Com eliminação</button>
+        <button data-a="quiz-mode" data-mode="keep" aria-pressed="${!M.eliminate}">Sem eliminação</button></div>
+        <p class="modeHelp" aria-live="polite">${M.eliminate?'Quem errar sai da disputa.':'Errou ou ficou sem tempo? Você mantém o prêmio e continua até a 16ª pergunta. Cada acerto sobe um nível.'}</p>
+        <div class="row2"><input class="soloName" id="soloName" maxlength="20" aria-label="Nome para jogar sozinho" placeholder="Seu nome" value="${esc(soloName)}"><button data-a="solo" class="gold">Jogar sozinho</button></div>
         <div class="row2"><label>Perguntas <select id="quickBank">${[['mix','App + minhas'],['tv','Show do Milhão · 106'],['only','Só minhas, se houver'],['first','Minhas primeiro']].map(([k,v])=>`<option value="${k}" ${LS.get('pj-qmode','mix')===k?'selected':''}>${v}</option>`).join('')}</select></label></div>`:''}
         <div class="chips">${roster().map(p=>`<span>${esc(p.name)}</span>`).join('')||'<span style="background:none" class="mu">Aguardando jogadores…</span>'}</div>
         <div class="row2"><label class="mu">Tempo por pergunta <select id="selDur">${[30,45,60,90].map(s=>`<option value="${s}" ${s===M.dur?'selected':''}>${s} s</option>`).join('')}</select></label>
-        <label class="mu">Se errar <select id="selRule"><option value="half" ${M.rule==='half'?'selected':''}>leva metade do acumulado (como na TV)</option><option value="zero" ${M.rule==='zero'?'selected':''}>perde tudo</option></select></label></div>
+        <label class="mu" style="display:${M.eliminate?'inline-flex':'none'}">Se errar <select id="selRule" ${M.ph==="lobby"?"":"disabled"}><option value="half" ${M.rule==='half'?'selected':''}>leva metade do acumulado (como na TV)</option><option value="zero" ${M.rule==='zero'?'selected':''}>perde tudo</option></select></label></div>
         <div class="row2"><button class="gold" style="font-size:20px;padding:16px 34px" data-a="m-start" ${M.ph==='intro'?'disabled':''}>Iniciar com celulares (${players.size})</button></div>
-        <p class="center mu" style="font-size:12px">Parar mantém o prêmio. O erro segue a regra selecionada e a pergunta de R$ 1 milhão é tudo ou nada. Ajudas por jogador: 3 pulos (troca a pergunta para todos e reinicia o relógio), 1 jogada de cartas e 1 placa. Cartas e placas valem uma vez por pergunta para a sala toda. As placas exigem dois outros votos. Classificação por prêmio, mais acertos e menor tempo nas respostas certas.</p>${bestList()}</div>`
+        <p class="center mu" style="font-size:12px">Parar mantém o prêmio. ${M.eliminate?'Na última pergunta, errar zera o prêmio.':'O milhão exige 16 acertos.'} Ajudas por jogador: 3 pulos (troca a pergunta para todos e reinicia o relógio), 1 jogada de cartas e 1 placa. Cartas e placas valem uma vez por pergunta para a sala toda. As placas exigem dois outros votos. Classificação por prêmio, mais acertos e menor tempo nas respostas certas.</p>${bestList()}</div>`
     }
     if(M.ph==='end'){
       const rk=ranking(),t=rk.slice(0,3)
-      return `<div class="panel stage"><div class="big">Resultado final</div>
+      return `<div class="panel stage"><div class="big">Resultado final</div><p class="center mu">${M.eliminate?'Com eliminação':'Sem eliminação · prêmio por total de acertos'}</p>
         <div class="podium">${[1,0,2].filter(i=>t[i]).map(i=>`<div class="p${i+1}"><span style="font-size:26px;font-weight:900">${i+1}º</span><b>${esc(t[i].name)}</b><small>${brl(t[i].prize)} · ${t[i].hits} ✓</small></div>`).join('')}</div>
         ${bestList()}<div class="row2"><button class="gold" data-a="m-again">Voltar ao início</button><button data-a="records">Limpar recordes</button><button data-a="m-clear">Limpar jogadores</button></div></div>`
     }
-    if(M.ph==='next')return `<div class="panel stage transition"><span>PRÓXIMA PERGUNTA · ${M.i+2} / 16</span><strong>${brl(LADDER[M.i+1])}</strong><i></i></div>`
+    if(M.ph==='next')return `<div class="panel stage transition"><span>PRÓXIMA PERGUNTA · ${M.i+2} / 16</span><strong>${M.eliminate?brl(LADDER[M.i+1]):'Sem eliminação'}</strong><i></i></div>`
     const q=M.q,a=active(),answered=a.filter(p=>p.ans!=null).length,l=left()
     const cnt=[0,0,0,0];roster().forEach(p=>{if(p.ans!=null)cnt[p.ans]++})
     const opts=q.o.map((t,k)=>{
@@ -5443,13 +5462,13 @@ Resposta: B</pre>
     const label={q:'Respondendo',lock:M.revealing?'Revelando…':'Respostas travadas',rev:'Resposta'}[M.ph]
     const ctrl=solo&&M.ph==='q'?`<button data-a="solo-skip" ${solo.skips?'':'disabled'}>Pular (${solo.skips})</button><button data-a="solo-card" ${solo.cards?'':'disabled'}>Sortear carta</button><button data-a="solo-stop">Parar com ${brl(solo.prize)}</button>`:M.ph==='q'?`<button class="gold" data-a="m-lock">Travar agora</button>`:M.ph==='lock'?`<button class="gold" data-a="m-reveal" ${M.revealing?'disabled':''}>Revelar resposta</button>`:
       (active().length&&M.i<15?`<button class="gold" data-a="m-next">Próxima pergunta</button>`:`<button class="gold" data-a="m-end">Resultado final</button>`)
-    return `<div class="stage"><div class="panel"><div class="hd"><span class="ph">Pergunta ${n} de 16 • ${diffOf(n)} • vale ${brl(LADDER[M.i])}</span><span class="mu">${label}${M.ph==='q'?` • ${answered}/${a.length} responderam`:''}</span>
+    return `<div class="stage"><div class="panel"><div class="hd"><span class="ph">Pergunta ${n} de 16 • ${diffOf(n)} • ${M.eliminate?'vale '+brl(LADDER[M.i]):'Sem eliminação'}</span><span class="mu">${label}${M.ph==='q'?` • ${answered}/${a.length} responderam`:''}</span>
       ${M.ph==='q'?`<div class="clock ${l<=10?'low':''}" id="clock">${Math.ceil(l)}</div>`:''}</div></div>
       ${M.note?`<div class="banner">${esc(M.note)}</div>`:''}
       <div class="qbox">${esc(q.t)}</div><div class="opts">${opts}</div>
       ${M.help.cards&&M.ph!=='rev'?`<div class="panel"><b>Cartas • ${esc(M.help.cards.by)} escolheu a carta ${M.help.cards.x+1}</b><div class="cardsrow">${M.help.cards.perm.map((v,x)=>`<div class="cd ${x===M.help.cards.x?'me':''}"><span>${v}</span>${x===M.help.cards.x?'<small>escolhida</small>':''}</div>`).join('')}</div><p class="mu center" style="font-size:13px;margin-top:6px">${M.help.cards.n?M.help.cards.n+' alternativa(s) errada(s) eliminada(s) para todos.':'Nenhuma alternativa foi eliminada.'}</p></div>`:''}
       ${M.help.plates&&M.ph!=='rev'?`<div class="panel"><b>Placas da plateia • pedido por ${esc(M.help.plates.by)}</b><p class="mu" style="font-size:13px">Votos de ${M.help.plates.n} jogador(es): ${M.help.plates.pct.map((v,k)=>'ABCD'[k]+' '+v+'%').join(' · ')}</p></div>`:''}
-      <div class="vals"><div><small>ACERTAR</small><b>${brl(LADDER[M.i])}</b></div><div><small>PARAR</small><b>${brl(parar)}</b></div><div><small>ERRAR</small><b>${brl(errar)}</b></div></div>
+      ${!M.eliminate?`<div class="vals safeVals"><div><small>ACERTAR</small><b>+1 nível</b></div><div><small>ERRAR</small><b>Mantém o prêmio</b></div><div><small>TEMPO ESGOTADO</small><b>Sem perda</b></div></div>`:`<div class="vals"><div><small>ACERTAR</small><b>${brl(LADDER[M.i])}</b></div><div><small>PARAR</small><b>${brl(parar)}</b></div><div><small>ERRAR</small><b>${brl(errar)}</b></div></div>`}
       <div class="ctrl">${ctrl}<label ${solo?"hidden":""}><input type="checkbox" id="peek" ${M.peek?'checked':''}> Ver gabarito (só aqui)</label><span style="flex:1"></span><button data-a="quit">Encerrar partida</button></div></div>`
   }
   function stageF(){
@@ -5478,7 +5497,7 @@ Resposta: B</pre>
       <button class="tab ${game==='m'?'on':''}" data-a="g-m">Quiz do Milhão</button><button class="tab ${game==='f'?'on':''}" data-a="g-f">Forca</button><button class="tab ${game==='x'?'on':''}" data-a="g-x">Damas</button><button class="tab ${game==='pairs'?'on':''}" data-a="g-pairs">Memória</button><button class="tab ${game==='puzzle'?'on':''}" data-a="g-puzzle">Quebra-cabeça</button><span class="sp"></span>
       <span class="conn">${kind==='online'?'<b>● sala online</b>':kind==='local'?'<b class="off">● teste local (mesmo navegador)</b>':'<b class="off">● solo disponível · aguardando sala</b>'} · ${players.size} jogador(es)</span>
       <button data-a="snd">Som: ${Snd.on?'ligado':'desligado'}</button><input type="range" aria-label="Volume dos jogos" id="volume" value="${Math.round(100*Snd.volume)}" min="0" max="100"><button data-a="qr">QR plateia</button><button data-a="adm">Painel do admin</button><button data-a="fs">Tela cheia</button><button data-a="bank">Meu conteúdo</button></div>
-      <div class="main">${game==='m'?stageM():boardGame(game)?stageBoard():stageF()}<aside class="side">${game==='m'&&M.ph!=='end'?`<div class="panel"><b>Prêmios</b>${ladderHtml()}</div>`:''}<div class="panel"><b>${boardGame(game)?titleG(game):'Ranking'}</b>${standings()}</div></aside></div>`
+      <div class="main">${game==='m'?stageM():boardGame(game)?stageBoard():stageF()}<aside class="side">${game==='m'&&M.ph!=='end'?`<div class="panel"><b>${M.eliminate?'Prêmios':'Prêmios por acertos'}</b>${ladderHtml()}</div>`:''}<div class="panel"><b>${boardGame(game)?titleG(game):'Ranking'}</b>${standings()}</div></aside></div>`
     if(aid){const e=sh.getElementById(aid);if(e){e.focus();try{e.setSelectionRange(sel,sel)}catch{}}}
   }
   function tick(){
@@ -5611,7 +5630,7 @@ function startPhone(){
       }
       if(m.ph==='q')DL=performance.now()+(m.left||0)*1000   // pular pergunta reinicia o relógio: chega num novo estado
       const mine=m.pl&&m.pl.find(r=>r[0]===ID.id)
-      if(!mine)ME.j=0; if(mine){if(m.g==='m'){ME.st=mine[1];ME.pr=mine[2];ME.res=mine[3];ME.j=1}else{ME.fp=mine[1];ME.j=1}}
+      if(!mine)ME.j=0; if(mine){if(m.g==='m'){ME.st=mine[1];ME.pr=mine[2];ME.res=mine[3];ME.hits=mine[4]||0;ME.j=1}else{ME.fp=mine[1];ME.j=1}}
       if(m.g==='m'&&m.ph==='rev'&&mine&&fbKey!==keyOf(m)){fbKey=keyOf(m);feedback(mine[3])}
       if(m.g==='f'&&m.ph==='end'&&m.word&&fbKey!==keyOf(m)){fbKey=keyOf(m);feedback(m.won?'ok':'bad')}
       show()
@@ -5627,7 +5646,7 @@ function startPhone(){
     }
   }
   function feedback(res){
-    Snd.play(S.g==='f'?(res==='ok'?'hangWin':'hangLose'):res==='ok'?(S.n===15?'million':'correct'):res==='bad'?'wrong':'stop')
+    Snd.play(S.g==='f'?(res==='ok'?'hangWin':'hangLose'):res==='ok'?(ME.pr===LADDER[15]?'million':'correct'):res==='bad'?'wrong':'stop')
     try{navigator.vibrate&&navigator.vibrate(res==='ok'?[60,40,60]:res==='bad'?[250]:[40])}catch{}
   }
   /* ----- ações ----- */
@@ -5706,8 +5725,8 @@ function startPhone(){
     return h
   }
   function renderM(){
-    if(S.ph==='next')return top('Quiz do Milhão')+`<div class="pbody"><div class="transition"><span>PERGUNTA ${S.n+2} / 16</span><strong>${brl(LADDER[S.n+1])}</strong><i></i></div></div>`
-    const n=S.n,hdr=n>=0?`<div class="pinfo"><span>Pergunta <b>${n+1}/16</b> · ${diffOf(n+1)} · vale <b>${brl(LADDER[n])}</b></span><span>Você: <b>${brl(ME.pr)}</b></span></div>`:''
+    if(S.ph==='next')return top('Quiz do Milhão')+`<div class="pbody"><div class="transition"><span>PERGUNTA ${S.n+2} / 16</span><strong>${S.eliminate?brl(LADDER[S.n+1]):'Sem eliminação'}</strong><i></i></div></div>`
+    const n=S.n,hdr=n>=0?`<div class="pinfo"><span>Pergunta <b>${n+1}/16</b> · ${diffOf(n+1)} · ${S.eliminate?'vale <b>'+brl(LADDER[n])+'</b>':'<b>Sem eliminação</b> · '+(ME.hits||0)+' ✓'}</span><span>Você: <b>${brl(ME.pr)}</b></span></div>`:''
     let h=''
     if(S.ph==='lobby'||S.ph==='intro'){
       h=ME.j?`<div class="msg"><b>Você está no jogo!</b><br>${S.ph==='intro'?'Vai começar… boa sorte!':'Aguarde o apresentador iniciar.'}<br><span class="mu">${S.np} jogador(es)</span></div><button data-a="leave">Sair do jogo</button>`:joinBox()
@@ -5726,6 +5745,7 @@ function startPhone(){
       if(rev){
         const r=ME.res
         note=!ME.j?'<div class="msg">Você está assistindo esta partida.</div>':r==='ok'?`<div class="msg good"><b>Acertou!</b> Você agora tem <b>${brl(ME.pr)}</b>.</div>`:r==='bad'?`<div class="msg badm"><b>Errou.</b> Você leva <b>${brl(ME.pr)}</b>.</div>`:r==='timeout'?`<div class="msg"><b>Tempo esgotado.</b> Você parou com <b>${brl(ME.pr)}</b>.</div>`:r==='stop'?`<div class="msg">Você parou com <b>${brl(ME.pr)}</b>.</div>`:`<div class="msg">Aguarde a próxima pergunta.</div>`
+        if(!S.eliminate&&ME.j&&(r==='bad'||r==='timeout'))note=`<div class="msg"><b>${r==='bad'?'Errou.':'Tempo esgotado.'}</b> Você manteve ${brl(ME.pr)}. ${n<15?'Continue na próxima pergunta!':'Fim das perguntas.'}</div>`
       }else if(S.ph==='lock')note=`<div class="msg">Respostas travadas… ${ME.a!=null&&ME.j?'sua resposta: <b>'+'ABCD'[ME.a]+'</b>. ':''}Aguarde a revelação!</div>`
       else if(!ME.j)note='<div class="msg">Partida em andamento. Entre na próxima partida.</div>'
       else if(ME.st!=='play')note=`<div class="msg">${ME.st==='stop'?'Você parou':ME.st==='out'?'Você foi eliminado':'Você terminou'} com <b>${brl(ME.pr)}</b>. Acompanhe pelo telão!</div>`
@@ -5733,7 +5753,7 @@ function startPhone(){
       const helps=playing&&S.ph==='q'?helpsHtml():''
       h=`${S.note?`<div class="msg badm"><b>${esc(S.note)}</b></div>`:''}${timer}<div class="pq">${esc(q.t)}</div><div class="popts">${opts}</div>${S.ph==='q'?sharedHelp():''}${helps}${note}`
     }else h='<div class="msg">Aguarde…</div>'
-    return `${top('Quiz do Milhão')}<div class="pbody">${hdr}${h}</div>`
+    return `${top('Quiz do Milhão')}<div class="pbody">${hdr}${S.ph==='lobby'||S.ph==='intro'?`<div class="msg"><b>${S.eliminate?'Com eliminação':'Sem eliminação'}</b><br>${S.eliminate?'Errou, saiu da disputa.':'Cada acerto sobe um nível. Erros e tempo esgotado não tiram pontos.'}</div>`:''}${h}</div>`
   }
   function renderBoard(){
     const seat=S.seats.some(p=>p.id===ID.id)
