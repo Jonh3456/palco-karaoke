@@ -423,6 +423,17 @@ body:has(#console323.big) header,body:has(#console323.big) #tabs{display:none!im
 @media(min-width:801px){
  #console323:is(:fullscreen,.big) #screen #duoGuide{max-width:calc(100cqw - 490px)}
 }
+#pitchStrip:not([hidden]){display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:10px 0;padding:8px 10px;border-radius:10px;background:#171a26;border:1px solid #343855}
+#pitchStatus{color:#a6ecff;font-size:14px;flex:1 1 200px;overflow-wrap:anywhere}
+#pitchStrip button,#hub #hubPitch{padding:8px 10px;font-size:13px;background:#33314e;border:1px solid #544c76}
+#pitchGuide{line-height:1.5;overflow-wrap:anywhere}
+#pitchGuide li{margin-bottom:9px}
+#pitchGuide a,#pitchValue,#remoteTone{color:#93e4ff}
+#pitchGuide .row a{background:#272941;border-radius:8px;padding:10px}
+#remoteTone{display:block;margin:12px 0;font-weight:700;overflow-wrap:anywhere}
+#hub #hubPitch[hidden],#pitchStrip[hidden],#pitchHelp[hidden]{display:none!important}
+#stage:is(:fullscreen,.big) #pitchStrip,#console323:is(:fullscreen,.big) #pitchStrip{display:none!important}
+#hub .tomrow{flex-wrap:wrap}
 </style>
 <header><div class=row id=brand><svg viewBox="0 0 28 28" style="stroke-width:3"><path d="M3 12v4m5-9v14m6-18v22m6-16v10m5-7v4"/></svg>Palco</div><nav><button id=installApp hidden>Instalar</button><button id=invite data-i=qr aria-label="Convidar plateia">Convidar plateia</button><button id=add class=primary data-i=plus aria-label="Adicionar música">Adicionar música</button></nav></header>
 <main id=console323><section id=prep><div class=row><img hidden id=avatar alt=""><button id=who>Escolher cantor</button><button id=duoBtn>Dueto</button><button id=duoTest>Testar dueto</button><button id=prepare>Ajustes</button></div><div class=row><button id=tv322 title="Abrir uma janela só com o palco para o segundo monitor">Tela da TV</button><button id=round>Duelo</button><button id=previewShow>Testar festa</button><button id=ranking>Ranking</button><button id=remote>Controle remoto</button></div></section><section id=stage><div id=arena><div id=screen><canvas></canvas><div class=between><span id=status class=tag>Pronto para cantar</span><div id="duoGuide" class="duoGuide" hidden><span class="duoNow"></span><span class="duoThen"><span></span><b></b></span></div><div id=toneBar role=group aria-label="Tom do playback"><button id=lower aria-label="Descer meio tom" title="Descer meio tom">−</button><button id=key title="Voltar ao tom original" aria-live=polite>Tom 0</button><button id=raise aria-label="Subir meio tom" title="Subir meio tom">+</button></div><button class=bare data-i=expand id=full aria-label="Tela cheia"></button></div>
@@ -432,7 +443,7 @@ body:has(#console323.big) header,body:has(#console323.big) #tabs{display:none!im
 <div id=power><div id=rail role=meter aria-label="Energia da plateia" aria-valuemin=0 aria-valuemax=100 aria-orientation=vertical><div id=charge></div><i aria-hidden=true id=star20 style="--h:20%">★</i><i aria-hidden=true id=star40 style="--h:40%">★</i><i aria-hidden=true id=star60 style="--h:60%">★</i><i aria-hidden=true id=star80 style="--h:80%">★</i><i aria-hidden=true id=star100 style="--h:100%">★</i></div><b id=extra>0%</b></div>
 <div id=words><h1 id=line></h1><div id=next class="duoNext"></div></div>
 <button hidden class=primary id=again>Preparar segundo cantor</button><div class=between><div id=name></div><span id=mini hidden></span><button class=bare data-i=edit id=edit>Letra</button></div></div>
-</div><div id=transport><div hidden id=adjustLines><p id=markInfo></p><p>Escolha a frase e toque em “Começou agora” quando ela começar. Marque outra mais adiante para ajustar o ritmo.</p><select id=pickLine aria-label="Frase para sincronizar"></select><button id=takeMark>Começou agora</button><button id=undoMark>Desfazer</button><button id=resetMark>Restaurar</button></div><div class=tools><button id=alignFirst hidden>1ª frase agora</button><button id=calibrate>Sincronizar</button><button id=find>Buscar letra</button><button id=approve>Confirmar letra</button><button id=earlier aria-label="Adiantar letra">−0,5 s</button><button id=later aria-label="Atrasar letra">+0,5 s</button><span id=rating class=mut></span></div><p id=sync></p><div style="margin-top:12px" id=progress class="row mut"><span id=time>0:00</span><input type=range min=0 max=30 step=.01 value=0 id=seek aria-label="Posição"><span id=end></span></div>
+</div><div id=transport><div hidden id=adjustLines><p id=markInfo></p><p>Escolha a frase e toque em “Começou agora” quando ela começar. Marque outra mais adiante para ajustar o ritmo.</p><select id=pickLine aria-label="Frase para sincronizar"></select><button id=takeMark>Começou agora</button><button id=undoMark>Desfazer</button><button id=resetMark>Restaurar</button></div><div class=tools><button id=alignFirst hidden>1ª frase agora</button><button id=calibrate>Sincronizar</button><button id=find>Buscar letra</button><button id=approve>Confirmar letra</button><button id=earlier aria-label="Adiantar letra">−0,5 s</button><button id=later aria-label="Atrasar letra">+0,5 s</button><span id=rating class=mut></span></div><div id="pitchStrip" hidden><b id="pitchStatus" aria-live="polite"></b><button id="pitchEdit">Cantor e tom</button><button id="pitchHelp">Como usar o Transpose ↗</button></div><p id=sync></p><div style="margin-top:12px" id=progress class="row mut"><span id=time>0:00</span><input type=range min=0 max=30 step=.01 value=0 id=seek aria-label="Posição"><span id=end></span></div>
 <div id=playLevel><label for=vol>Playback</label><button id=vLess aria-label="Diminuir volume do playback">−</button><input type=range id=vol min=0 max=1 value=.8 step=.01 aria-label="Volume do playback"><button id=vMore aria-label="Aumentar volume do playback">+</button><output id=volumeText for=vol>80%</output></div><div id=controls><div class=row><button class=bare data-i=volume id=mute aria-label="Som"></button></div>
 <div class=row><button class=bare data-i=prev id=prev aria-label="Anterior"></button><button class=primary data-i=play id=play aria-label="Reproduzir"></button><button class=bare data-i=skip id=skip aria-label="Próxima"></button></div>
 <div id=mix><button id=fxMute title="Silenciar ou reativar as reações" aria-pressed=false>🔊 Reações</button><input type=range id=fx min=0 max=22 value=12 step=1 aria-label="Volume das reações em relação à música"><b id=fxValue>12%</b></div><button class=bare data-i=timer id=timer>3 s</button></div></div></section>
@@ -2172,7 +2183,10 @@ function duetEditor(){
   const settings=options()
   if(enabled&&settings.names[0].toLowerCase()===settings.names[1].toLowerCase()){$('dTiming').textContent='Use nomes diferentes para identificar as duas vozes.';return}
   if(enabled){duel=null;$('again').hidden=true}
+  const prior=s.duet
   s.duet={...settings,enabled,key:duetKey(lines),assign:plan.parts}
+  try{if(s.file&&['playing','count'].includes(state))tune(preferred(s));loadTone(s)}
+  catch{s.duet=prior;$('dTiming').textContent='Pause a faixa para mudar o tom da dupla.';return}
   $('modal').close();rendered=null;panel();queue();if(!finished)draw();saveAll()
  }
  $('duoSave').onclick=()=>apply(true);$('duoOff').onclick=()=>apply(false)
@@ -2275,6 +2289,7 @@ function videoState(v,n){
  if(showMode)dismiss()
  state='playing';pos=videoClock();updateVideoDuration()
  $('videoNote').textContent='YouTube • Reproduzindo'
+ if(!v.pitchShown){v.pitchShown=true;say('Transpose • Confira na extensão o ajuste de '+stepText(preferred(current)))}
  }else if(n===0){
  if(finished||!v.started)return
  v.started=false;finished=true;state='idle';pos=current.duration;draw();refreshBoard();endShow();return
@@ -2389,7 +2404,7 @@ function queue(){
  if(requests.has(s)){let badge=document.createElement('span');badge.className='requestTag';badge.textContent='Pedido de '+requests.get(s).name+' #'+requests.get(s).id.slice(-4);el.querySelector('b').parentNode.append(badge)}
  el.firstChild.onclick=()=>{select(s);if(innerWidth<881)$('stage').scrollIntoView({behavior:'smooth'})};el.lastChild.onclick=()=>{if(tracks.length===1){if(s.demo)return say('Adicione uma faixa primeiro.');tracks.push({title:'Teste de palco',demo:true,kind:'Sem áudio',duration:24,raw:'Solte a sua voz'})}tracks.splice(i,1);if(s.url){URL.revokeObjectURL(s.url);delete s.url}if(current===s)select(tracks[i]||tracks[0]);else queue();saveAll()};$('queue').append(el)});}
 function reset(){refreshBoard();dismiss();freshCrowd();frameSession++;lastValue=null;voices.clear();votes.clear();skipped=false;$('rating').textContent='';lastBin=-1;live=0;samples.clear();$('score').textContent='—';finished=false}
-function select(s){if(current&&current!==s)requests.delete(current);a.pause();rendered=null;tracking=false;undoStack=[];$('adjustLines').hidden=true;if(current!==s)duel=null;$('again').hidden=true;delay=s.seconds??3;$('timer').innerHTML=icon('timer')+delay+' s';state='idle';current=s;mountVideo(s);offset=s.offset||0;[low,high]=s.band||[48,72];pos=0;reset();a.removeAttribute('src');if(s.url)a.src=s.url;a.load();setLevel()
+function select(s){if(current&&current!==s)requests.delete(current);a.pause();rendered=null;tracking=false;undoStack=[];$('adjustLines').hidden=true;if(current!==s)duel=null;$('again').hidden=true;delay=s.seconds??3;$('timer').innerHTML=icon('timer')+delay+' s';state='idle';current=s;loadTone(s);mountVideo(s);offset=s.offset||0;[low,high]=s.band||[48,72];pos=0;reset();a.removeAttribute('src');if(s.url)a.src=s.url;a.load();setLevel()
  $('name').textContent=s.title;$('seek').max=s.duration;$('end').textContent=fmt(s.duration);s.lines=parse(s);queue();draw();voice();panel();graph()}
 function draw(){
  $('seek').value=pos;$('time').textContent=fmt(pos)
@@ -2964,7 +2979,7 @@ $('library').onclick=()=>{
  if(!(s.title+' '+(s.person||'')).toLowerCase().includes(q))continue
  let row=document.createElement('div');row.innerHTML='<hr><b></b><p></p><button></button> <button class=bare>Excluir</button>'
  row.querySelector('b').textContent=s.title+(s.person?' • '+s.person:'')
- row.querySelector('p').textContent=[s.file?'Com áudio':videoSong(s)?'YouTube':'Sem áudio',keyDisplay(s.key||0),(s.anchors?.length||0)+' marcações',s.edited?new Date(s.edited).toLocaleString('pt-BR'):''].join(' · ')
+ row.querySelector('p').textContent=[s.file?'Com áudio':videoSong(s)?'YouTube':'Sem áudio',(videoSong(s)?'Sugestão '+stepText(preferred(s)):keyDisplay(s.key||0)),(s.anchors?.length||0)+' marcações',s.edited?new Date(s.edited).toLocaleString('pt-BR'):''].join(' · ')
  let [open,del]=row.querySelectorAll('button')
  open.textContent=tracks.includes(s)?'Abrir na fila':'Adicionar à fila'
  open.onclick=()=>{
@@ -3010,7 +3025,7 @@ async function importBackup(f){
  for(let {metadata:m,size,name,type} of songs){
  if(!Number.isSafeInteger(size)||size<0||offset+size>f.size||typeof m.title!=='string'||typeof m.raw!=='string'||!(Number.isFinite(m.duration)&&m.duration>0))throw Error()
  let item={uid:token()}
- for(let k of ['title','raw','duet','duration','key','manualTone','lyricSeconds','lag','scale','anchors','credit','guide','guideName','offset','band','seconds','person','kind','review','fixed','id','link'])if(k in m)item[k]=m[k]
+ for(let k of ['title','raw','duet','toneProfiles','duration','key','manualTone','lyricSeconds','lag','scale','anchors','credit','guide','guideName','offset','band','seconds','person','kind','review','fixed','id','link'])if(k in m)item[k]=m[k]
  if(!['undefined','string'].includes(typeof item.person)||!['undefined','string'].includes(typeof item.id)||['__proto__','constructor','prototype'].includes(item.id))throw Error()
  if(typeof m.photo==='string'&&m.photo.startsWith('data:image/jpeg;base64,'))item.photo=m.photo
  if(size)item.file=new File([f.slice(offset,offset+size)],name||'playback',{type:type||'audio/mpeg'})
@@ -3087,7 +3102,7 @@ let analyzing=false
 const estimates=new WeakMap()
 function paintTone(){
  if(videoSong(current)){
- let b=$('key');b.textContent='Vídeo';b.title='Tom original do YouTube';b.setAttribute('aria-label',b.title);return
+ let b=$('key');const k=preferred(current);b.textContent=(k>0?'+':'')+k;const tag=document.createElement('small');tag.textContent='Manual';b.append(tag);b.title='Sugestão para o Transpose • ajuste manual';b.setAttribute('aria-label',b.title);return
  }
  const s=current,f=s?.file
  let out=$('key'),info=f&&estimates.get(f),n=s?.manualTone??info?.n,k=s?.key||0
@@ -3123,13 +3138,72 @@ function keyDisplay(k){
  const amount=['0','½','1','1½','2','2½','3'][Math.abs(k)]
  return 'Tom '+(k>0?'+':k<0?'−':'')+amount
 }
+function toneNum(k){return Number.isInteger(k)&&Math.abs(k)<=6?k:0}
+function stepText(k){return (k>0?'+':'')+k+(Math.abs(k)===1?' semitom':' semitons')}
+function profileName(s){return duoOn(s)?duoTitle(s):singer(s)}
+function toneId(s,name=singer(s)){
+ const norm=x=>String(x||'').normalize('NFC').trim().replace(/\s+/g,' ').toLowerCase()
+ return duoOn(s)?'duo:'+JSON.stringify(duoNames(s.duet).slice(0,2).map(norm).sort()):'solo:'+norm(name)
+}
+function toneMap(s){
+ if(!Array.isArray(s.toneProfiles)){
+  s.toneProfiles=[[toneId(s,s.person||''),toneNum(s.key),String(s.person||'')]]
+ }
+ return s.toneProfiles
+}
+function preferred(s,name=singer(s)){
+ const id=toneId(s,name)
+ return toneNum(toneMap(s).find(r=>Array.isArray(r)&&r[0]===id)?.[1])
+}
+function rememberTone(s,k){
+ const id=toneId(s)
+ s.toneProfiles=[[id,toneNum(k),profileName(s)],...toneMap(s).filter(r=>Array.isArray(r)&&r[0]!==id)]
+ s.key=videoSong(s)?0:toneNum(k)
+}
+function loadTone(s){s.key=videoSong(s)?0:preferred(s)}
+function toneSummary(s){
+ const k=preferred(s),n=profileName(s)||'Sem nome'
+ return (videoSong(s)?'Transpose manual':s.file?'Tom do playback':'Sem playback')+' · '+n+' · '+stepText(k)
+}
+function toneBarInfo(){
+ const s=current,yt=videoSong(s)
+ $('pitchStrip').hidden=!yt&&!s.file
+ $('pitchStatus').textContent=toneSummary(s)
+ $('pitchHelp').hidden=!yt
+ $('pitchEdit').textContent=duoOn(s)?'Dueto':'Cantor e tom'
+ if($('hubPitch')){if($('hub')?.open)$('hub').dispatchEvent(new Event('pitchchange'));$('hubPitch').hidden=!yt;$('hubTom').querySelector('.t').innerHTML=yt?'Sugestão<small>Transpose manual</small>':'Tom<small>Meio tom por vez</small>'}
+}
+function pitchHelp(){
+ const ua=navigator.userAgent
+ const mobile=/Android|iPhone|iPad|Mobile/i.test(ua)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1
+ const edge=/Edg\//.test(ua),brave=!!navigator.brave
+ const browser=mobile?'Celular ou tablet':edge?'Microsoft Edge':/OPR\//.test(ua)?'Opera':/Vivaldi/.test(ua)?'Vivaldi':brave?'Brave':/Firefox/.test(ua)?'Firefox':/Chrome/.test(ua)?'Chrome ou compatível':/Safari/.test(ua)?'Safari':'Navegador não identificado'
+ const ok=!mobile&&(edge||brave||/Chrome\//.test(ua))
+ const edgeUrl='https://microsoftedge.microsoft.com/addons/detail/transpose-%E2%96%B2%E2%96%BC-pitch-%E2%96%B9-spee/nakcigkhphkecnebinpgpdpbjfjgilkl'
+ const chromeUrl='https://chromewebstore.google.com/detail/transpose-%E2%96%B2%E2%96%BC-pitch-%E2%96%B9-spee/ioimlbgefgadofblnajllknopjboejda'
+ box('Transpose no YouTube',`<div id="pitchGuide"><small>${browser}</small><h3 id="pitchSong"></h3><b id="pitchValue"></b>
+ <p>O Palco guarda a sugestão. A mudança de som é manual e depende da extensão no computador que toca a música.</p>
+ <p>${ok?'Abra a loja oficial e instale o Transpose se ainda precisar.':'Use o Edge, Chrome ou Brave no computador. Para mudar o tom diretamente no Palco, carregue um arquivo local autorizado.'}</p>
+ <div class="row" style="flex-wrap:wrap"><a target="_blank" rel="noopener noreferrer" href="${edge||!ok?edgeUrl:chromeUrl}">${edge||!ok?'Instalar no Edge':'Chrome Web Store'}</a><a target="_blank" rel="noopener noreferrer" href="${edge||!ok?chromeUrl:edgeUrl}">${edge||!ok?'Chrome Web Store':'Instalar no Edge'}</a></div>
+ <ol><li>Inicie o vídeo e abra a extensão na mesma aba.</li><li>Confira as permissões pedidas para o Palco e o YouTube. O vídeo incorporado pode não ser reconhecido.</li><li>Ajuste a altura em semitons e mantenha a velocidade em 100%.</li><li>Confira o valor a cada troca de música. Para o tom original, volte a zero na extensão.</li></ol>
+ <a href="https://transpose.video/pt-br/faq/" target="_blank" rel="noopener noreferrer">Ajuda do Transpose ↗</a></div>`)
+ $('pitchSong').textContent=current.title
+ $('pitchValue').textContent=toneSummary(current)
+}
+$('pitchHelp').onclick=pitchHelp
+$('pitchEdit').onclick=()=>duoOn(current)?duetEditor():adjust()
+
 function changeKey(step){
+ if(videoSong(current)){
+  const k=step===0?0:Math.max(-6,Math.min(6,preferred(current)+step))
+  rememberTone(current,k);panel();saveAll();return
+ }
  if(!current.file){say('Anexe um playback local em Ajustes para alterar o tom.');return}
  const old=current.key||0,k=step===0?0:Math.max(-6,Math.min(6,old+step))
  if(old===k)return
  try{if(state==='playing'||state==='count')tune(k)}
  catch{try{tune(old)}catch{}say('O navegador não conseguiu alterar o tom.');return}
- current.key=k;panel();voice();graph();saveAll()
+ rememberTone(current,k);panel();voice();graph();saveAll()
 }
 $('lower').onclick=()=>changeKey(-1)
 $('raise').onclick=()=>changeKey(1)
@@ -3137,21 +3211,23 @@ $('key').onclick=()=>changeKey(0)
 function panel(){
  let s=current;$('alignFirst').hidden=!s.raw||!!s.anchors?.length;$('who').textContent=duoOn(s)?duoTitle(s):singer(s)||'Escolher cantor'
  $('duoBtn').textContent=duoOn(s)?'Dueto ativo':'Dueto';$('duoBtn').setAttribute('aria-pressed',String(duoOn(s)));paintTone()
- $('lower').disabled=videoSong(s)||s.key===-6;$('raise').disabled=videoSong(s)||s.key===6;$('key').disabled=videoSong(s)
+ const off=!s.file&&!videoSong(s),k=preferred(s)
+ $('lower').disabled=off||k===-6;$('raise').disabled=off||k===6;$('key').disabled=off
+ toneBarInfo()
 
  const diff=s.review&&s.lyricSeconds&&(s.file||s.fixed)?Math.abs(s.lyricSeconds-s.duration):0
- $('sync').textContent=statusOf(s)+(diff>3?' • Versões com '+diff.toFixed(1)+' s de diferença. Confira a primeira frase em Sincronizar.':'')+' · Letra '+(s.lag>0?'+':'')+(s.lag||0)+' s'+(s.credit?' · '+s.credit:'')+(videoSong(s)?' · YouTube • Tom original':s.link&&!s.file?' · Play para anexar áudio':'')
+ $('sync').textContent=statusOf(s)+(diff>3?' • Versões com '+diff.toFixed(1)+' s de diferença. Confira a primeira frase em Sincronizar.':'')+' · Letra '+(s.lag>0?'+':'')+(s.lag||0)+' s'+(s.credit?' · '+s.credit:'')+(videoSong(s)?' · YouTube • Ajuste o tom na extensão':s.link&&!s.file?' · Play para anexar áudio':'')
  $('avatar').hidden=duoOn(s)||requests.has(s)||!s.photo;if(s.photo)$('avatar').src=s.photo
  $('line').style.fontSize=s.font?s.font+'%':''
  $('round').textContent=duel?'Duelo • '+(duel.first?'2/2':'1/2'):'Duelo'
 }
 function adjust(){
  let s=current
- box('Preparar apresentação',`<label>Cantor<input maxlength=45 id=person placeholder="Nome no palco"></label><label>Foto opcional<input type=file accept="image/*" id=pic></label>
+ box('Preparar apresentação',`<label>Cantor<input maxlength=45 id=person list="knownPitch" placeholder="Nome no palco"><datalist id="knownPitch"></datalist></label><label>Foto opcional<input type=file accept="image/*" id=pic></label>
  <label>Nome da faixa<input id=songtitle></label>
  <label>Playback autorizado do aparelho<input type=file id=attach accept="audio/*,video/mp4"></label>
- <p id=source></p><label>Tom original do arquivo<select id=originalTone><option value="">Detectar automaticamente</option></select></label><p id=toneTip></p><label>Tom em semitons • <b id=kval></b><input type=range min=-6 max=6 step=1 id=transpose></label>
- <p>−2 desce um tom, +2 sobe um tom. A voz-guia acompanha a mudança. É necessário um arquivo local.</p>
+ <p id=source></p><label>Tom original do arquivo<select id=originalTone><option value="">Detectar automaticamente</option></select></label><p id=toneTip></p><label><span id="pitchLabel">Tom em semitons</span> • <b id=kval></b><input type=range min=-6 max=6 step=1 id=transpose></label>
+ <p id="pitchAdvice"></p>
  <label>Duração do relógio externo em segundos<input type=number min=5 id=dur></label>
  <label>Atraso da letra em segundos (negativo adianta)<input id=lag type=number step=.1></label>
  <label>Velocidade da letra em %<input type=number id=scale min=50 max=200></label>
@@ -3163,12 +3239,21 @@ function adjust(){
  let guess=estimates.get(s.file)
  $('toneTip').textContent=guess?.n!=null?'Estimativa • '+keyName(guess.n,0,true)+(guess.weak?' (incerta)':''):'O sinal ? indica dúvida. Se necessário, escolha a tonalidade original acima.'
  $('source').textContent=s.file?s.file.name:'Sem arquivo local. O link sozinho não permite alterar o áudio.'
- for(let [k,v] of Object.entries({person:singer(s),songtitle:s.title,transpose:s.key||0,dur:s.duration,lag:s.lag||0,scale:s.scale||100,seconds:delay,idx:tracks.indexOf(s)+1}))$(k).value=v
+ for(let [k,v] of Object.entries({person:singer(s),songtitle:s.title,transpose:preferred(s),dur:s.duration,lag:s.lag||0,scale:s.scale||100,seconds:delay,idx:tracks.indexOf(s)+1}))$(k).value=v
  $('dur').disabled=!!s.file
- ;($('transpose').oninput=()=>$('kval').textContent=$('transpose').value)()
+ for(const row of toneMap(s))if(Array.isArray(row)&&typeof row[0]==='string'&&row[0].startsWith('solo:')&&row[0].length>5)$('knownPitch').append(new Option(typeof row[2]==='string'&&row[2]?row[2]:row[0].slice(5)))
+ const showK=()=>$('kval').textContent=stepText(+$('transpose').value)
+ $('transpose').oninput=showK;showK()
+ $('person').oninput=()=>{$('transpose').value=preferred(s,$('person').value);showK()}
+ function advice(){
+  const yt=videoSong(s)&&!$('attach').files.length
+  $('pitchLabel').textContent=yt?'Sugestão para o Transpose':'Tom do playback'
+  $('pitchAdvice').textContent=(duoOn(s)?'Perfil da dupla '+duoTitle(s):'Preferência por cantor e faixa')+' • '+(yt?'Aplique o valor manualmente na extensão.':'−2 desce um tom e +2 sobe um tom. Use um arquivo local.')+' Ao trocar o nome, confira o valor antes de salvar.'
+ }
+ $('attach').onchange=advice;advice()
  $('keep').onclick=async e=>{
  let btn=e.target,f=$('attach').files[0],photo=$('pic').files[0],key=+$('transpose').value
- if(key&&!f&&!s.file){$('warning').textContent='Anexe um playback para mudar o tom.';return}
+ if(key&&!f&&!s.file&&!videoSong(s)){$('warning').textContent='Anexe um playback para mudar o tom.';return}
  let updates={key,manualTone:$('originalTone').value===''?null:+$('originalTone').value,person:$('person').value.trim(),title:$('songtitle').value.trim()||s.title,lag:+$('lag').value,scale:Math.min(200,Math.max(50,+$('scale').value||100)),seconds:+$('seconds').value,duration:s.file?s.duration:Math.max(5,+$('dur').value),fixed:true}
  let index=Math.max(0,Math.min(tracks.length-1,Math.floor(+$('idx').value)-1))
  btn.disabled=true
@@ -3180,7 +3265,7 @@ function adjust(){
  if(updates.person===singer(s))delete updates.person
  else requests.delete(s)
  }
- Object.assign(s,updates);tracks.splice(tracks.indexOf(s),1);tracks.splice(index,0,s);$('modal').close();select(s);saveAll()
+ Object.assign(s,updates);rememberTone(s,key);tracks.splice(tracks.indexOf(s),1);tracks.splice(index,0,s);$('modal').close();select(s);saveAll()
  }catch{btn.disabled=false;$('warning').textContent='Confira o formato do áudio ou da imagem.'}}
 }
 // Dois atrasos complementares com janelas de Hann. O relógio do áudio segue a 1x.
@@ -3463,7 +3548,7 @@ async function announceBoard(payload){
 let remoteSeen=0,remoteSeq=0
 function remoteBoard(){
  const s=current
- return {seq:++remoteSeq,playing:state==='playing'||state==='count',now:s&&!s.demo?String(s.title||'').slice(0,120):'',active:s&&!s.demo?songCode(s):'',lag:s?.lag||0,hasLyrics:!!s?.raw,canAlign:!!(s?.raw&&!s.anchors?.length),
+ return {seq:++remoteSeq,tone:s?toneSummary(s):'',pitch:s?preferred(s):0,mode:videoSong(s)?'manual':s?.file?'local':'off',playing:state==='playing'||state==='count',now:s&&!s.demo?String(s.title||'').slice(0,120):'',active:s&&!s.demo?songCode(s):'',lag:s?.lag||0,hasLyrics:!!s?.raw,canAlign:!!(s?.raw&&!s.anchors?.length),
   list:tracks.filter(t=>!t.demo).slice(0,80).map(t=>[songCode(t),String(t.title||'').slice(0,100),requests.has(t)?String(requests.get(t).name||'').slice(0,40):'',videoSong(t)?'YouTube':(t.file||t.url)?'Áudio':'Sem áudio'])}
 }
 async function announceRemote(){
@@ -3532,6 +3617,12 @@ function showRequests(){
 let remoteState=null
 function showRemote(){
  const b=remoteState;if(!b)return
+ $('remoteTone').textContent=b.tone+(b.mode==='manual'?' • Ajuste a extensão no PC.':'')
+ for(const [id,label] of [['lower','−1'],['key','Zerar'],['raise','+1']]){
+  const el=$('rc'+id);if(!el)continue
+  el.disabled=!['manual','local'].includes(b.mode)||id==='lower'&&b.pitch<=-6||id==='raise'&&b.pitch>=6
+  el.textContent=b.mode==='manual'?label+' sugestão':id==='key'?'Tom original':label+' semitom'
+ }
  $('lagInfo').textContent=b.hasLyrics?'Ajuste atual: '+(b.lag>0?'+':'')+String(b.lag).replace('.',',')+' s':'Esta música ainda não tem letra.'
  $('alignKey').disabled=!(b.canAlign&&b.playing)
  $('alignKey').title=b.canAlign?(b.playing?'':'Inicie a música e toque no começo da primeira frase.'):'Já há marcações. Ajuste pelo aparelho principal.'
@@ -3553,7 +3644,7 @@ function showRemote(){
 function readRemote(b){
  if(!remote||!b||!Array.isArray(b.list)||!Number.isSafeInteger(b.seq))return
  if(!b.list.every(r=>Array.isArray(r)&&/^[a-f0-9]{24}$/.test(r[0])&&typeof r[1]==='string'))return
- remoteState={playing:!!b.playing,now:String(b.now||''),active:String(b.active||''),lag:Number(b.lag)||0,hasLyrics:!!b.hasLyrics,canAlign:!!b.canAlign,list:b.list.map(r=>[r[0],String(r[1]),String(r[2]||''),String(r[3]||'')])}
+ remoteState={tone:String(b.tone||''),mode:b.mode,pitch:toneNum(b.pitch),playing:!!b.playing,now:String(b.now||''),active:String(b.active||''),lag:Number(b.lag)||0,hasLyrics:!!b.hasLyrics,canAlign:!!b.canAlign,list:b.list.map(r=>[r[0],String(r[1]),String(r[2]||''),String(r[3]||'')])}
  showRemote()
 }
 function readBoard(b){
@@ -3762,8 +3853,8 @@ function button(id,t,fn){let b=document.createElement('button');b.textContent=t;
 reactions.forEach((r,i)=>button('emotes',r,()=>send(String(i))))
 if(guest){
  document.querySelector('main').hidden=true;document.querySelector('nav').hidden=true;$('join').hidden=false
- if(remote){$('join').innerHTML='<h2>Controle do palco</h2><p>Inicie a primeira faixa no aparelho principal.</p><div id=keys></div><div id=lyricKeys><h3>Ajuste da letra</h3><small id=lagInfo class=muted>Aguardando o palco…</small><div class=pair></div><button id=alignKey type=button>1ª frase agora</button></div><div id=remoteQueueBox><div class=between><h3>Fila de músicas</h3><button id=remoteRefresh type=button>Atualizar</button></div><p id=remoteHint role=status>Aguardando o palco…</p><input id=remoteFilter type=search placeholder="Pesquisar música" hidden><div id=remoteQueue></div></div>'
- for(let [k,t] of Object.entries({play:'Reproduzir / pausar',prev:'Anterior',skip:'Próxima',mute:'Silenciar / ouvir',lower:'− Meio tom',raise:'+ Meio tom',key:'Tom original'}))button('keys',t,()=>send(k))
+ if(remote){$('join').innerHTML='<h2>Controle do palco</h2><p>Inicie a primeira faixa no aparelho principal.</p><output id=remoteTone aria-live=polite>Aguardando o tom…</output><div id=keys></div><div id=lyricKeys><h3>Ajuste da letra</h3><small id=lagInfo class=muted>Aguardando o palco…</small><div class=pair></div><button id=alignKey type=button>1ª frase agora</button></div><div id=remoteQueueBox><div class=between><h3>Fila de músicas</h3><button id=remoteRefresh type=button>Atualizar</button></div><p id=remoteHint role=status>Aguardando o palco…</p><input id=remoteFilter type=search placeholder="Pesquisar música" hidden><div id=remoteQueue></div></div>'
+ for(let [k,t] of Object.entries({play:'Reproduzir / pausar',prev:'Anterior',skip:'Próxima',mute:'Silenciar / ouvir',lower:'− Meio tom',raise:'+ Meio tom',key:'Tom original'})){button('keys',t,()=>send(k));const el=$('keys').lastElementChild;el.id='rc'+k;if(['lower','raise','key'].includes(k))el.disabled=true}
  for(let [k,t] of [['earlier','− 0,5 s'],['later','+ 0,5 s']]){let b=document.createElement('button');b.type='button';b.textContent=t;b.setAttribute('aria-label',k==='earlier'?'Adiantar letra 0,5 segundo':'Atrasar letra 0,5 segundo');b.onclick=()=>send(k);document.querySelector('#lyricKeys .pair').append(b)}
  $('alignKey').onclick=()=>send('alignFirst')
  $('remoteFilter').oninput=showRemote
@@ -3980,18 +4071,21 @@ select(tracks[0]);restore()
  }
  const tom=mk('div','hubTom','<span class=t>Tom<small>Meio tom por vez</small></span><div><button type=button id=hubLower aria-label="Descer meio tom">−</button><output id=hubKey></output><button type=button id=hubRaise aria-label="Subir meio tom">+</button></div>','tomrow')
  list.append(tom)
+ const hp=mk('button','hubPitch','Como usar o Transpose ↗')
+ hp.hidden=!videoSong(current);hp.onclick=go('pitchHelp');list.append(hp)
  for(const [id,t,sub,ic] of items.slice(5)){
   const b=mk('button',null,'<span class=i>'+icon(ic)+'</span><span class=t>'+t+'<small>'+sub+'</small></span><span class=go>›</span>');b.type='button';b.onclick=go(id);list.append(b)
  }
  const sync=()=>{const k=$('key'),sm=k.querySelector('small'),label=(k.firstChild?.textContent||'').trim()
-  $('hubKey').textContent=[label,sm?.textContent].filter(Boolean).join(' · ')||'—'
-  $('hubLower').disabled=$('lower').disabled;$('hubRaise').disabled=$('raise').disabled;$('hubKey').title=k.disabled?'':'Tocar para voltar ao tom original'}
+  $('hubKey').textContent=videoSong(current)?stepText(preferred(current)):[label,sm?.textContent].filter(Boolean).join(' · ')||'—'
+  $('hubLower').disabled=$('lower').disabled;$('hubRaise').disabled=$('raise').disabled;$('hubKey').title=k.disabled?'':videoSong(current)?'Zerar sugestão':'Tocar para voltar ao tom original'}
+ hub.addEventListener('pitchchange',sync)
  $('hubLower').onclick=()=>{$('lower').click();setTimeout(sync,60)}
  $('hubRaise').onclick=()=>{$('raise').click();setTimeout(sync,60)}
  $('hubKey').onclick=()=>{if(!$('key').disabled){$('key').click();setTimeout(sync,60)}}
  $('hubClose').onclick=()=>hub.close()
  hub.addEventListener('click',e=>{if(e.target===hub)hub.close()})
- const openHub=()=>{if(document.fullscreenElement)return say('Saia da tela cheia para abrir as configurações.');$('hubSong').textContent=($('name').textContent||'')+' • '+(current?.kind||'');sync();if(!hub.open)hub.showModal()}
+ const openHub=()=>{toneBarInfo();if(document.fullscreenElement)return say('Saia da tela cheia para abrir as configurações.');$('hubSong').textContent=($('name').textContent||'')+' • '+(current?.kind||'');sync();if(!hub.open)hub.showModal()}
 
  // Tela do cantor: QR plateia, 1ª frase agora, −0,5 s / +0,5 s e Configurações
  const tools=document.querySelector('#transport .tools')
