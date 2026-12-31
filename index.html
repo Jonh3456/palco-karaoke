@@ -397,14 +397,40 @@ body:has(#console323.big) header,body:has(#console323.big) #tabs{display:none!im
  .dActions button{padding:10px;font-size:13px}
  #dEditor input,#dEditor select{font-size:16px;padding:8px 5px}
 }
+
+#screen>.between:has(#duoGuide:not([hidden])){display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:6px;align-items:center}
+#screen #duoGuide{grid-column:2;grid-row:1;max-width:56cqw}
+#screen:has(#duoGuide:not([hidden])) #full{grid-column:3;grid-row:1;justify-self:end}
+#screen:has(#duoGuide:not([hidden])) #toneBar{grid-column:3;grid-row:1;margin-right:48px;justify-self:end}
+#screen:has(#duoGuide:not([hidden])) #status{justify-self:start;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;max-width:100%}
+#screen #duoGuide,#demoStage .duoGuide{font-size:clamp(12px,1.18vw,21px);gap:5px;flex-wrap:nowrap;margin:0 auto;min-width:0}
+.duoGuide :is(.duoNow,.duoThen){font-weight:700;min-width:0;padding:4px 9px;gap:5px;line-height:1.2;background:#0a081bdf;white-space:nowrap}
+.duoGuide .duoNow,.duoGuide .duoThen span{display:block;overflow:hidden;text-overflow:ellipsis}
+.duoGuide .duoThen{padding:2px 3px 2px 9px;flex-shrink:0;max-width:62%}
+.duoGuide .duoThen b{font-size:1em;padding:2px 6px}
+#demoStage{position:relative;padding-top:50px;padding-bottom:32px}
+#demoStage .duoGuide{position:absolute;top:12px;inset-inline:6px;width:fit-content;max-width:96%}
+@container (max-width:800px){
+ #screen>.between:has(#duoGuide:not([hidden])){grid-template-columns:30px minmax(0,1fr) 30px;gap:2px}
+ #screen #duoGuide{max-width:100%;font-size:11.5px;gap:3px}
+ #screen:has(#duoGuide:not([hidden])) #status{font-size:0;padding:5px}
+ #screen:has(#duoGuide:not([hidden])) #status:before{margin:0}
+ #screen:has(#duoGuide:not([hidden])) #toneBar{grid-column:1/-1;grid-row:2;margin:auto;justify-self:center}
+ #duoGuide .duoNow{padding:4px 5px}
+ #duoGuide .duoThen{padding-left:5px;gap:3px}
+ #duoGuide .duoThen b{padding:2px 4px}
+}
+@media(min-width:801px){
+ #console323:is(:fullscreen,.big) #screen #duoGuide{max-width:calc(100cqw - 490px)}
+}
 </style>
 <header><div class=row id=brand><svg viewBox="0 0 28 28" style="stroke-width:3"><path d="M3 12v4m5-9v14m6-18v22m6-16v10m5-7v4"/></svg>Palco</div><nav><button id=installApp hidden>Instalar</button><button id=invite data-i=qr aria-label="Convidar plateia">Convidar plateia</button><button id=add class=primary data-i=plus aria-label="Adicionar música">Adicionar música</button></nav></header>
-<main id=console323><section id=prep><div class=row><img hidden id=avatar alt=""><button id=who>Escolher cantor</button><button id=duoBtn>Dueto</button><button id=duoTest>Testar dueto</button><button id=prepare>Ajustes</button></div><div class=row><button id=tv322 title="Abrir uma janela só com o palco para o segundo monitor">Tela da TV</button><button id=round>Duelo</button><button id=previewShow>Testar festa</button><button id=ranking>Ranking</button><button id=remote>Controle remoto</button></div></section><section id=stage><div id=arena><div id=screen><canvas></canvas><div class=between><span id=status class=tag>Pronto para cantar</span><div id=toneBar role=group aria-label="Tom do playback"><button id=lower aria-label="Descer meio tom" title="Descer meio tom">−</button><button id=key title="Voltar ao tom original" aria-live=polite>Tom 0</button><button id=raise aria-label="Subir meio tom" title="Subir meio tom">+</button></div><button class=bare data-i=expand id=full aria-label="Tela cheia"></button></div>
+<main id=console323><section id=prep><div class=row><img hidden id=avatar alt=""><button id=who>Escolher cantor</button><button id=duoBtn>Dueto</button><button id=duoTest>Testar dueto</button><button id=prepare>Ajustes</button></div><div class=row><button id=tv322 title="Abrir uma janela só com o palco para o segundo monitor">Tela da TV</button><button id=round>Duelo</button><button id=previewShow>Testar festa</button><button id=ranking>Ranking</button><button id=remote>Controle remoto</button></div></section><section id=stage><div id=arena><div id=screen><canvas></canvas><div class=between><span id=status class=tag>Pronto para cantar</span><div id="duoGuide" class="duoGuide" hidden><span class="duoNow"></span><span class="duoThen"><span></span><b></b></span></div><div id=toneBar role=group aria-label="Tom do playback"><button id=lower aria-label="Descer meio tom" title="Descer meio tom">−</button><button id=key title="Voltar ao tom original" aria-live=polite>Tom 0</button><button id=raise aria-label="Subir meio tom" title="Subir meio tom">+</button></div><button class=bare data-i=expand id=full aria-label="Tela cheia"></button></div>
 <div id=shine aria-hidden=true></div><button id=audience hidden aria-label="Ver nomes da plateia"><span class=bubble id=latestCircle></span><b id=latestName></b><small id=headcount></small></button><button id=joinCard hidden aria-label="Ampliar QR da plateia" title="Ampliar QR da plateia"><span id=qrSmall></span><span><b>Entre na plateia</b><small id=networkText></small></span></button><div id=show hidden><div id=card><div id=badge></div><div id=headline></div>
 <div id=fight hidden><b id=leftName></b><i>VS</i><b id=rightName></b></div>
 <div id=machine hidden></div><div id=showNote></div><button id=showAction>Pular</button></div></div>
 <div id=power><div id=rail role=meter aria-label="Energia da plateia" aria-valuemin=0 aria-valuemax=100 aria-orientation=vertical><div id=charge></div><i aria-hidden=true id=star20 style="--h:20%">★</i><i aria-hidden=true id=star40 style="--h:40%">★</i><i aria-hidden=true id=star60 style="--h:60%">★</i><i aria-hidden=true id=star80 style="--h:80%">★</i><i aria-hidden=true id=star100 style="--h:100%">★</i></div><b id=extra>0%</b></div>
-<div id=words><div id="duoGuide" class="duoGuide" hidden><span class="duoNow"></span><span class="duoThen"><span></span><b></b></span></div><h1 id=line></h1><div id=next class="duoNext"></div></div>
+<div id=words><h1 id=line></h1><div id=next class="duoNext"></div></div>
 <button hidden class=primary id=again>Preparar segundo cantor</button><div class=between><div id=name></div><span id=mini hidden></span><button class=bare data-i=edit id=edit>Letra</button></div></div>
 </div><div id=transport><div hidden id=adjustLines><p id=markInfo></p><p>Escolha a frase e toque em “Começou agora” quando ela começar. Marque outra mais adiante para ajustar o ritmo.</p><select id=pickLine aria-label="Frase para sincronizar"></select><button id=takeMark>Começou agora</button><button id=undoMark>Desfazer</button><button id=resetMark>Restaurar</button></div><div class=tools><button id=alignFirst hidden>1ª frase agora</button><button id=calibrate>Sincronizar</button><button id=find>Buscar letra</button><button id=approve>Confirmar letra</button><button id=earlier aria-label="Adiantar letra">−0,5 s</button><button id=later aria-label="Atrasar letra">+0,5 s</button><span id=rating class=mut></span></div><p id=sync></p><div style="margin-top:12px" id=progress class="row mut"><span id=time>0:00</span><input type=range min=0 max=30 step=.01 value=0 id=seek aria-label="Posição"><span id=end></span></div>
 <div id=playLevel><label for=vol>Playback</label><button id=vLess aria-label="Diminuir volume do playback">−</button><input type=range id=vol min=0 max=1 value=.8 step=.01 aria-label="Volume do playback"><button id=vMore aria-label="Aumentar volume do playback">+</button><output id=volumeText for=vol>80%</output></div><div id=controls><div class=row><button class=bare data-i=volume id=mute aria-label="Som"></button></div>
@@ -1913,13 +1939,79 @@ let current,a=new Audio(),state='idle',pos=0,start=0,deadline=0,delay=3,low=48,h
 const fmt=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0')
 const stampSeconds=(m,s)=>Number(m)*60+Number(s.replace(',','.'))
 const stampText=t=>{let cs=Math.max(0,Math.round(t*100));return [Math.floor(cs/6000),Math.floor(cs/100)%60].map(x=>String(x).padStart(2,'0')).join(':')+'.'+String(cs%100).padStart(2,'0')}
+function lyricNorm(t){
+ return String(t).normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim()
+}
+function sectionName(t){
+ const v=lyricNorm(t).replace(/^\d+\s+/,'').replace(/\s+(?:final|\d+x?|x\d+)$/,'')
+ if(/^(juntos|ambos|todos|dueto|final|outro|ponte)$/.test(v)&&!/^[\[(]/.test(t)&&!t.endsWith(':'))return ''
+ if(/^(refrao|coro|chorus|refrain|juntos|ambos|dueto|todos)$/.test(v))return 'chorus'
+ if(/^(pre ?refrao|pre ?chorus|pre ?coro)$/.test(v))return 'pre'
+ if(/^(verso|estrofe|verse)$/.test(v))return 'verse'
+ if(/^(ponte|bridge)$/.test(v))return 'bridge'
+ if(/^(final|outro|coda)$/.test(v))return 'end'
+ return ''
+}
+function arrangeSong(lines,ids,parts,c,first){
+ const n=ids.length,rows=ids.map(i=>lines[i]),keys=rows.map(r=>lyricNorm(r[1]))
+ const types=rows.map(r=>r[3]?.kind||'')
+ const breaks=rows.map((r,j)=>!j||!!r[3]?.start||ids[j]!==ids[j-1]+1||r[3]?.timed&&r[0]-rows[j-1][0]>=7)
+ const group=types.map(t=>t==='chorus')
+ // Only infer a chorus from non-overlapping occurrences of a consecutive phrase pair.
+ if(!group.includes(true)){
+  const pairs=new Map()
+  for(let j=0;j<n-1;j++){
+   if(types[j]||types[j+1]||breaks[j+1]||!keys[j]||!keys[j+1]||keys[j]===keys[j+1])continue
+   const key=keys[j]+'|'+keys[j+1]
+   if(!pairs.has(key))pairs.set(key,[])
+   pairs.get(key).push(j)
+  }
+  for(const at of pairs.values())if(at.at(-1)-at[0]>=2)for(const j of at)group[j]=group[j+1]=true
+  if(group.filter(Boolean).length>n*.8)group.fill(false)
+ }
+ const chorus=group.slice()
+ if(c.finale!==false&&n>=5){
+  let count=types[n-1]==='end'?n:Math.min(2,Math.floor(n/3))
+  for(let j=n-1;j>=0&&count>0;j--,count--){
+   if(types[n-1]==='end'&&types[j]!=='end')break
+   if(group[j]||j===n-1&&group[j-1]&&types[j]!=='end')break
+   group[j]=true
+   if(breaks[j])break
+  }
+ }
+ const blocks=[]
+ for(let j=0;j<n;j++){
+  if(group[j]){parts[ids[j]]=2;continue}
+  if(breaks[j]||group[j-1]||types[j]!==types[j-1])blocks.push([])
+  blocks.at(-1).push(j)
+ }
+ let turn=first
+ for(const block of blocks){
+  const kind=types[block[0]],size=block.length
+  let chunks=1
+  if(kind==='bridge')chunks=size
+  else if(!kind&&(blocks.length===1||size>8)){
+   chunks=Math.ceil(size/4)
+   if(blocks.length===1&&size>=2)chunks=Math.max(2,chunks)
+  }
+  for(let k=0;k<chunks;k++){
+   const lo=Math.round(k*size/chunks),hi=Math.round((k+1)*size/chunks)
+   for(let x=lo;x<hi;x++)parts[ids[block[x]]]=turn
+   turn=1-turn
+  }
+ }
+ return new Set(ids.filter((i,j)=>chorus[j]))
+}
+
 function parse(s){
  const shift=Number(s.raw.match(/\[offset:\s*([+-]?\d+)\]/i)?.[1]||0)/1000
- let rows=[]
+ let rows=[],kind="",start=true
  for(let l of s.raw.split(/\r?\n/)){
-  l=l.trim();if(!l||/^\[[a-z]+:/i.test(l))continue
+  l=l.trim();if(!l){start=true;continue}if(/^\[[a-z]+:/i.test(l))continue
   let stamps=[],m
   while((m=l.match(/^\[(\d+):(\d+(?:[.,]\d+)?)\]\s*/))){stamps.push(stampSeconds(m[1],m[2]));l=l.slice(m[0].length)}
+  const label=sectionName(l)
+  if(label){kind=label;start=true;continue}
   if(!stamps.length)stamps.push(null)
   for(let at of stamps){
    let parts=[],prev=0,t=at==null?null:at-shift
@@ -1928,8 +2020,9 @@ function parse(s){
     t=stampSeconds(mark[1],mark[2])-shift+(at-stamps[0]);prev=mark.index+mark[0].length
    }
    if(prev<l.length||prev)parts.push([t,l.slice(prev)])
-   rows.push([at==null?null:at-shift,parts.map(x=>x[1]).join(''),prev?parts:[]])
+   rows.push([at==null?null:at-shift,parts.map(x=>x[1]).join(''),prev?parts:[],{kind,start,timed:at!=null}])
   }
+  start=false
  }
  for(let i=0;i<rows.length;){
   if(rows[i][0]!=null){i++;continue}
@@ -1974,17 +2067,20 @@ function divideVoices(lines,c={}){
  const parts=lines.map(()=>-1),ids=[]
  lines.forEach((row,i)=>{if(vocalText(row[1]))ids.push(i)})
  const N=ids.length,first=c.first===1?1:0,each=[1,2,4].includes(c.each)?c.each:0
+ let chorus=new Set()
+ if(!each)chorus=arrangeSong(lines,ids,parts,c,first)
+ else {
  let voice=first,from=0
  const end=N-(c.finale!==false&&N>=5?Math.min(each===4?1:2,Math.floor(N/3)):0)
  for(let j=0;j<N;j++){
   const i=ids[j],prev=ids[j-1]
   if(j>=end){parts[i]=2;continue}
   if(j){
-   const count=j-from,span=lines[i][0]-lines[ids[from]][0],gap=lines[i][0]-lines[prev][0]
-   const split=each?count>=Math.min(each,Math.max(1,end-1)):count>=(end<=6?2:4)||span>=16||(count>=2&&(gap>=6||i-prev>1||/[.!?…]$/.test(lines[prev][1].trim())&&span>=8))||(from===0&&j===Math.ceil(end/2)&&end<=4)
+   const split=j-from>=Math.min(each,Math.max(1,end-1))
    if(split&&lines[i][0]>lines[prev][0]){from=j;voice=1-voice}
   }
   parts[i]=N===1?2:voice
+ }
  }
  if(c.key===duetKey(lines)&&Array.isArray(c.assign))for(const i of ids)if([0,1,2].includes(c.assign[i]))parts[i]=c.assign[i]
  const next=Array(lines.length),after=Array(lines.length)
@@ -1994,7 +2090,7 @@ function divideVoices(lines,c={}){
   next[i]=parts[i]>=0&&upcoming>=0&&parts[i]===parts[upcoming]?next[upcoming]:upcoming
   if(parts[i]>=0)upcoming=i
  }
- return {parts,ids,next,after,first:ids[0]??-1,names:duoNames(c)}
+ return {parts,ids,next,after,chorus,first:ids[0]??-1,names:duoNames(c)}
 }
 function duoPlan(s){
  let entry=duoPlans.get(s.lines)
@@ -2007,14 +2103,14 @@ function showDuoGuide(root,plan,i,t,timeAt,preroll=false){
  const role=preroll?-1:(plan.parts[i]??-1)
  const k=i<0?plan.first:preroll&&plan.parts[i]>=0?i:plan.next[i]
  const nextRole=plan.parts[k]??-1,seconds=k>=0?Math.max(0,Math.ceil(timeAt(k)-t)):0
- const guide=root.querySelector('.duoGuide'),now=root.querySelector('.duoNow'),then=root.querySelector('.duoThen')
+ const guide=root.id==='words'?$('duoGuide'):root.querySelector('.duoGuide'),now=guide.querySelector('.duoNow'),then=guide.querySelector('.duoThen')
  putDuoColor(root,role);putDuoColor(now,role);putDuoColor(then,nextRole)
  putDuoText(now,role<0?(k>=0?'Prepare-se':'Instrumental'):(role===2?'Cantem juntos':'Agora · '+plan.names[role]))
  then.hidden=k<0
  if(k>=0){
   putDuoText(then.querySelector('span'),(role===2||nextRole===2?'A seguir · ':'Entra · ')+plan.names[nextRole])
   putDuoText(then.querySelector('b'),seconds>5?fmt(seconds):seconds+' s')
-  then.classList.toggle('soon',seconds<=5)
+  then.classList.toggle('soon',seconds<=3)
  }
  guide.hidden=false
  const nx=preroll?k:i<0?plan.first:plan.after[i]
@@ -2041,9 +2137,9 @@ function duetEditor(){
  <p>Duas vozes na mesma música. A pontuação é da dupla.</p>
  <div class="dPair"><label data-voice="0">Voz 1 · azul<input id="duoA" maxlength="24" placeholder="Voz 1"></label><label data-voice="1">Voz 2 · rosa<input id="duoB" maxlength="24" placeholder="Voz 2"></label></div>
  <div class="dPair"><label>Começa cantando<select id="duoFirst"><option value="0">Voz 1</option><option value="1">Voz 2</option></select></label>
- <label>Troca de voz<select id="duoEvery"><option value="0">Automática</option><option value="1">A cada frase</option><option value="2">A cada 2 frases</option><option value="4">A cada 4 frases</option></select></label></div>
+ <label>Troca de voz<select id="duoEvery"><option value="0">Estrofes e refrões</option><option value="1">A cada frase</option><option value="2">A cada 2 frases</option><option value="4">A cada 4 frases</option></select></label></div>
  <label class="dCheck"><input id="duoEnd" type="checkbox"> Final juntos em dourado (a partir de 5 frases)</label>
- <p id="dTiming"></p>
+ <div class="row" style="flex-wrap:wrap;margin-top:10px"><button id="dAuto">Redistribuir por estrofes</button><small id="dReport" style="flex:1;min-width:145px"></small></div><p id="dTiming"></p>
  <details id="dDetails"><summary>Conferir e ajustar quem canta</summary><p>Toque na voz de cada frase para alternar entre azul, rosa e juntos. Alterar a divisão acima refaz os trechos.</p><div id="dRows"></div></details>
  <div class="dActions"><button class="primary" id="duoSave">Ativar dueto</button><button id="duoTry">Testar dueto</button><button id="duoOff">Voltar ao solo</button></div></div>`)
  $('duoA').value=c.names?names[0]:String(singer(s)).slice(0,24);$('duoB').value=c.names?names[1]:''
@@ -2054,16 +2150,20 @@ function duetEditor(){
  function rebuild(keep=false){
   plan=divideVoices(lines,keep?c:options())
   const dst=$('dRows');dst.replaceChildren()
+  const saved=keep&&c.key===duetKey(lines)&&Array.isArray(c.assign)
+  $('dReport').textContent=saved?'Divisão salva. Use Redistribuir para criar uma nova sugestão.':+$('duoEvery').value?'Troca por quantidade de frases.':plan.chorus.size?'Possível refrão em '+plan.chorus.size+' frases. Confira a divisão abaixo.':'Sem refrão identificado. Confira as estrofes abaixo.'
   $('dTiming').textContent=plan.ids.length<2?'Adicione uma letra com duas ou mais frases. Você já pode testar com o exemplo.':(!/^\s*\[\d+:\d+/m.test(s.raw)?'Tempos estimados. Use Sincronizar para acertar as entradas.':'A troca acompanha os tempos da letra e os ajustes de sincronização.')
   $('duoSave').disabled=plan.ids.length<2
   for(const i of plan.ids){
    const row=document.createElement('div'),time=document.createElement('small'),txt=document.createElement('span'),btn=document.createElement('button')
    time.textContent=fmt(Math.max(0,mapped(lines[i][0],s)));txt.textContent=lines[i][1]
+   if(plan.chorus.has(i)&&!saved){const badge=document.createElement('small');badge.style.cssText='display:block;color:#ffda61';badge.textContent=lines[i][3]?.kind==='chorus'?'Refrão':'Possível refrão';txt.prepend(badge)}
    const redraw=()=>{putDuoColor(btn,plan.parts[i]);btn.textContent=duoLabels[plan.parts[i]]}
    btn.onclick=()=>{plan.parts[i]=(plan.parts[i]+1)%3;redraw()};redraw();row.append(time,txt,btn);dst.append(row)
   }
  }
  rebuild(true)
+ $('dAuto').onclick=()=>{$('duoEvery').value='0';rebuild()}
  for(const id of ['duoFirst','duoEvery','duoEnd'])$(id).onchange=()=>rebuild()
  $('duoTry').onclick=()=>duetDemo(options())
  function apply(enabled){
@@ -2082,6 +2182,7 @@ function duetDemo(settings){
  if(dlg.open)return
  const root=$('demoStage'),lines=['A luz do palco acendeu','Eu começo a cantar','Ouço a sua voz chegar','É minha vez de responder','Duas vozes, um só som','Vamos juntos celebrar'].map((v,i)=>[4+3*i,v])
  const c=settings||current?.duet||{}
+ if(!c.each&&c.finale!==false)lines[4][3]={kind:'chorus',start:true},lines[5][3]={kind:'chorus'}
  const plan=divideVoices(lines,{names:c.names||['Ana','Leo'],first:c.first,each:c.each,finale:c.finale})
  const entries=plan.ids.filter(i=>i===0||plan.parts[i]!==plan.parts[i-1]).map(i=>lines[i][0])
  const slider=$('demoSeek'),btn=$('demoPlay')

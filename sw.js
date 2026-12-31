@@ -1,4 +1,4 @@
-const version='palco-shell-dueto55'
+const version='palco-shell-dueto57'
 const assets=['./','./index.html','./palco-jogos.mp3','./mosaicos.png','./manifest.webmanifest','./192.png','./512.png','./180.png','./maskable.png']
 self.oninstall=e=>e.waitUntil(caches.open(version).then(c=>Promise.all(assets.map(p=>c.add(p).catch(e=>{if(assets.indexOf(p)<4)throw e})))))
 self.onactivate=e=>e.waitUntil((async()=>{for(const name of await caches.keys())if(name.startsWith('palco-shell-')&&name!==version)await caches.delete(name);await clients.claim()})())
